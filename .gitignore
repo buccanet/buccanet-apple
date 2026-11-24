@@ -13,7 +13,7 @@ DerivedData/
 xcuserdata/
 
 # Rebuilt by build-core.sh and xcodegen.
-Core/
-Generated/
+/Core/
+/Generated/
 *.xcodeproj/
 Shared/Assets.xcassets/

@@ -12,6 +12,11 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
+  configs:
+    Debug:
+      BUCCANET_RELAY_URL: http://127.0.0.1:8758
+    Release:
+      BUCCANET_RELAY_URL: https://buccanet.laboetie.io
 targets:
   BuccanetiOS:
     type: application
@@ -25,7 +30,7 @@ targets:
       properties:
         CFBundleDisplayName: Buccanet
         UILaunchScreen: {}
-        BuccanetRelayURL: http://127.0.0.1:8758
+        BuccanetRelayURL: $(BUCCANET_RELAY_URL)
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
@@ -45,7 +50,7 @@ targets:
       path: Generated/macOS-Info.plist
       properties:
         CFBundleDisplayName: Buccanet
-        BuccanetRelayURL: http://127.0.0.1:8758
+        BuccanetRelayURL: $(BUCCANET_RELAY_URL)
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
     entitlements:
