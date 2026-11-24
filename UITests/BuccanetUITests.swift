@@ -39,12 +39,16 @@ final class BuccanetUITests: XCTestCase {
     }
 }
 
-/// Joins a room created elsewhere (CLI or web) from the invite in TEST_INVITE, reads the
-/// history share, and replies. Run by `.tmp/e2e/ios-cross.sh`.
+/// Joins a room created elsewhere (CLI or web) from the invite in TEST_INVITE, opens it by its
+/// title (TEST_ROOM_TITLE), waits for a line of its history (TEST_HISTORY), and replies. The
+/// variables reach the test through xcodebuild's TEST_RUNNER_ prefix.
 @MainActor
 final class BuccanetCrossPlatformTests: XCTestCase {
     func testJoinByLinkAndReply() throws {
-        let invite = try XCTUnwrap(ProcessInfo.processInfo.environment["TEST_INVITE"], "TEST_INVITE is required")
+        let environment = ProcessInfo.processInfo.environment
+        let invite = try XCTUnwrap(environment["TEST_INVITE"], "TEST_INVITE is required")
+        let title = try XCTUnwrap(environment["TEST_ROOM_TITLE"], "TEST_ROOM_TITLE is required")
+        let history = try XCTUnwrap(environment["TEST_HISTORY"], "TEST_HISTORY is required")
         let app = XCUIApplication()
         app.launch()
         let name = app.textFields["name"]
@@ -60,10 +64,10 @@ final class BuccanetCrossPlatformTests: XCTestCase {
         field.tap()
         field.typeText(invite)
         app.buttons["Ask to join"].tap()
-        let room = app.staticTexts["Cross platform"]
+        let room = app.staticTexts[title]
         XCTAssertTrue(room.waitForExistence(timeout: 30))
         room.tap()
-        XCTAssertTrue(app.staticTexts["Before the iPhone joined"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.staticTexts[history].waitForExistence(timeout: 20))
         let composer = app.descendants(matching: .any).matching(identifier: "composer").firstMatch
         XCTAssertTrue(composer.waitForExistence(timeout: 10))
         composer.tap()
