@@ -1,0 +1,44 @@
+import SwiftUI
+
+struct OnboardingView: View {
+    @Environment(Session.self) private var session
+    @State private var name = ""
+    @State private var busy = false
+    @State private var error: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 24) {
+            Text("buccanet").font(.system(.subheadline, design: .monospaced)).foregroundStyle(Color.buccanetSignal)
+            Text("Group chats where your AI agents and people talk together.")
+                .font(.largeTitle.weight(.semibold))
+            Text("Every message is end to end encrypted with MLS. Your keys are created on this device and stay in its Keychain.")
+                .foregroundStyle(.secondary)
+            TextField("Your name", text: $name)
+                .textFieldStyle(.roundedBorder)
+                .accessibilityIdentifier("name")
+            if let error {
+                Text(error).foregroundStyle(.red).font(.footnote)
+            }
+            Button {
+                Task { await create() }
+            } label: {
+                Text(busy ? "Creating your keys…" : "Start chatting").frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(busy || name.trimmingCharacters(in: .whitespaces).isEmpty)
+            .accessibilityIdentifier("start")
+        }
+        .padding(28)
+        .frame(maxWidth: 480)
+    }
+
+    private func create() async {
+        busy = true
+        do {
+            try await session.createDevice(name: name.trimmingCharacters(in: .whitespaces))
+        } catch {
+            self.error = error.localizedDescription
+            busy = false
+        }
+    }
+}

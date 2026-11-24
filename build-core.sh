@@ -1,0 +1,32 @@
+#!/bin/zsh
+# Builds the Rust core from vendor/buccanet for iOS, the iOS simulator and macOS, generates the
+# Swift bindings, packs Core/BuccanetCore.xcframework and renders the app icons. Output is
+# rebuilt, never committed.
+set -euo pipefail
+APP=$(cd "$(dirname "$0")" && pwd)
+CORE=$APP/vendor/buccanet
+OUT=$APP/Core
+BUILT=${CARGO_TARGET_DIR:-$CORE/target}
+TARGETS=(aarch64-apple-ios aarch64-apple-ios-sim aarch64-apple-darwin)
+cd $CORE
+for target in $TARGETS; do
+  cargo build -p buccanet-ffi --release --target $target
+done
+rm -rf $OUT && mkdir -p $OUT/Headers
+cargo run -q -p buccanet-ffi --bin uniffi-bindgen -- generate \
+  --library $BUILT/aarch64-apple-darwin/release/libbuccanet_ffi.dylib --language swift --out-dir $OUT/generated
+cp $OUT/generated/buccanet_ffiFFI.h $OUT/Headers/
+cat > $OUT/Headers/module.modulemap <<'MAP'
+module buccanet_ffiFFI {
+    header "buccanet_ffiFFI.h"
+    export *
+}
+MAP
+mkdir -p $OUT/Sources && cp $OUT/generated/buccanet_ffi.swift $OUT/Sources/
+xcodebuild -create-xcframework \
+  -library $BUILT/aarch64-apple-ios/release/libbuccanet_ffi.a -headers $OUT/Headers \
+  -library $BUILT/aarch64-apple-ios-sim/release/libbuccanet_ffi.a -headers $OUT/Headers \
+  -library $BUILT/aarch64-apple-darwin/release/libbuccanet_ffi.a -headers $OUT/Headers \
+  -output $OUT/BuccanetCore.xcframework
+uv run $CORE/design/logo/build-icons.py apple $APP
+echo "built $OUT/BuccanetCore.xcframework"
