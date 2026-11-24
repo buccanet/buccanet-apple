@@ -8,6 +8,9 @@ CORE=$APP/vendor/buccanet
 OUT=$APP/Core
 BUILT=${CARGO_TARGET_DIR:-$CORE/target}
 TARGETS=(aarch64-apple-ios aarch64-apple-ios-sim aarch64-apple-darwin)
+# The oldest systems the app runs on (project.yml), so the C code inside the crypto crates is
+# compiled for them too and the app links without warnings.
+export IPHONEOS_DEPLOYMENT_TARGET=17.0 MACOSX_DEPLOYMENT_TARGET=14.0
 cd $CORE
 for target in $TARGETS; do
   cargo build -p buccanet-ffi --release --target $target
