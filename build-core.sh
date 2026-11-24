@@ -6,12 +6,13 @@ set -euo pipefail
 APP=$(cd "$(dirname "$0")" && pwd)
 CORE=$APP/vendor/buccanet
 OUT=$APP/Core
-BUILT=${CARGO_TARGET_DIR:-$CORE/target}
 TARGETS=(aarch64-apple-ios aarch64-apple-ios-sim aarch64-apple-darwin)
 # The oldest systems the app runs on (project.yml), so the C code inside the crypto crates is
 # compiled for them too and the app links without warnings.
 export IPHONEOS_DEPLOYMENT_TARGET=17.0 MACOSX_DEPLOYMENT_TARGET=14.0
 cd $CORE
+# The build folder as Cargo resolves it: CARGO_TARGET_DIR, a .cargo/config.toml above, or target/.
+BUILT=$(cargo metadata --no-deps --format-version 1 | jq -r .target_directory)
 for target in $TARGETS; do
   cargo build -p buccanet-ffi --release --target $target
 done
