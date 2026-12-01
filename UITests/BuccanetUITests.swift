@@ -7,34 +7,23 @@ final class BuccanetUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments += ["-ApplePersistenceIgnoreState", "YES"]
         app.launch()
-        app.activate()
         let name = app.textFields["name"]
         if name.waitForExistence(timeout: 10) {
-            name.tap()
-            name.typeText("Apple Tester")
-            app.buttons["start"].tap()
+            app.type("Apple Tester", into: name)
+            app.tap(app.buttons["start"])
         }
-        #if os(macOS)
-        XCTAssertTrue(app.staticTexts["Pick a room"].waitForExistence(timeout: 20))
-        app.menuBars.menuBarItems["File"].click()
-        app.menuItems["New Room"].click()
-        #else
-        XCTAssertTrue(app.buttons["new-room"].waitForExistence(timeout: 20))
-        app.buttons["new-room"].tap()
-        #endif
+        app.openSheet(menuItem: "New Room", button: "new-room")
         let title = app.descendants(matching: .any).matching(identifier: "room-title").firstMatch
         XCTAssertTrue(title.waitForExistence(timeout: 5))
-        title.tap()
-        title.typeText("iPhone room")
-        app.buttons["create-room"].tap()
+        app.type("iPhone room", into: title)
+        app.tap(app.buttons["create-room"])
         let composer = app.descendants(matching: .any).matching(identifier: "composer").firstMatch
         guard composer.waitForExistence(timeout: 15) else {
             XCTFail("conversation did not open:\n\(app.windows.firstMatch.debugDescription)")
             return
         }
-        composer.tap()
-        composer.typeText("Hello from the iPhone")
-        app.buttons["send"].tap()
+        app.type("Hello from the iPhone", into: composer)
+        app.tap(app.buttons["send"])
         XCTAssertTrue(app.staticTexts["Hello from the iPhone"].waitForExistence(timeout: 15))
     }
 }
@@ -55,29 +44,71 @@ final class BuccanetCrossPlatformTests: XCTestCase {
         app.launch()
         let name = app.textFields["name"]
         if name.waitForExistence(timeout: 10) {
-            name.tap()
-            name.typeText("Iphone")
-            app.buttons["start"].tap()
+            app.type("Iphone", into: name)
+            app.tap(app.buttons["start"])
         }
-        XCTAssertTrue(app.buttons["join"].waitForExistence(timeout: 20))
-        app.buttons["join"].tap()
+        app.openSheet(menuItem: "Join Room", button: "join")
         let field = app.textFields["invite-link"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
-        field.tap()
-        field.typeText(invite)
-        app.buttons["Ask to join"].tap()
-        let room = app.staticTexts[title]
+        app.type(invite, into: field)
+        app.tap(app.buttons["Ask to join"])
+        // The Mac sidebar folds a row into one button whose label holds the title and the last line.
+        let room = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", title)).firstMatch
         XCTAssertTrue(room.waitForExistence(timeout: 30))
-        room.tap()
+        app.tap(room)
         XCTAssertTrue(app.staticTexts[history].waitForExistence(timeout: 20))
         let composer = app.descendants(matching: .any).matching(identifier: "composer").firstMatch
         XCTAssertTrue(composer.waitForExistence(timeout: 10))
-        composer.tap()
-        composer.typeText("The iPhone read your history")
-        app.buttons["send"].tap()
+        app.type("The iPhone read your history", into: composer)
+        app.tap(app.buttons["send"])
         XCTAssertTrue(app.staticTexts["The iPhone read your history"].waitForExistence(timeout: 15))
         if let reply = environment["TEST_REPLY"] {
             XCTAssertTrue(app.staticTexts[reply].waitForExistence(timeout: 30))
         }
+    }
+}
+
+extension XCUIApplication {
+    /// A Mac click lands on whichever window is on top at that point of the screen, and typing
+    /// needs the app to hold the keyboard, so the app comes to the front before each event.
+    func front() {
+        #if os(macOS)
+        activate()
+        XCTAssertTrue(wait(for: .runningForeground, timeout: 5))
+        #endif
+    }
+
+    func tap(_ element: XCUIElement) {
+        front()
+        #if os(macOS)
+        element.click()
+        #else
+        element.tap()
+        #endif
+    }
+
+    /// Replaces what the field holds: the Mac join sheet fills in an invite found on the clipboard.
+    /// On the iPhone the keyboard must be up before typing, since its arrival moves the buttons
+    /// under the field after their position was read.
+    func type(_ text: String, into field: XCUIElement) {
+        tap(field)
+        #if os(macOS)
+        field.typeKey("a", modifierFlags: .command)
+        #else
+        XCTAssertTrue(keyboards.firstMatch.waitForExistence(timeout: 5))
+        #endif
+        field.typeText(text)
+    }
+
+    /// Opens a sheet from the File menu on the Mac and from the room list's toolbar on the iPhone.
+    func openSheet(menuItem: String, button: String) {
+        #if os(macOS)
+        XCTAssertTrue(staticTexts["Pick a room"].waitForExistence(timeout: 20))
+        tap(menuBars.menuBarItems["File"])
+        tap(menuItems[menuItem])
+        #else
+        XCTAssertTrue(buttons[button].waitForExistence(timeout: 20))
+        tap(buttons[button])
+        #endif
     }
 }
