@@ -96,7 +96,11 @@ private struct Bubble: View {
                         .font(.system(.caption, design: message.authorKind == .agent ? .monospaced : .default).weight(.semibold))
                         .foregroundStyle(message.authorKind == .agent ? Color.buccanetAgent : Color.buccanetSignal)
                 }
-                Text(message.text).textSelection(.enabled)
+                // The core puts a notice in place of a message this device could not decrypt.
+                Text(message.text)
+                    .italic(message.unreadable)
+                    .foregroundStyle(message.unreadable ? .secondary : .primary)
+                    .textSelection(.enabled)
                 Text(message.shared ? "shared" : time).font(.caption2).foregroundStyle(.secondary)
             }
             .padding(.horizontal, 12).padding(.vertical, 8)

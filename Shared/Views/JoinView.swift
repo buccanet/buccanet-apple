@@ -31,7 +31,7 @@ struct JoinView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Ask to join") {
                         Task {
-                            do { try await session.join(link: link.trimmingCharacters(in: .whitespaces)); dismiss() } catch { self.error = error.localizedDescription }
+                            do { try await session.join(link: link.trimmingCharacters(in: .whitespacesAndNewlines)); dismiss() } catch { self.error = error.localizedDescription }
                         }
                     }
                     .disabled(link.isEmpty)
@@ -40,6 +40,7 @@ struct JoinView: View {
         }
     }
 
+    /// The whole link goes to the core: its fragment carries the admins' request keys.
     static func isInviteLink(_ text: String) -> Bool {
         text.contains("/join/")
     }

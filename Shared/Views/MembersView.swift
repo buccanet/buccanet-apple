@@ -34,7 +34,7 @@ struct MembersView: View {
                     }
                 }
                 Section {
-                    Text("Messages are end to end encrypted with MLS. The relay only moves sealed messages and deletes them after 30 days.")
+                    Text("Messages are end to end encrypted with MLS. The relay keeps sealed messages for 30 days. It holds no member list and no names.")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
             }

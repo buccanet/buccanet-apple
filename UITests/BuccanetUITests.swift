@@ -40,8 +40,10 @@ final class BuccanetUITests: XCTestCase {
 }
 
 /// Joins a room created elsewhere (CLI or web) from the invite in TEST_INVITE, opens it by its
-/// title (TEST_ROOM_TITLE), waits for a line of its history (TEST_HISTORY), and replies. The
-/// variables reach the test through xcodebuild's TEST_RUNNER_ prefix.
+/// title (TEST_ROOM_TITLE), waits for a line of its history (TEST_HISTORY), and replies. When
+/// TEST_REPLY is set, it then waits for that text, which the other side sends once it reads the
+/// reply. The variables reach the test through xcodebuild's TEST_RUNNER_ prefix. The invite is
+/// typed whole, with the fragment that carries the admins' request keys.
 @MainActor
 final class BuccanetCrossPlatformTests: XCTestCase {
     func testJoinByLinkAndReply() throws {
@@ -74,5 +76,8 @@ final class BuccanetCrossPlatformTests: XCTestCase {
         composer.typeText("The iPhone read your history")
         app.buttons["send"].tap()
         XCTAssertTrue(app.staticTexts["The iPhone read your history"].waitForExistence(timeout: 15))
+        if let reply = environment["TEST_REPLY"] {
+            XCTAssertTrue(app.staticTexts[reply].waitForExistence(timeout: 30))
+        }
     }
 }
