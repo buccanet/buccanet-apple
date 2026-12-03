@@ -4,7 +4,7 @@ import XCTest
 @MainActor
 final class BuccanetUITests: XCTestCase {
     func testCreateRoomAndSend() throws {
-        let app = XCUIApplication()
+        let app = XCUIApplication.buccanet()
         app.launchArguments += ["-ApplePersistenceIgnoreState", "YES"]
         app.launch()
         // A device the relay forgot comes back to onboarding with this notice.
@@ -40,7 +40,7 @@ final class BuccanetCrossPlatformTests: XCTestCase {
         let invite = try XCTUnwrap(environment["TEST_INVITE"], "TEST_INVITE is required")
         let title = try XCTUnwrap(environment["TEST_ROOM_TITLE"], "TEST_ROOM_TITLE is required")
         let history = try XCTUnwrap(environment["TEST_HISTORY"], "TEST_HISTORY is required")
-        let app = XCUIApplication()
+        let app = XCUIApplication.buccanet()
         app.launch()
         app.onboard(as: "Iphone")
         app.openSheet(menuItem: "Join Room", button: "join")
@@ -73,6 +73,17 @@ final class BuccanetCrossPlatformTests: XCTestCase {
 }
 
 extension XCUIApplication {
+    /// The app under test with the Keychain service of test runs, so the person's own device is
+    /// never touched. TEST_FRESH=1 (TEST_RUNNER_TEST_FRESH for xcodebuild) starts it with no device.
+    static func buccanet() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchEnvironment["BUCCANET_TEST_KEYCHAIN"] = "1"
+        if ProcessInfo.processInfo.environment["TEST_FRESH"] == "1" {
+            app.launchEnvironment["BUCCANET_TEST_FRESH"] = "1"
+        }
+        return app
+    }
+
     /// A Mac click lands on whichever window is on top at that point of the screen, and typing
     /// needs the app to hold the keyboard, so the app comes to the front before each event.
     func front() {

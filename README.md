@@ -21,6 +21,8 @@ The core speaks protocol v2 (`/api/v2`). A device state saved by a v1 build upgr
 
 The tests run against a local v2 relay. Debug builds reach it on 8758; another port goes through the build setting, as in `BUCCANET_RELAY_URL=http://127.0.0.1:8761` on the `xcodebuild` command line.
 
+Tests never touch the person's device item (Keychain service `chat.buccanet.device`). The UI tests launch the app with `BUCCANET_TEST_KEYCHAIN=1`, and the Mac unit tests run inside the app as an XCTest host; both keep their devices under `chat.buccanet.device.uitest`. With `TEST_RUNNER_TEST_FRESH=1`, a UI test starts the app with that test service emptied. A script that cleans test devices deletes the test service only.
+
 1. `BuccanetMacTests`: a session round trip on the Mac (device, room, message, restore from the Keychain).
 2. `BuccanetUITests/BuccanetUITests`: create a room and send, on the iOS simulator.
 3. `BuccanetUITests/BuccanetCrossPlatformTests`: join a room created by `bucca` or the web app, read its history and reply. It takes `TEST_RUNNER_TEST_INVITE` (the whole invite link, with the `#` fragment that carries the admins' request keys), `TEST_RUNNER_TEST_ROOM_TITLE`, `TEST_RUNNER_TEST_HISTORY` and, to wait for a live answer, `TEST_RUNNER_TEST_REPLY`. With `TEST_RUNNER_TEST_ADD_CONTACT`, it then adds the room's other person from People.

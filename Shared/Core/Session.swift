@@ -52,6 +52,7 @@ final class Session {
     }
 
     func boot() async {
+        Keychain.prepareForTests()
         guard let stored = Keychain.load() else {
             status = .needsDevice
             return

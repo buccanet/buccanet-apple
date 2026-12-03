@@ -81,7 +81,7 @@ final class PeopleUITests: XCTestCase {
     }
 
     private func launch() -> XCUIApplication {
-        let app = XCUIApplication()
+        let app = XCUIApplication.buccanet()
         app.launch()
         app.onboard(as: environment["TEST_NAME"] ?? "Iphone")
         return app

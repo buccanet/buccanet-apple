@@ -3,7 +3,15 @@ import Security
 
 /// The device blob holds the MLS keys, so it lives in the Keychain, readable only after first unlock.
 enum Keychain {
-    private static let service = "chat.buccanet.device"
+    /// Test runs keep their devices under a service of their own, so no test reads, writes or
+    /// deletes the person's device: UI tests launch the app with BUCCANET_TEST_KEYCHAIN=1, and
+    /// unit tests run inside the app as an XCTest host.
+    private static let service: String = {
+        let environment = ProcessInfo.processInfo.environment
+        let testing = environment["BUCCANET_TEST_KEYCHAIN"] == "1" || environment["XCTestConfigurationFilePath"] != nil
+        return testing ? testService : "chat.buccanet.device"
+    }()
+    static let testService = "chat.buccanet.device.uitest"
     private static let account = "state"
     private static let archivePrefix = "archived-"
     /// Archived blobs kept, the newest first, as the web app keeps them.
@@ -27,6 +35,13 @@ enum Keychain {
             kSecAttrService as String: service,
             kSecAttrAccount as String: account,
         ]
+    }
+
+    /// A test run that asks for a fresh device (BUCCANET_TEST_FRESH=1) starts with the test
+    /// service empty. It never applies to the person's own service.
+    static func prepareForTests() {
+        guard service == testService, ProcessInfo.processInfo.environment["BUCCANET_TEST_FRESH"] == "1" else { return }
+        SecItemDelete([kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: testService] as CFDictionary)
     }
 
     static func load() -> Data? {
