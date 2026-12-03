@@ -40,6 +40,7 @@ struct MembersView: View {
             .themedTitle("People")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }
+        .macSheet(width: 480, height: 560)
     }
 
     private func activity(of member: MemberInfo) -> Activity? {

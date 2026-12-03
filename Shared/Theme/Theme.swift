@@ -195,4 +195,15 @@ extension View {
 
     /// The row colours of a list section.
     func themedRows() -> some View { modifier(ThemedRows()) }
+
+    /// A Mac sheet opens at a size that shows its content; a list inside would otherwise shrink it
+    /// to a few rows. The iPhone sizes its sheets itself.
+    @ViewBuilder
+    func macSheet(width: CGFloat = 480, height: CGFloat = 560) -> some View {
+        #if os(macOS)
+        frame(minWidth: width, minHeight: height)
+        #else
+        self
+        #endif
+    }
 }

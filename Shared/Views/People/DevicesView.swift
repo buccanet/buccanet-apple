@@ -45,6 +45,7 @@ struct DevicesView: View {
             .themedTitle("Devices")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }
+        .macSheet(width: 480, height: 560)
     }
 
     private func run(_ action: @escaping () async throws -> Void) {

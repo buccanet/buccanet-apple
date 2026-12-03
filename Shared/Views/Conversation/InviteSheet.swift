@@ -49,8 +49,7 @@ struct InviteSheet: View {
         }
         #if os(iOS)
         .presentationDetents([.medium, .large])
-        #else
-        .frame(minWidth: 420, minHeight: 320)
         #endif
+        .macSheet(width: 420, height: 320)
     }
 }

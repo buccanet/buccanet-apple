@@ -33,6 +33,7 @@ struct JoinView: View {
                 }
             }
         }
+        .macSheet(width: 440, height: 320)
     }
 
     private func join() {

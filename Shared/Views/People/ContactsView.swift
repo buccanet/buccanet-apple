@@ -42,6 +42,7 @@ struct ContactsView: View {
             .themedTitle("Contacts")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }
+        .macSheet(width: 480, height: 600)
     }
 
     private var myLinkSection: some View {

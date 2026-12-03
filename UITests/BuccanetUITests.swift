@@ -163,3 +163,10 @@ extension XCUIApplication {
         #endif
     }
 }
+
+extension XCUIElement {
+    /// What an element shows: the iPhone puts a text in its label, the Mac in its value.
+    var shownText: String {
+        label.isEmpty ? (value as? String ?? "") : label
+    }
+}

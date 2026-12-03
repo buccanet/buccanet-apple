@@ -48,9 +48,7 @@ struct ProfileView: View {
             }
             .onChange(of: picked) { if let picked { choose(picked) } }
         }
-        #if os(macOS)
-        .frame(minWidth: 420, minHeight: 420)
-        #endif
+        .macSheet(width: 420, height: 420)
     }
 
     private var header: some View {

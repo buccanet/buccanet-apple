@@ -14,7 +14,7 @@ final class PeopleUITests: XCTestCase {
         app.tap(app.buttons["copy-contact-link"])
         let link = app.staticTexts["my-contact-link"]
         XCTAssertTrue(link.waitForExistence(timeout: 30))
-        report("contact-link", link.label)
+        report("contact-link", link.shownText)
     }
 
     /// Adds TEST_CONTACT from its link, messages TEST_PEER in a direct chat, and reads the answer.
@@ -56,10 +56,10 @@ final class PeopleUITests: XCTestCase {
         app.tap(app.buttons["link-device"])
         let link = app.staticTexts["device-link"]
         XCTAssertTrue(link.waitForExistence(timeout: 30))
-        report("device-link", link.label)
+        report("device-link", link.shownText)
         let code = app.staticTexts["waiting-code"]
         XCTAssertTrue(code.waitForExistence(timeout: 120), "no device asked to join:\n\(app.debugDescription)")
-        report("waiting-code", code.label)
+        report("waiting-code", code.shownText)
         app.tap(app.buttons["let-in-device"])
         XCTAssertTrue(element(app, "device", containing: device).waitForExistence(timeout: 90), "the device is not listed:\n\(app.debugDescription)")
     }
@@ -75,7 +75,7 @@ final class PeopleUITests: XCTestCase {
         app.tap(app.buttons["ask-join-device"])
         let code = app.staticTexts["device-code"]
         XCTAssertTrue(code.waitForExistence(timeout: 30))
-        report("device-code", code.label)
+        report("device-code", code.shownText)
         XCTAssertTrue(app.staticTexts["device-joined"].waitForExistence(timeout: 120), "the other device did not let this one in:\n\(app.debugDescription)")
         app.tap(app.buttons["device-done"])
         open(app, sheet: "contacts")
@@ -89,9 +89,10 @@ final class PeopleUITests: XCTestCase {
         return app
     }
 
+    /// The Mac opens Contacts and Devices from the File menu, as people do once the toolbar folds
+    /// them away; the iPhone opens them from the room list's toolbar.
     private func open(_ app: XCUIApplication, sheet button: String) {
-        XCTAssertTrue(app.buttons[button].waitForExistence(timeout: 20))
-        app.tap(app.buttons[button])
+        app.openSheet(menuItem: button == "contacts" ? "Contacts" : "Devices", button: button)
     }
 
     private func say(_ line: String, in app: XCUIApplication) {

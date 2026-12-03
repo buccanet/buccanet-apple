@@ -45,6 +45,7 @@ struct NewRoomView: View {
             }
         }
         .interactiveDismissDisabled(busy)
+        .macSheet(width: 440, height: 360)
     }
 
     private func create() {
