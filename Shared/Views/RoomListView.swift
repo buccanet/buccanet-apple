@@ -12,6 +12,14 @@ struct RoomListView: View {
         NavigationSplitView {
             List(selection: $session.selectedRoom) {
                 InvitationsSection()
+                let joins = session.pending.filter { $0.code == nil }
+                if !joins.isEmpty {
+                    Section("Waiting to join") {
+                        ForEach(joins, id: \.requestId) { request in
+                            JoinRequestRow(request: request, roomName: roomName(request.roomId))
+                        }
+                    }
+                }
                 if !session.waitingDevices.isEmpty {
                     Button("A device asks to join your devices") { showDevices = true }
                         .accessibilityIdentifier("device-waiting")
@@ -23,11 +31,13 @@ struct RoomListView: View {
                 }
             }
             .overlay {
-                if session.rooms.isEmpty && session.invitations.isEmpty && session.waitingDevices.isEmpty {
+                if session.rooms.isEmpty && session.invitations.isEmpty && session.pending.isEmpty {
                     ContentUnavailableView("No room yet", systemImage: "bubble.left.and.bubble.right", description: Text("Create one, or join with an invite link."))
                 }
             }
             .navigationTitle("Buccanet")
+            // Wide enough for the room names and the four toolbar actions, which macOS otherwise folds into a menu.
+            .navigationSplitViewColumnWidth(min: 340, ideal: 360, max: 440)
             .toolbar {
                 ToolbarItem { Button("Contacts", systemImage: "person.crop.circle") { showContacts = true }.accessibilityIdentifier("contacts") }
                 ToolbarItem { Button("Devices", systemImage: "laptopcomputer.and.iphone") { showDevices = true }.accessibilityIdentifier("devices") }
@@ -57,6 +67,10 @@ struct RoomListView: View {
             }
             session.request = nil
         }
+    }
+
+    private func roomName(_ roomId: String) -> String {
+        session.rooms.first { $0.roomId == roomId }.flatMap(session.displayName) ?? "your room"
     }
 }
 

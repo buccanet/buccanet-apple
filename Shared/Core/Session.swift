@@ -26,6 +26,8 @@ final class Session {
     /// The room the list shows, set from outside the list when Message opens a direct chat.
     var selectedRoom: String?
     var live = false
+    /// True while a window of the app is in front; a message for the room on screen then needs no alert.
+    var active = true
     var notice: String?
     /// Why onboarding shows again, when the relay forgot the device this app held.
     var forgotten: String?
@@ -42,6 +44,7 @@ final class Session {
     private(set) var client: BuccanetClient?
     private var host: Host?
     private var follower: Task<Void, Never>?
+    @ObservationIgnored private(set) var alerts: Alerts?
 
     /// Set per build configuration in project.yml: the local relay in Debug, production in Release.
     var relayURL: String {
@@ -52,6 +55,7 @@ final class Session {
     }
 
     func boot() async {
+        status = .loading
         Keychain.prepareForTests()
         guard let stored = Keychain.load() else {
             status = .needsDevice
@@ -118,17 +122,42 @@ final class Session {
         me = (client.deviceId(), client.name())
         forgotten = nil
         status = .ready
+        if alerts == nil { alerts = Alerts(session: self) }
         try await client.sync()
         await refreshRooms()
-        for room in rooms {
-            await refreshMessages(room.roomId)
-        }
-        // The devices room stays out of the list, and a device waiting there shows in Devices.
-        for room in await client.rooms() where room.admin {
-            pending += (try? await client.pendingRequests(roomId: room.roomId)) ?? []
-        }
+        await loadAll(client)
         await refreshPeople()
         follower = Task.detached { await client.run() }
+        await alerts?.requestPermission()
+    }
+
+    /// Reads every room's messages and every admin room's waiting requests at once, so a slow
+    /// network costs one round trip instead of one per room.
+    private func loadAll(_ client: BuccanetClient) async {
+        // The devices room stays out of the list, and a device waiting there shows in Devices.
+        let adminRooms = await client.rooms().filter(\.admin).map(\.roomId)
+        let roomIds = rooms.map(\.roomId)
+        let (history, requests) = await (Self.messages(client, roomIds), Self.requests(client, adminRooms))
+        messages.merge(history) { _, loaded in loaded }
+        pending = requests
+    }
+
+    private nonisolated static func messages(_ client: BuccanetClient, _ roomIds: [String]) async -> [String: [ChatMessage]] {
+        await withTaskGroup(of: (String, [ChatMessage]).self) { group in
+            for roomId in roomIds {
+                group.addTask { (roomId, (try? await client.messages(roomId: roomId, afterSeq: 0)) ?? []) }
+            }
+            return await group.reduce(into: [:]) { $0[$1.0] = $1.1 }
+        }
+    }
+
+    private nonisolated static func requests(_ client: BuccanetClient, _ roomIds: [String]) async -> [PendingJoin] {
+        await withTaskGroup(of: [PendingJoin].self) { group in
+            for roomId in roomIds {
+                group.addTask { (try? await client.pendingRequests(roomId: roomId)) ?? [] }
+            }
+            return await group.reduce(into: []) { $0 += $1 }
+        }
     }
 
     func refreshRooms() async {
@@ -177,6 +206,7 @@ final class Session {
             try await client.reject(roomId: request.roomId, requestId: request.requestId)
         }
         pending.removeAll { $0.requestId == request.requestId }
+        alerts?.clear(id: request.requestId)
         await refreshRooms()
     }
 
@@ -185,6 +215,7 @@ final class Session {
     }
 
     fileprivate func apply(_ event: ClientEvent) async {
+        alert(for: event)
         switch event {
         case let .message(message):
             var list = messages[message.roomId] ?? []

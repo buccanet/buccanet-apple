@@ -8,6 +8,7 @@ struct NewRoomView: View {
     @State private var approval = true
     @State private var maxMembers = 32
     @State private var error: String?
+    @State private var busy = false
 
     var body: some View {
         NavigationStack {
@@ -21,18 +22,28 @@ struct NewRoomView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Create") {
-                        Task {
-                            do {
-                                if let room = try await session.createRoom(title: title, approval: approval, maxMembers: UInt32(maxMembers)) {
-                                    onCreated(room.roomId)
-                                }
-                                dismiss()
-                            } catch { self.error = error.localizedDescription }
-                        }
+                    if busy {
+                        ProgressView().controlSize(.small)
+                    } else {
+                        Button("Create", action: create).accessibilityIdentifier("create-room")
                     }
-                    .accessibilityIdentifier("create-room")
                 }
+            }
+        }
+        .interactiveDismissDisabled(busy)
+    }
+
+    private func create() {
+        busy = true
+        Task {
+            do {
+                if let room = try await session.createRoom(title: title, approval: approval, maxMembers: UInt32(maxMembers)) {
+                    onCreated(room.roomId)
+                }
+                dismiss()
+            } catch {
+                self.error = error.localizedDescription
+                busy = false
             }
         }
     }

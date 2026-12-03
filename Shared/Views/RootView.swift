@@ -12,7 +12,13 @@ struct RootView: View {
         case .ready:
             RoomListView()
         case let .failed(reason):
-            ContentUnavailableView("This device could not be opened", systemImage: "lock.trianglebadge.exclamationmark", description: Text(reason))
+            ContentUnavailableView {
+                Label("This device could not be opened", systemImage: "lock.trianglebadge.exclamationmark")
+            } description: {
+                Text(reason)
+            } actions: {
+                Button("Try again") { Task { await session.boot() } }.buttonStyle(.borderedProminent)
+            }
         }
     }
 }

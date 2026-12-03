@@ -96,7 +96,7 @@ final class PeopleUITests: XCTestCase {
         let composer = app.descendants(matching: .any).matching(identifier: "composer").firstMatch
         XCTAssertTrue(composer.waitForExistence(timeout: 30), "the conversation did not open")
         app.type(line, into: composer)
-        app.tap(app.buttons["send"])
+        app.send()
         XCTAssertTrue(app.staticTexts[line].waitForExistence(timeout: 15))
     }
 

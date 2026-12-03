@@ -23,8 +23,8 @@ final class BuccanetUITests: XCTestCase {
             return
         }
         app.type("Hello from the iPhone", into: composer)
-        app.tap(app.buttons["send"])
-        XCTAssertTrue(app.staticTexts["Hello from the iPhone"].waitForExistence(timeout: 15))
+        app.send()
+        XCTAssertTrue(app.showing("Hello from the iPhone").waitForExistence(timeout: 15), "the message did not show:\n\(app.windows.firstMatch.debugDescription)")
     }
 }
 
@@ -56,10 +56,10 @@ final class BuccanetCrossPlatformTests: XCTestCase {
         let composer = app.descendants(matching: .any).matching(identifier: "composer").firstMatch
         XCTAssertTrue(composer.waitForExistence(timeout: 10))
         app.type("The iPhone read your history", into: composer)
-        app.tap(app.buttons["send"])
-        XCTAssertTrue(app.staticTexts["The iPhone read your history"].waitForExistence(timeout: 15))
+        app.send()
+        XCTAssertTrue(app.showing("The iPhone read your history").waitForExistence(timeout: 15), "the reply did not show:\n\(app.windows.firstMatch.debugDescription)")
         if let reply = environment["TEST_REPLY"] {
-            XCTAssertTrue(app.staticTexts[reply].waitForExistence(timeout: 30))
+            XCTAssertTrue(app.showing(reply).waitForExistence(timeout: 30))
         }
         // With TEST_ADD_CONTACT, the app adds the room's other person from People, which then offers Message.
         if environment["TEST_ADD_CONTACT"] != nil {
@@ -119,12 +119,34 @@ extension XCUIApplication {
     /// does; Start is the fallback when the keyboard kept the key.
     func onboard(as name: String) {
         let field = textFields["name"]
-        guard field.waitForExistence(timeout: 10) else { return }
+        guard field.waitForExistence(timeout: 10) else { return allowNotifications() }
         type(name + "\n", into: field)
         if !buttons["new-room"].waitForExistence(timeout: 5), buttons["start"].exists {
             tap(buttons["start"])
         }
         XCTAssertTrue(buttons["new-room"].waitForExistence(timeout: 30), "onboarding did not finish:\n\(debugDescription)")
+        allowNotifications()
+    }
+
+    /// Taps Send once it is enabled: the button stays disabled until the typed text reaches the composer's state.
+    func send() {
+        let button = buttons["send"]
+        XCTAssertTrue(button.wait(for: \.isEnabled, toEqual: true, timeout: 5), "Send stayed disabled")
+        tap(button)
+    }
+
+    /// Any element showing the text: selectable text is a static text on the iPhone and a text view on the Mac.
+    func showing(_ text: String) -> XCUIElement {
+        descendants(matching: .any).matching(NSPredicate(format: "label == %@ OR value == %@", text, text)).firstMatch
+    }
+
+    /// The iPhone asks once, after the device is ready, to send notifications; the tests allow it.
+    /// The Mac asks from a notification banner, which leaves the window usable.
+    func allowNotifications() {
+        #if os(iOS)
+        let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons["Allow"]
+        if allow.waitForExistence(timeout: 8) { allow.tap() }
+        #endif
     }
 
     /// Opens a sheet from the File menu on the Mac and from the room list's toolbar on the iPhone.

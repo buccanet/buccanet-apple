@@ -5,6 +5,7 @@ struct JoinView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var link = ""
     @State private var error: String?
+    @State private var busy = false
 
     var body: some View {
         NavigationStack {
@@ -20,13 +21,25 @@ struct JoinView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Ask to join") {
-                        Task {
-                            do { try await session.join(link: link.trimmingCharacters(in: .whitespacesAndNewlines)); dismiss() } catch { self.error = error.localizedDescription }
-                        }
+                    if busy {
+                        ProgressView().controlSize(.small)
+                    } else {
+                        Button("Ask to join", action: join).disabled(link.isEmpty)
                     }
-                    .disabled(link.isEmpty)
                 }
+            }
+        }
+    }
+
+    private func join() {
+        busy = true
+        Task {
+            do {
+                try await session.join(link: link.trimmingCharacters(in: .whitespacesAndNewlines))
+                dismiss()
+            } catch {
+                self.error = error.localizedDescription
+                busy = false
             }
         }
     }

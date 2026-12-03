@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct BuccanetApp: App {
     @State private var session = Session()
+    @Environment(\.scenePhase) private var phase
 
     var body: some Scene {
         WindowGroup {
@@ -10,6 +11,7 @@ struct BuccanetApp: App {
                 .environment(session)
                 .tint(.buccanetSignal)
                 .task { await session.boot() }
+                .onChange(of: phase, initial: true) { session.active = phase == .active }
                 #if os(macOS)
                 .frame(minWidth: 960, minHeight: 600)
                 #endif

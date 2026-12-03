@@ -5,6 +5,8 @@ struct MembersView: View {
     @Environment(\.dismiss) private var dismiss
     let room: RoomInfo
     @State private var error: String?
+    /// The member whose action waits for the relay.
+    @State private var working: String?
 
     var body: some View {
         NavigationStack {
@@ -12,15 +14,7 @@ struct MembersView: View {
                 let pending = session.pending.filter { $0.roomId == room.roomId }
                 if !pending.isEmpty {
                     Section("Waiting to join") {
-                        ForEach(pending, id: \.requestId) { request in
-                            HStack {
-                                Avatar(name: request.name, kind: request.kind, size: 28)
-                                Text(request.name)
-                                Spacer()
-                                Button("Let in") { Task { try? await session.decide(request, approve: true) } }.buttonStyle(.borderedProminent)
-                                Button("Decline") { Task { try? await session.decide(request, approve: false) } }
-                            }
-                        }
+                        ForEach(pending, id: \.requestId) { JoinRequestRow(request: $0) }
                     }
                 }
                 Section("\(room.members.count) members") {
@@ -50,22 +44,26 @@ struct MembersView: View {
     /// this person's own devices.
     @ViewBuilder
     private func personAction(_ member: MemberInfo) -> some View {
-        if !session.isOwnDevice(member), let personId = member.personId {
+        if working == member.deviceId {
+            ProgressView().controlSize(.small)
+        } else if !session.isOwnDevice(member), let personId = member.personId {
             if session.contact(for: member) != nil {
-                Button("Message") { run { try await session.openDirect(personId); dismiss() } }
+                Button("Message") { run(member) { try await session.openDirect(personId); dismiss() } }
                     .buttonStyle(.borderless)
                     .accessibilityIdentifier("member-message")
             } else {
-                Button("Add contact") { run { try await session.addContact(personId: personId) } }
+                Button("Add contact") { run(member) { try await session.addContact(personId: personId) } }
                     .buttonStyle(.borderless)
                     .accessibilityIdentifier("member-add-contact")
             }
         }
     }
 
-    private func run(_ action: @escaping () async throws -> Void) {
+    private func run(_ member: MemberInfo, _ action: @escaping () async throws -> Void) {
+        working = member.deviceId
         Task {
             do { try await action(); error = nil } catch { self.error = error.localizedDescription }
+            working = nil
         }
     }
 }
