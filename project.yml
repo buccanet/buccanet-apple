@@ -30,6 +30,7 @@ targets:
       properties:
         CFBundleDisplayName: Buccanet
         UILaunchScreen: {}
+        UIAppFonts: [JetBrainsMono.ttf]
         BuccanetRelayURL: $(BUCCANET_RELAY_URL)
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
@@ -50,6 +51,7 @@ targets:
       path: Generated/macOS-Info.plist
       properties:
         CFBundleDisplayName: Buccanet
+        ATSApplicationFontsPath: .
         BuccanetRelayURL: $(BUCCANET_RELAY_URL)
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true

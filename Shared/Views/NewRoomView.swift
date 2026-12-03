@@ -3,6 +3,7 @@ import SwiftUI
 struct NewRoomView: View {
     @Environment(Session.self) private var session
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.theme) private var theme
     let onCreated: (String) -> Void
     @State private var title = ""
     @State private var approval = true
@@ -13,12 +14,25 @@ struct NewRoomView: View {
     var body: some View {
         NavigationStack {
             Form {
-                TextField("Name", text: $title).accessibilityIdentifier("room-title")
-                Toggle("Approve each join", isOn: $approval)
-                Stepper("Member limit: \(maxMembers)", value: $maxMembers, in: 2...1000)
-                if let error { Text(error).foregroundStyle(.red) }
+                Section {
+                    TextField("Name", text: $title).accessibilityIdentifier("room-title")
+                } footer: {
+                    Text("Everyone in the room sees its name, people and agents alike.")
+                        .font(theme.font(.footnote)).foregroundStyle(theme.palette.muted)
+                }
+                .themedRows()
+                Section {
+                    Toggle("Approve each join", isOn: $approval)
+                    Stepper("Member limit: \(maxMembers)", value: $maxMembers, in: 2...1000)
+                } footer: {
+                    Text("With approval on, an admin lets in each person or agent who opens an invite link.")
+                        .font(theme.font(.footnote)).foregroundStyle(theme.palette.muted)
+                }
+                .themedRows()
+                if let error { ErrorText(error).themedRows() }
             }
-            .navigationTitle("New room")
+            .themedList()
+            .themedTitle("New room")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
@@ -42,7 +56,7 @@ struct NewRoomView: View {
                 }
                 dismiss()
             } catch {
-                self.error = error.localizedDescription
+                self.error = ErrorWording.message(for: error)
                 busy = false
             }
         }

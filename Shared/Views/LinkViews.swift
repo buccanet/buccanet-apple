@@ -29,6 +29,7 @@ struct LinkField: View {
 
 /// A link this device hands out: shown whole, copied at once, and shared from the iPhone.
 struct LinkCard: View {
+    @Environment(\.theme) private var theme
     let link: String
     let identifier: String
     let note: String
@@ -37,20 +38,24 @@ struct LinkCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(link)
-                .font(.caption.monospaced())
+                .font(Theme.mono(.footnote))
+                .foregroundStyle(theme.palette.ink)
                 .lineLimit(3)
                 .textSelection(.enabled)
                 .accessibilityIdentifier(identifier)
-            Text(copied ? "Copied. \(note)" : note).font(.footnote).foregroundStyle(.secondary)
-            HStack {
-                Button("Copy") {
+            Text(copied ? "Copied. \(note)" : note).font(theme.font(.footnote)).foregroundStyle(theme.palette.muted)
+            HStack(spacing: 20) {
+                Button("Copy", systemImage: "doc.on.doc") {
                     Clipboard.copy(link)
                     copied = true
                 }
+                .buttonStyle(.borderless)
                 #if os(iOS)
                 ShareLink(item: link) { Label("Share", systemImage: "square.and.arrow.up") }
+                    .buttonStyle(.borderless)
                 #endif
             }
+            .font(theme.font(.body, .semibold))
         }
         .onAppear {
             Clipboard.copy(link)

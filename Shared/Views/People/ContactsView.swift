@@ -4,6 +4,7 @@ import SwiftUI
 struct ContactsView: View {
     @Environment(Session.self) private var session
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.theme) private var theme
     @State private var link = ""
     @State private var myLink: String?
     @State private var error: String?
@@ -13,32 +14,49 @@ struct ContactsView: View {
             List {
                 Section {
                     if session.contacts.isEmpty {
-                        Text("No contact yet. Add someone from People in a room, or from a contact link.").foregroundStyle(.secondary)
+                        Text("No contact yet. Add someone from People in a room, or from a contact link.")
+                            .font(theme.font(.body)).foregroundStyle(theme.palette.muted)
                     }
                     ForEach(session.contacts, id: \.personId) { contact in
                         ContactRow(contact: contact, message: { message(contact) }, remove: { remove(contact) })
                     }
                 } footer: {
                     Text("A direct chat or an invitation from a contact opens at once.")
+                        .font(theme.font(.footnote)).foregroundStyle(theme.palette.muted)
                 }
-                Section("Add from a contact link") {
+                .themedRows()
+                Section {
                     LinkField(title: "Contact link", text: $link, identifier: "contact-link-field", accepts: Self.isContactLink)
                     Button("Add contact", action: add)
+                        .font(theme.font(.body, .semibold))
                         .disabled(!Self.isContactLink(link))
                         .accessibilityIdentifier("add-contact")
+                } header: {
+                    SectionTitle("Add from a contact link")
                 }
-                Section("Your contact link") {
-                    if let myLink {
-                        LinkCard(link: myLink, identifier: "my-contact-link", note: "Send it to someone so they can message you.")
-                    } else {
-                        Button("Copy my contact link", action: publish).accessibilityIdentifier("copy-contact-link")
-                    }
-                }
-                if let error { Text(error).foregroundStyle(.red).accessibilityIdentifier("contacts-error") }
+                .themedRows()
+                myLinkSection
+                if let error { ErrorText(error).accessibilityIdentifier("contacts-error").themedRows() }
             }
-            .navigationTitle("Contacts")
-            .toolbar { ToolbarItem { Button("Done") { dismiss() } } }
+            .themedList()
+            .themedTitle("Contacts")
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }
+    }
+
+    private var myLinkSection: some View {
+        Section {
+            if let myLink {
+                LinkCard(link: myLink, identifier: "my-contact-link", note: "Send it to someone so they can message you.")
+            } else {
+                Button("Copy my contact link", action: publish)
+                    .font(theme.font(.body, .semibold))
+                    .accessibilityIdentifier("copy-contact-link")
+            }
+        } header: {
+            SectionTitle("Your contact link")
+        }
+        .themedRows()
     }
 
     static func isContactLink(_ text: String) -> Bool {
@@ -47,7 +65,7 @@ struct ContactsView: View {
 
     private func run(_ action: @escaping () async throws -> Void) {
         Task {
-            do { try await action(); error = nil } catch { self.error = error.localizedDescription }
+            do { try await action(); error = nil } catch { self.error = ErrorWording.message(for: error) }
         }
     }
 
@@ -75,25 +93,32 @@ struct ContactsView: View {
 }
 
 private struct ContactRow: View {
+    @Environment(\.theme) private var theme
     let contact: Contact
     let message: () -> Void
     let remove: () -> Void
 
     var body: some View {
-        HStack(spacing: 10) {
-            Avatar(name: contact.name, kind: contact.kind, size: 32)
+        HStack(spacing: 12) {
+            Avatar(face: Face(contact), size: 40)
             VStack(alignment: .leading, spacing: 2) {
-                Text(contact.name).font(contact.kind == .agent ? .body.monospaced() : .body)
+                HStack(spacing: 6) {
+                    Text(contact.name).font(theme.font(.body, .semibold)).foregroundStyle(theme.palette.ink).lineLimit(1)
+                    if contact.kind == .agent { AiLabel() }
+                }
                 Text(contact.devices.count == 1 ? "1 device" : "\(contact.devices.count) devices")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(theme.font(.subheadline)).foregroundStyle(theme.palette.muted)
             }
-            Spacer()
-            Button("Remove", role: .destructive, action: remove)
-                .buttonStyle(.borderless)
-                .accessibilityIdentifier("remove-contact")
-            Button("Message", action: message)
-                .buttonStyle(.borderedProminent)
+            Spacer(minLength: 8)
+            ActionButton(title: "Message", action: message)
                 .accessibilityIdentifier("message-contact")
+        }
+        .padding(.vertical, 2)
+        .swipeActions {
+            Button("Remove", role: .destructive, action: remove).accessibilityIdentifier("remove-contact")
+        }
+        .contextMenu {
+            Button("Remove contact", role: .destructive, action: remove)
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("contact")

@@ -1,0 +1,52 @@
+import SwiftUI
+
+/// What the session tells the person in passing, such as a join request sent or a failure: a note
+/// at the foot of the screen, above the composer in a conversation, that a tap or a few seconds
+/// put away. Everyday draws a dark rounded note; Terminal a square line under a phosphor outline.
+struct NoticeToast: View {
+    @Environment(Session.self) private var session
+    @Environment(\.theme) private var theme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        Group {
+            if let notice = session.notice {
+                Button { session.notice = nil } label: { NoticeLabel(text: notice) }
+                    .buttonStyle(.plain)
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 10)
+                    .accessibilityHint("Dismisses the note")
+                    .accessibilityIdentifier("notice")
+                    .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
+                    .task(id: notice) {
+                        AccessibilityNotification.Announcement(notice).post()
+                        try? await Task.sleep(for: .seconds(6))
+                        if session.notice == notice { session.notice = nil }
+                    }
+            }
+        }
+        .animation(.easeOut(duration: 0.25), value: session.notice)
+    }
+}
+
+private struct NoticeLabel: View {
+    @Environment(\.theme) private var theme
+    let text: String
+
+    var body: some View {
+        let palette = theme.palette
+        let shape = RoundedRectangle(cornerRadius: theme.terminal ? 4 : 16, style: .continuous)
+        Text(theme.terminal ? "> \(text)" : text)
+            .font(theme.font(.subheadline, .medium))
+            .foregroundStyle(theme.terminal ? palette.ink : palette.ground)
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: 520, alignment: .leading)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .background(theme.terminal ? palette.ground : palette.ink, in: shape)
+            .overlay {
+                if theme.terminal { shape.strokeBorder(palette.action, lineWidth: 1) }
+            }
+            .shadow(color: .black.opacity(theme.terminal ? 0 : 0.18), radius: 12, y: 4)
+    }
+}

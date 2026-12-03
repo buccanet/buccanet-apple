@@ -38,7 +38,9 @@ final class PeopleUITests: XCTestCase {
         let invitation = element(app, "invitation", containing: from)
         XCTAssertTrue(invitation.waitForExistence(timeout: 90), "the invitation did not show:\n\(app.debugDescription)")
         app.tap(invitation.buttons["accept-invitation"])
-        let room = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@ AND NOT (label CONTAINS 'invites')", from)).firstMatch
+        // The room's row names the inviter; the invitation and the note that confirms the answer name them too.
+        let room = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@ AND NOT (label CONTAINS 'invites') AND identifier != 'notice'", from)).firstMatch
         XCTAssertTrue(room.waitForExistence(timeout: 60), "the room did not open:\n\(app.debugDescription)")
         app.tap(room)
         say("The iPhone accepted your invitation", in: app)

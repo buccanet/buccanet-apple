@@ -5,7 +5,6 @@ import XCTest
 final class BuccanetUITests: XCTestCase {
     func testCreateRoomAndSend() throws {
         let app = XCUIApplication.buccanet()
-        app.launchArguments += ["-ApplePersistenceIgnoreState", "YES"]
         app.launch()
         // A device the relay forgot comes back to onboarding with this notice.
         if app.staticTexts["forgotten"].waitForExistence(timeout: 10) {
@@ -75,8 +74,11 @@ final class BuccanetCrossPlatformTests: XCTestCase {
 extension XCUIApplication {
     /// The app under test with the Keychain service of test runs, so the person's own device is
     /// never touched. TEST_FRESH=1 (TEST_RUNNER_TEST_FRESH for xcodebuild) starts it with no device.
+    /// The Mac app ignores the window state an earlier launch saved: a launch from a test gets no
+    /// open event from the Dock, so a saved state without a window would leave it windowless.
     static func buccanet() -> XCUIApplication {
         let app = XCUIApplication()
+        app.launchArguments += ["-ApplePersistenceIgnoreState", "YES"]
         app.launchEnvironment["BUCCANET_TEST_KEYCHAIN"] = "1"
         if ProcessInfo.processInfo.environment["TEST_FRESH"] == "1" {
             app.launchEnvironment["BUCCANET_TEST_FRESH"] = "1"

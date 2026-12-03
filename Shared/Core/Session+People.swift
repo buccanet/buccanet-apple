@@ -83,6 +83,14 @@ extension Session {
         await refreshRooms()
     }
 
+    /// Who can answer a join request: this person, and the room's other admins when it has some.
+    func waitingLine(_ request: PendingJoin) -> String {
+        guard let room = rooms.first(where: { $0.roomId == request.roomId }) else { return "Waiting for you" }
+        let mine = myDevices(in: room)
+        let otherAdmins = room.members.contains { $0.admin && !mine.contains($0.deviceId) }
+        return otherAdmins ? "Waiting for you or another admin" : "Waiting for you"
+    }
+
     /// Devices waiting in the person's devices room, each with the code its screen shows.
     var waitingDevices: [PendingJoin] {
         pending.filter { $0.code != nil }

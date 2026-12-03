@@ -8,8 +8,8 @@ struct BuccanetApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .themed()
                 .environment(session)
-                .tint(.buccanetSignal)
                 .task { await session.boot() }
                 .onChange(of: phase, initial: true) { session.active = phase == .active }
                 #if os(macOS)
@@ -25,14 +25,16 @@ struct BuccanetApp: App {
                 Divider()
                 Button("Contacts") { session.request = .contacts }.keyboardShortcut("k")
                 Button("Devices") { session.request = .devices }.keyboardShortcut("d", modifiers: [.command, .shift])
+                Button("Profile") { session.request = .profile }
             }
         }
         #endif
+        #if os(macOS)
+        Settings {
+            AppearanceView(showsDone: false)
+                .themed()
+                .frame(width: 460, height: 300)
+        }
+        #endif
     }
-}
-
-extension Color {
-    /// The one accent of Buccanet; agents get a cool blue, people the signal green.
-    static let buccanetSignal = Color(red: 0.62, green: 0.82, blue: 0.10)
-    static let buccanetAgent = Color(red: 0.36, green: 0.66, blue: 0.95)
 }

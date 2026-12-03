@@ -16,6 +16,9 @@ final class Session {
 
     var status: Status = .loading
     var me: (deviceId: String, name: String)?
+    /// The id of this device's profile photo, which the person's other devices share.
+    var myPhoto: String?
+    let photos = PhotoStore()
     var rooms: [RoomInfo] = []
     var messages: [String: [ChatMessage]] = [:]
     var pending: [PendingJoin] = []
@@ -23,6 +26,8 @@ final class Session {
     var contacts: [Contact] = []
     var devices: [DeviceInfo] = []
     var invitations: [Invitation] = []
+    /// Presence, typing and read positions of each room's members, by room.
+    var activity: [String: [Activity]] = [:]
     /// The room the list shows, set from outside the list when Message opens a direct chat.
     var selectedRoom: String?
     var live = false
@@ -33,12 +38,16 @@ final class Session {
     var forgotten: String?
     /// A sheet asked for from outside the view tree, such as the Mac menu bar.
     var request: SheetRequest?
+    /// Join requests whose card the person put away in their room; each stays in People and in the
+    /// room list until it is answered, and the cards come back on the next launch.
+    var hiddenJoinCards: Set<String> = []
 
     enum SheetRequest {
         case newRoom
         case join
         case contacts
         case devices
+        case profile
     }
 
     private(set) var client: BuccanetClient?
@@ -64,7 +73,7 @@ final class Session {
         do {
             await begin(try BuccanetClient.restore(state: stored, host: newHost()))
         } catch {
-            status = .failed(error.localizedDescription)
+            status = .failed(ErrorWording.message(for: error))
         }
     }
 
@@ -87,7 +96,7 @@ final class Session {
         } catch let BuccanetError.Failed(_, code) where code == Self.deviceUnknown {
             forget()
         } catch {
-            status = .failed(error.localizedDescription)
+            status = .failed(ErrorWording.message(for: error))
         }
     }
 
@@ -101,9 +110,13 @@ final class Session {
         follower?.cancel()
         client = nil
         me = nil
+        myPhoto = nil
+        photos.reset()
+        hiddenJoinCards = []
         rooms = []
         messages = [:]
         pending = []
+        activity = [:]
         contacts = []
         devices = []
         invitations = []
@@ -112,7 +125,7 @@ final class Session {
             try Keychain.archive()
             forgotten = "The relay no longer knows this device. Its keys are set aside in the Keychain, and you can create a new device."
         } catch {
-            forgotten = "The relay no longer knows this device, and its keys could not be set aside: \(error.localizedDescription)"
+            forgotten = "The relay no longer knows this device, and its keys could not be set aside in the Keychain."
         }
         status = .needsDevice
     }
@@ -123,8 +136,10 @@ final class Session {
         forgotten = nil
         status = .ready
         if alerts == nil { alerts = Alerts(session: self) }
+        photos.source = { await client.photo(id: $0) }
         try await client.sync()
         await refreshRooms()
+        await refreshMyPhoto()
         await loadAll(client)
         await refreshPeople()
         follower = Task.detached { await client.run() }
@@ -140,6 +155,7 @@ final class Session {
         let (history, requests) = await (Self.messages(client, roomIds), Self.requests(client, adminRooms))
         messages.merge(history) { _, loaded in loaded }
         pending = requests
+        activity = Dictionary(uniqueKeysWithValues: roomIds.map { ($0, client.activity(roomId: $0)) })
     }
 
     private nonisolated static func messages(_ client: BuccanetClient, _ roomIds: [String]) async -> [String: [ChatMessage]] {
@@ -210,8 +226,10 @@ final class Session {
         await refreshRooms()
     }
 
+    /// The Keychain refused the device's state; its reason stays in the log.
     fileprivate func saveFailed(_ error: Error) {
-        notice = "\(error.localizedDescription) Recent changes may be lost when the app restarts."
+        Logger(subsystem: "chat.buccanet", category: "keychain").error("saving state failed: \(error.localizedDescription)")
+        notice = "This device could not save its latest changes, so they may be lost when the app restarts."
     }
 
     fileprivate func apply(_ event: ClientEvent) async {
@@ -227,7 +245,11 @@ final class Session {
         case let .joinRequested(request):
             pending.removeAll { $0.requestId == request.requestId }
             pending.append(request)
-        case .joinedRoom, .roomUpdated, .leftRoom:
+        case .roomUpdated:
+            // A photo change arrives as a room update, from a member or from another of my devices.
+            await refreshRooms()
+            await refreshMyPhoto()
+        case .joinedRoom, .leftRoom:
             await refreshRooms()
         case let .historyImported(roomId, count, sharedBy):
             await refreshMessages(roomId)
@@ -244,8 +266,10 @@ final class Session {
             self.devices = devices
         case .invited:
             await refreshInvitations()
-        // Presence and typing have no screen in this app yet.
-        case .activity, .error:
+        case let .activity(roomId, activity):
+            record(activity, in: roomId)
+        case .error:
+            // The run loop reports a lost connection here; the live state already shows it.
             break
         }
     }
