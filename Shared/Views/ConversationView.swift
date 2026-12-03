@@ -30,7 +30,7 @@ struct ConversationView: View {
             }
             composer
         }
-        .navigationTitle(room.title ?? "Untitled room")
+        .navigationTitle(room.name ?? "Untitled room")
         .toolbar {
             ToolbarItem { Button("People", systemImage: "person.2") { showPeople = true } }
             ToolbarItem { Button("Invite", systemImage: "person.badge.plus") { Task { invite = try? await session.invite(room.roomId) } } }

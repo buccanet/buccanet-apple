@@ -13,7 +13,12 @@ struct OnboardingView: View {
                 .font(.largeTitle.weight(.semibold))
             Text("Every message is end to end encrypted with MLS. Your keys are created on this device and stay in its Keychain.")
                 .foregroundStyle(.secondary)
+            if let forgotten = session.forgotten {
+                Text(forgotten).font(.footnote).accessibilityIdentifier("forgotten")
+            }
+            // A name is written as the person spells it, never corrected.
             TextField("Your name", text: $name)
+                .autocorrectionDisabled()
                 .textFieldStyle(.roundedBorder)
                 .accessibilityIdentifier("name")
             if let error {

@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import os
 
 /// One Buccanet device for the app: owns the Rust client, mirrors its state for SwiftUI,
 /// and persists every change in the Keychain.
@@ -20,6 +21,8 @@ final class Session {
     var pending: [PendingJoin] = []
     var live = false
     var notice: String?
+    /// Why onboarding shows again, when the relay forgot the device this app held.
+    var forgotten: String?
     /// A sheet asked for from outside the view tree, such as the Mac menu bar.
     var request: SheetRequest?
 
@@ -29,6 +32,7 @@ final class Session {
     }
 
     private var client: BuccanetClient?
+    private var host: Host?
     private var follower: Task<Void, Never>?
 
     /// Set per build configuration in project.yml: the local relay in Debug, production in Release.
@@ -45,7 +49,7 @@ final class Session {
             return
         }
         do {
-            await begin(try BuccanetClient.restore(state: stored, host: Host(session: self)))
+            await begin(try BuccanetClient.restore(state: stored, host: newHost()))
         } catch {
             status = .failed(error.localizedDescription)
         }
@@ -53,7 +57,13 @@ final class Session {
 
     /// Registers the device; a registration failure stays with the caller, the onboarding view.
     func createDevice(name: String) async throws {
-        await begin(try await BuccanetClient.register(relayUrl: relayURL, name: name, kind: .human, host: Host(session: self)))
+        await begin(try await BuccanetClient.register(relayUrl: relayURL, name: name, kind: .human, host: newHost()))
+    }
+
+    private func newHost() -> Host {
+        let host = Host(session: self)
+        self.host = host
+        return host
     }
 
     /// The onboarding view is gone once the status is ready, so a startup failure after that
@@ -61,14 +71,39 @@ final class Session {
     private func begin(_ client: BuccanetClient) async {
         do {
             try await start(client)
+        } catch let BuccanetError.Failed(_, code) where code == Self.deviceUnknown {
+            forget()
         } catch {
             status = .failed(error.localizedDescription)
         }
     }
 
+    /// The relay's code for a device it no longer knows, such as one a fresh relay never saw.
+    private static let deviceUnknown = "device_unknown"
+
+    /// Only the relay's device_unknown means the device is gone: its blob moves to an archive in
+    /// the Keychain, no later save writes it back, and onboarding offers a new device.
+    private func forget() {
+        host?.retire()
+        follower?.cancel()
+        client = nil
+        me = nil
+        rooms = []
+        messages = [:]
+        pending = []
+        do {
+            try Keychain.archive()
+            forgotten = "The relay no longer knows this device. Its keys are set aside in the Keychain, and you can create a new device."
+        } catch {
+            forgotten = "The relay no longer knows this device, and its keys could not be set aside: \(error.localizedDescription)"
+        }
+        status = .needsDevice
+    }
+
     private func start(_ client: BuccanetClient) async throws {
         self.client = client
         me = (client.deviceId(), client.name())
+        forgotten = nil
         status = .ready
         try await client.sync()
         await refreshRooms()
@@ -83,7 +118,8 @@ final class Session {
 
     func refreshRooms() async {
         guard let client else { return }
-        rooms = await client.rooms().sorted { $0.lastSeq > $1.lastSeq }
+        // The person's devices room links its devices; it holds no conversation.
+        rooms = await client.rooms().filter { !$0.devices }.sorted { $0.lastSeq > $1.lastSeq }
     }
 
     func refreshMessages(_ roomId: String) async {
@@ -154,7 +190,10 @@ final class Session {
             notice = "Your request to join was declined."
         case let .connection(isLive):
             live = isLive
-        case .error:
+        case .deviceUnknown:
+            forget()
+        // Presence, typing, contacts, devices and invitations have no screen in this app yet.
+        case .activity, .contactsUpdated, .devicesUpdated, .invited, .error:
             break
         }
     }
@@ -163,6 +202,8 @@ final class Session {
 /// Bridges the SDK callbacks, which arrive on Rust threads, to the main actor.
 private final class Host: BuccanetHost, @unchecked Sendable {
     private weak var session: Session?
+    /// Set once the relay forgot the device, so the client's last saves stay out of the Keychain.
+    private let retired = OSAllocatedUnfairLock(initialState: false)
 
     init(session: Session) {
         self.session = session
@@ -172,7 +213,12 @@ private final class Host: BuccanetHost, @unchecked Sendable {
         Task { @MainActor [weak session] in await session?.apply(event) }
     }
 
+    func retire() {
+        retired.withLock { $0 = true }
+    }
+
     func saveState(state: Data) {
+        if retired.withLock({ $0 }) { return }
         do {
             try Keychain.save(state)
         } catch {

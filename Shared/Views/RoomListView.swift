@@ -49,10 +49,10 @@ private struct RoomRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Avatar(name: room.title ?? "Room", kind: .human, size: 40)
+            Avatar(name: room.name ?? "Room", kind: .human, size: 40)
             VStack(alignment: .leading, spacing: 2) {
                 HStack {
-                    Text(room.title ?? "Untitled room").font(.headline).lineLimit(1)
+                    Text(room.name ?? "Untitled room").font(.headline).lineLimit(1)
                     let agents = room.members.filter { $0.kind == .agent }.count
                     if agents > 0 {
                         Text("\(agents) ai").font(.caption.monospaced()).foregroundStyle(Color.buccanetAgent)

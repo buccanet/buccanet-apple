@@ -13,7 +13,9 @@ struct JoinView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Invite link", text: $link).accessibilityIdentifier("invite-link")
+                    TextField("Invite link", text: $link)
+                        .autocorrectionDisabled()
+                        .accessibilityIdentifier("invite-link")
                     #if os(iOS)
                     PasteButton(payloadType: String.self) { strings in
                         if let pasted = strings.first(where: Self.isInviteLink) { link = pasted }

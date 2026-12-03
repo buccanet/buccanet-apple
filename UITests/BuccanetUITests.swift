@@ -9,6 +9,10 @@ final class BuccanetUITests: XCTestCase {
         app.launch()
         let name = app.textFields["name"]
         if name.waitForExistence(timeout: 10) {
+            // A device the relay forgot comes back to onboarding with this notice.
+            if app.staticTexts["forgotten"].exists {
+                print("onboarding after a forgotten device: \(app.staticTexts["forgotten"].label)")
+            }
             app.type("Apple Tester", into: name)
             app.tap(app.buttons["start"])
         }

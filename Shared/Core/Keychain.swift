@@ -5,6 +5,9 @@ import Security
 enum Keychain {
     private static let service = "chat.buccanet.device"
     private static let account = "state"
+    private static let archivePrefix = "archived-"
+    /// Archived blobs kept, the newest first, as the web app keeps them.
+    private static let archivesKept = 3
 
     /// A Keychain call that returned something other than success, with its OSStatus.
     struct Failure: LocalizedError {
@@ -18,7 +21,7 @@ enum Keychain {
 
     /// kSecUseDataProtectionKeychain would keep the Mac item in the data protection keychain,
     /// but it needs a team signed build and DEVELOPMENT_TEAM is empty, so it is not set.
-    private static var query: [String: Any] {
+    private static func query(_ account: String) -> [String: Any] {
         [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
@@ -27,7 +30,7 @@ enum Keychain {
     }
 
     static func load() -> Data? {
-        var lookup = query
+        var lookup = query(account)
         lookup[kSecReturnData as String] = true
         var item: CFTypeRef?
         guard SecItemCopyMatching(lookup as CFDictionary, &item) == errSecSuccess else { return nil }
@@ -35,14 +38,43 @@ enum Keychain {
     }
 
     static func save(_ data: Data) throws {
+        try save(data, account: account)
+    }
+
+    /// Sets the device blob aside under an archive account and drops the oldest archives, so the
+    /// keys of a device the relay forgot stay on this device while a new one starts.
+    static func archive() throws {
+        guard let data = load() else { return }
+        try save(data, account: "\(archivePrefix)\(Int(Date().timeIntervalSince1970 * 1000))")
+        SecItemDelete(query(account) as CFDictionary)
+        for surplus in archives().dropFirst(archivesKept) {
+            SecItemDelete(query(surplus) as CFDictionary)
+        }
+    }
+
+    private static func save(_ data: Data, account: String) throws {
         let update: [String: Any] = [
             kSecValueData as String: data,
             kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
         ]
-        var status = SecItemUpdate(query as CFDictionary, update as CFDictionary)
+        var status = SecItemUpdate(query(account) as CFDictionary, update as CFDictionary)
         if status == errSecItemNotFound {
-            status = SecItemAdd(query.merging(update) { $1 } as CFDictionary, nil)
+            status = SecItemAdd(query(account).merging(update) { $1 } as CFDictionary, nil)
         }
         guard status == errSecSuccess else { throw Failure(status: status) }
+    }
+
+    /// The archive accounts, the newest first.
+    private static func archives() -> [String] {
+        let lookup: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecMatchLimit as String: kSecMatchLimitAll,
+            kSecReturnAttributes as String: true,
+        ]
+        var items: CFTypeRef?
+        guard SecItemCopyMatching(lookup as CFDictionary, &items) == errSecSuccess, let found = items as? [[String: Any]] else { return [] }
+        let accounts = found.compactMap { $0[kSecAttrAccount as String] as? String }.filter { $0.hasPrefix(archivePrefix) }
+        return accounts.sorted { (Int($0.dropFirst(archivePrefix.count)) ?? 0) > (Int($1.dropFirst(archivePrefix.count)) ?? 0) }
     }
 }
