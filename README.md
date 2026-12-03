@@ -2,6 +2,8 @@
 
 The native SwiftUI app for iOS and macOS. The Rust core is built from `vendor/buccanet` into an XCFramework, and the device keys stay in the Keychain.
 
+Besides rooms, the app holds the person behind the device. Contacts come from People in a room or from a contact link, and Message opens a direct chat with one. Invitations from people who are no contact wait in the room list for Accept or Decline. Devices links a new device once both screens show the same code, joins this one to another device's person, and unlinks a device.
+
 ## Build
 
 Needs Xcode, Rust with the `aarch64-apple-ios`, `aarch64-apple-ios-sim` and `aarch64-apple-darwin` targets, XcodeGen and `uv`.
@@ -21,7 +23,8 @@ The tests run against a local v2 relay. Debug builds reach it on 8758; another p
 
 1. `BuccanetMacTests`: a session round trip on the Mac (device, room, message, restore from the Keychain).
 2. `BuccanetUITests/BuccanetUITests`: create a room and send, on the iOS simulator.
-3. `BuccanetUITests/BuccanetCrossPlatformTests`: join a room created by `bucca` or the web app, read its history and reply. It takes `TEST_RUNNER_TEST_INVITE` (the whole invite link, with the `#` fragment that carries the admins' request keys), `TEST_RUNNER_TEST_ROOM_TITLE`, `TEST_RUNNER_TEST_HISTORY` and, to wait for a live answer, `TEST_RUNNER_TEST_REPLY`.
+3. `BuccanetUITests/BuccanetCrossPlatformTests`: join a room created by `bucca` or the web app, read its history and reply. It takes `TEST_RUNNER_TEST_INVITE` (the whole invite link, with the `#` fragment that carries the admins' request keys), `TEST_RUNNER_TEST_ROOM_TITLE`, `TEST_RUNNER_TEST_HISTORY` and, to wait for a live answer, `TEST_RUNNER_TEST_REPLY`. With `TEST_RUNNER_TEST_ADD_CONTACT`, it then adds the room's other person from People.
+4. `BuccanetUITests/PeopleUITests`: contacts, direct chats, invitations and devices, each played against `bucca` profiles. `testPublishContactLink` hands out the contact link; `testContactAndDirect` adds `TEST_CONTACT` (a contact link) and messages `TEST_PEER` until `TEST_ANSWER` arrives; `testAcceptInvitation` accepts the invitation of `TEST_FROM`; `testLinkDevice` lets in the device that opened its link and waits for `TEST_DEVICE` in the list; `testJoinAsDevice` joins the person of `TEST_LINK` on a fresh device and waits for its contact `TEST_CONTACT`. Each variable takes the `TEST_RUNNER_` prefix. What the app hands out (contact link, device link, codes) goes to files in `TEST_OUT`, which the driving script reads while the test runs.
 
 ## License
 

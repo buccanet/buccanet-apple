@@ -20,9 +20,11 @@ struct OnboardingView: View {
             TextField("Your name", text: $name)
                 .autocorrectionDisabled()
                 .textFieldStyle(.roundedBorder)
+                .submitLabel(.go)
+                .onSubmit { Task { await create() } }
                 .accessibilityIdentifier("name")
             if let error {
-                Text(error).foregroundStyle(.red).font(.footnote)
+                Text(error).foregroundStyle(.red).font(.footnote).accessibilityIdentifier("onboarding-error")
             }
             Button {
                 Task { await create() }
@@ -38,6 +40,7 @@ struct OnboardingView: View {
     }
 
     private func create() async {
+        guard !busy, !name.trimmingCharacters(in: .whitespaces).isEmpty else { return }
         busy = true
         do {
             try await session.createDevice(name: name.trimmingCharacters(in: .whitespaces))

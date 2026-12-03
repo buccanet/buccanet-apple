@@ -1,0 +1,98 @@
+import Foundation
+
+/// The person behind this device: contacts, direct chats, invitations and the person's devices.
+extension Session {
+    func refreshPeople() async {
+        guard let client else { return }
+        contacts = await client.contacts()
+        devices = await client.devices()
+        await refreshInvitations()
+    }
+
+    func refreshInvitations() async {
+        guard let client else { return }
+        invitations = await client.invitations()
+    }
+
+    /// The link that adds this person as a contact; it names the mailbox invitations reach.
+    func contactLink() async throws -> String {
+        guard let client else { return "" }
+        return try await client.contactLink()
+    }
+
+    func addContact(link: String) async throws {
+        guard let client else { return }
+        contacts = try await client.addContactLink(link: link)
+    }
+
+    func addContact(personId: String) async throws {
+        guard let client else { return }
+        contacts = try await client.addContact(personId: personId)
+    }
+
+    func removeContact(_ personId: String) async throws {
+        guard let client else { return }
+        contacts = try await client.removeContact(personId: personId)
+    }
+
+    func contact(for member: MemberInfo) -> Contact? {
+        guard let personId = member.personId else { return nil }
+        return contacts.first { $0.personId == personId }
+    }
+
+    /// True for a member that is one of this person's own devices.
+    func isOwnDevice(_ member: MemberInfo) -> Bool {
+        member.deviceId == me?.deviceId || devices.contains { $0.deviceId == member.deviceId }
+    }
+
+    /// Opens the direct chat with a person, the one this device has or a new one, and shows it.
+    func openDirect(_ personId: String) async throws {
+        guard let client else { return }
+        let room = try await client.openDirect(personId: personId)
+        await refreshRooms()
+        selectedRoom = room.roomId
+    }
+
+    func answer(_ invitation: Invitation, accept: Bool) async throws {
+        guard let client else { return }
+        if accept {
+            try await client.acceptInvitation(letterId: invitation.letterId)
+            notice = "Invitation accepted. The room opens once \(invitation.name) lets you in."
+        } else {
+            try await client.declineInvitation(letterId: invitation.letterId)
+        }
+        await refreshInvitations()
+    }
+
+    /// The link that adds a new device to this person.
+    func linkDevice() async throws -> String {
+        guard let client else { return "" }
+        return try await client.linkDevice()
+    }
+
+    /// Asks to join a person's devices; returns the code this screen shows.
+    func joinAsDevice(link: String) async throws -> String {
+        guard let client else { return "" }
+        return try await client.joinAsDevice(link: link)
+    }
+
+    func unlinkDevice(_ deviceId: String) async throws {
+        guard let client else { return }
+        try await client.unlinkDevice(deviceId: deviceId)
+        devices = await client.devices()
+        await refreshRooms()
+    }
+
+    /// Devices waiting in the person's devices room, each with the code its screen shows.
+    var waitingDevices: [PendingJoin] {
+        pending.filter { $0.code != nil }
+    }
+
+    /// The name a room shows: its title, or for a direct chat the other person, from the members
+    /// once that person joined and from the contacts before.
+    func displayName(_ room: RoomInfo) -> String? {
+        if let name = room.name { return name }
+        guard let peer = room.peer else { return nil }
+        return contacts.first { $0.personId == peer }?.name
+    }
+}

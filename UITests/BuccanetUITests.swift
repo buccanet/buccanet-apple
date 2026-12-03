@@ -7,15 +7,11 @@ final class BuccanetUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments += ["-ApplePersistenceIgnoreState", "YES"]
         app.launch()
-        let name = app.textFields["name"]
-        if name.waitForExistence(timeout: 10) {
-            // A device the relay forgot comes back to onboarding with this notice.
-            if app.staticTexts["forgotten"].exists {
-                print("onboarding after a forgotten device: \(app.staticTexts["forgotten"].label)")
-            }
-            app.type("Apple Tester", into: name)
-            app.tap(app.buttons["start"])
+        // A device the relay forgot comes back to onboarding with this notice.
+        if app.staticTexts["forgotten"].waitForExistence(timeout: 10) {
+            print("onboarding after a forgotten device: \(app.staticTexts["forgotten"].label)")
         }
+        app.onboard(as: "Apple Tester")
         app.openSheet(menuItem: "New Room", button: "new-room")
         let title = app.descendants(matching: .any).matching(identifier: "room-title").firstMatch
         XCTAssertTrue(title.waitForExistence(timeout: 5))
@@ -46,11 +42,7 @@ final class BuccanetCrossPlatformTests: XCTestCase {
         let history = try XCTUnwrap(environment["TEST_HISTORY"], "TEST_HISTORY is required")
         let app = XCUIApplication()
         app.launch()
-        let name = app.textFields["name"]
-        if name.waitForExistence(timeout: 10) {
-            app.type("Iphone", into: name)
-            app.tap(app.buttons["start"])
-        }
+        app.onboard(as: "Iphone")
         app.openSheet(menuItem: "Join Room", button: "join")
         let field = app.textFields["invite-link"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
@@ -68,6 +60,14 @@ final class BuccanetCrossPlatformTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["The iPhone read your history"].waitForExistence(timeout: 15))
         if let reply = environment["TEST_REPLY"] {
             XCTAssertTrue(app.staticTexts[reply].waitForExistence(timeout: 30))
+        }
+        // With TEST_ADD_CONTACT, the app adds the room's other person from People, which then offers Message.
+        if environment["TEST_ADD_CONTACT"] != nil {
+            app.tap(app.buttons["People"])
+            let add = app.buttons["member-add-contact"].firstMatch
+            XCTAssertTrue(add.waitForExistence(timeout: 30), "no member to add")
+            app.tap(add)
+            XCTAssertTrue(app.buttons["member-message"].firstMatch.waitForExistence(timeout: 20), "the member did not become a contact")
         }
     }
 }
@@ -102,6 +102,18 @@ extension XCUIApplication {
         XCTAssertTrue(keyboards.firstMatch.waitForExistence(timeout: 5))
         #endif
         field.typeText(text)
+    }
+
+    /// Creates a device named `name` when the app shows onboarding. Return starts, as a person
+    /// does; Start is the fallback when the keyboard kept the key.
+    func onboard(as name: String) {
+        let field = textFields["name"]
+        guard field.waitForExistence(timeout: 10) else { return }
+        type(name + "\n", into: field)
+        if !buttons["new-room"].waitForExistence(timeout: 5), buttons["start"].exists {
+            tap(buttons["start"])
+        }
+        XCTAssertTrue(buttons["new-room"].waitForExistence(timeout: 30), "onboarding did not finish:\n\(debugDescription)")
     }
 
     /// Opens a sheet from the File menu on the Mac and from the room list's toolbar on the iPhone.

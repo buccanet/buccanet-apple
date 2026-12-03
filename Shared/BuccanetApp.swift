@@ -20,6 +20,9 @@ struct BuccanetApp: App {
             CommandGroup(replacing: .newItem) {
                 Button("New Room") { session.request = .newRoom }.keyboardShortcut("n")
                 Button("Join Room") { session.request = .join }.keyboardShortcut("j")
+                Divider()
+                Button("Contacts") { session.request = .contacts }.keyboardShortcut("k")
+                Button("Devices") { session.request = .devices }.keyboardShortcut("d", modifiers: [.command, .shift])
             }
         }
         #endif

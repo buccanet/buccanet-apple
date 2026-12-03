@@ -30,14 +30,14 @@ struct ConversationView: View {
             }
             composer
         }
-        .navigationTitle(room.name ?? "Untitled room")
+        .navigationTitle(session.displayName(room) ?? "Untitled room")
         .toolbar {
             ToolbarItem { Button("People", systemImage: "person.2") { showPeople = true } }
             ToolbarItem { Button("Invite", systemImage: "person.badge.plus") { Task { invite = try? await session.invite(room.roomId) } } }
         }
         .sheet(isPresented: $showPeople) { MembersView(room: room) }
         .alert("Invite link", isPresented: Binding(get: { invite != nil }, set: { if !$0 { invite = nil } })) {
-            Button("Copy") { copy(invite ?? "") }
+            Button("Copy") { Clipboard.copy(invite ?? "") }
             Button("Close", role: .cancel) {}
         } message: {
             Text(invite ?? "")
@@ -68,15 +68,6 @@ struct ConversationView: View {
         Task {
             do { try await session.send(text, to: room.roomId) } catch { self.error = error.localizedDescription; draft = text }
         }
-    }
-
-    private func copy(_ text: String) {
-        #if os(iOS)
-        UIPasteboard.general.string = text
-        #else
-        NSPasteboard.general.clearContents()
-        NSPasteboard.general.setString(text, forType: .string)
-        #endif
     }
 }
 

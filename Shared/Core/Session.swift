@@ -19,6 +19,12 @@ final class Session {
     var rooms: [RoomInfo] = []
     var messages: [String: [ChatMessage]] = [:]
     var pending: [PendingJoin] = []
+    /// The person's contacts, devices, and the invitations waiting for an answer.
+    var contacts: [Contact] = []
+    var devices: [DeviceInfo] = []
+    var invitations: [Invitation] = []
+    /// The room the list shows, set from outside the list when Message opens a direct chat.
+    var selectedRoom: String?
     var live = false
     var notice: String?
     /// Why onboarding shows again, when the relay forgot the device this app held.
@@ -29,9 +35,11 @@ final class Session {
     enum SheetRequest {
         case newRoom
         case join
+        case contacts
+        case devices
     }
 
-    private var client: BuccanetClient?
+    private(set) var client: BuccanetClient?
     private var host: Host?
     private var follower: Task<Void, Never>?
 
@@ -91,6 +99,10 @@ final class Session {
         rooms = []
         messages = [:]
         pending = []
+        contacts = []
+        devices = []
+        invitations = []
+        selectedRoom = nil
         do {
             try Keychain.archive()
             forgotten = "The relay no longer knows this device. Its keys are set aside in the Keychain, and you can create a new device."
@@ -109,10 +121,12 @@ final class Session {
         await refreshRooms()
         for room in rooms {
             await refreshMessages(room.roomId)
-            if room.admin {
-                pending += (try? await client.pendingRequests(roomId: room.roomId)) ?? []
-            }
         }
+        // The devices room stays out of the list, and a device waiting there shows in Devices.
+        for room in await client.rooms() where room.admin {
+            pending += (try? await client.pendingRequests(roomId: room.roomId)) ?? []
+        }
+        await refreshPeople()
         follower = Task.detached { await client.run() }
     }
 
@@ -192,8 +206,14 @@ final class Session {
             live = isLive
         case .deviceUnknown:
             forget()
-        // Presence, typing, contacts, devices and invitations have no screen in this app yet.
-        case .activity, .contactsUpdated, .devicesUpdated, .invited, .error:
+        case let .contactsUpdated(contacts):
+            self.contacts = contacts
+        case let .devicesUpdated(devices):
+            self.devices = devices
+        case .invited:
+            await refreshInvitations()
+        // Presence and typing have no screen in this app yet.
+        case .activity, .error:
             break
         }
     }
