@@ -7,10 +7,11 @@ struct DevicesView: View {
     @Environment(\.theme) private var theme
     @State private var link: String?
     @State private var error: String?
+    @State private var joining = false
 
     var body: some View {
         NavigationStack {
-            List {
+            GroupedList {
                 Section {
                     ForEach(session.devices, id: \.deviceId) { device in
                         DeviceRow(device: device) { unlink(device) }
@@ -26,17 +27,13 @@ struct DevicesView: View {
                     if let link {
                         LinkCard(link: link, identifier: "device-link", note: "Open it on the new device, then let it in here once both show the same code.")
                     } else {
-                        Button("Link a device", action: makeLink)
-                            .font(theme.font(.body, .semibold))
+                        Button(action: makeLink) { RowLabel("Link a device") }
+                            .rowButton()
                             .accessibilityIdentifier("link-device")
                     }
-                    NavigationLink { JoinAsDeviceView(close: { dismiss() }) } label: {
-                        Text("Join as a device").font(theme.font(.body)).foregroundStyle(theme.palette.ink)
-                    }
-                    .accessibilityIdentifier("join-as-device")
+                    joinAsDevice
                 } footer: {
-                    Text("Your devices share your contacts and direct chats. A new device joins once you check its code here.")
-                        .font(theme.font(.footnote)).foregroundStyle(theme.palette.muted)
+                    SectionFooter("Your devices share your contacts and direct chats. A new device joins once you check its code here.")
                 }
                 .themedRows()
                 if let error { ErrorText(error).themedRows() }
@@ -46,6 +43,23 @@ struct DevicesView: View {
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }
         .macSheet(width: 480, height: 560)
+    }
+
+    /// The page that makes this app one of the person's devices. The iPhone opens it from a row with
+    /// a chevron, the Mac from a push button.
+    @ViewBuilder
+    private var joinAsDevice: some View {
+        #if os(macOS)
+        Button { joining = true } label: { RowLabel("Join as a device") }
+            .rowButton()
+            .accessibilityIdentifier("join-as-device")
+            .navigationDestination(isPresented: $joining) { JoinAsDeviceView(close: { dismiss() }) }
+        #else
+        NavigationLink { JoinAsDeviceView(close: { dismiss() }) } label: {
+            Text("Join as a device").font(theme.font(.body)).foregroundStyle(theme.palette.ink)
+        }
+        .accessibilityIdentifier("join-as-device")
+        #endif
     }
 
     private func run(_ action: @escaping () async throws -> Void) {

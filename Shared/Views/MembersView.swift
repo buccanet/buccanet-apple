@@ -4,13 +4,12 @@ import SwiftUI
 struct MembersView: View {
     @Environment(Session.self) private var session
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.theme) private var theme
     let room: RoomInfo
     @State private var error: String?
 
     var body: some View {
         NavigationStack {
-            List {
+            GroupedList {
                 let pending = session.pending.filter { $0.roomId == room.roomId }
                 if !pending.isEmpty {
                     Section {
@@ -30,9 +29,7 @@ struct MembersView: View {
                 } header: {
                     SectionTitle(room.members.count == 1 ? "1 member" : "\(room.members.count) members")
                 } footer: {
-                    Text("Messages and names are end to end encrypted with MLS. The relay keeps sealed messages for 30 days and holds no member list.")
-                        .font(theme.font(.footnote))
-                        .foregroundStyle(theme.palette.muted)
+                    SectionFooter("Messages and names are end to end encrypted with MLS. The relay keeps sealed messages for 30 days and holds no member list.")
                 }
                 .themedRows()
             }

@@ -145,23 +145,39 @@ private struct ThemedTitle: ViewModifier {
 
 /// A list or form on the preset's grounds; Everyday light keeps the system's grouped colours.
 /// Terminal on the iPhone draws square rows split by hairlines, as its conversation lines are.
+/// A Mac form is grouped like System Settings: its labels take the width they need and its
+/// sections are inset cards.
 private struct ThemedList: ViewModifier {
     @Environment(\.theme) private var theme
 
     func body(content: Content) -> some View {
         if let ground = theme.palette.listGround {
-            lines(content).scrollContentBackground(.hidden).background(ground)
+            platform(content).scrollContentBackground(.hidden).background(ground)
         } else {
-            content
+            platform(content)
         }
     }
 
     @ViewBuilder
-    private func lines(_ content: Content) -> some View {
+    private func platform(_ content: Content) -> some View {
         #if os(iOS)
         if theme.terminal { content.listStyle(.plain) } else { content }
         #else
-        content
+        content.formStyle(.grouped)
+        #endif
+    }
+}
+
+/// The body of a sheet or of Settings: a list on the iPhone, a form on the Mac, where only a form
+/// draws grouped sections. `themedList()` sets its style.
+struct GroupedList<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        #if os(macOS)
+        Form { content }
+        #else
+        List { content }
         #endif
     }
 }
@@ -207,3 +223,4 @@ extension View {
         #endif
     }
 }
+

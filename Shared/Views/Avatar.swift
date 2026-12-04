@@ -54,7 +54,9 @@ struct Avatar: View {
             .overlay(alignment: .bottomTrailing) {
                 if agent && size >= 32 && !theme.terminal { AiBadge().offset(x: 4, y: 4) }
             }
+            // Square at its size wherever it sits, toolbars included.
             .frame(width: size, height: size)
+            .aspectRatio(1, contentMode: .fit)
             .accessibilityElement(children: .ignore)
             .accessibilityHidden(true)
             .task(id: face.photo) {

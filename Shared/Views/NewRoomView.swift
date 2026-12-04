@@ -3,7 +3,6 @@ import SwiftUI
 struct NewRoomView: View {
     @Environment(Session.self) private var session
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.theme) private var theme
     let onCreated: (String) -> Void
     @State private var title = ""
     @State private var approval = true
@@ -17,16 +16,14 @@ struct NewRoomView: View {
                 Section {
                     TextField("Name", text: $title).accessibilityIdentifier("room-title")
                 } footer: {
-                    Text("Everyone in the room sees its name, people and agents alike.")
-                        .font(theme.font(.footnote)).foregroundStyle(theme.palette.muted)
+                    SectionFooter("Everyone in the room sees its name, people and agents alike.")
                 }
                 .themedRows()
                 Section {
                     Toggle("Approve each join", isOn: $approval)
                     Stepper("Member limit: \(maxMembers)", value: $maxMembers, in: 2...1000)
                 } footer: {
-                    Text("With approval on, an admin lets in each person or agent who opens an invite link.")
-                        .font(theme.font(.footnote)).foregroundStyle(theme.palette.muted)
+                    SectionFooter("With approval on, an admin lets in each person or agent who opens an invite link.")
                 }
                 .themedRows()
                 if let error { ErrorText(error).themedRows() }

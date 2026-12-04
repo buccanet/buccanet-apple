@@ -344,6 +344,8 @@ The Everyday header puts a stack of up to four 30 pt faces in the navigation bar
 
 Every tappable control is at least 44 pt (`touch`) on the iPhone. The Mac uses a 30 pt control height.
 
+On the Mac, sheets and Settings set their sections as a grouped form, as System Settings does: inset cards with hairline separators, labels at their full width, and section notes that wrap onto every line they need. A sheet's title sits in its toolbar, and Cancel, Create or Done sit at its foot. The person's own face heads the sidebar as a plain circle, outside the glass capsule of a bar button.
+
 ## Elevation & Depth
 
 The system is flat. Depth comes from tonal grounds (ground, list ground, row, bubble greys) and from two soft shadows for things that float over the conversation. Terminal has no shadows; a 1 pt outline replaces them.
@@ -377,6 +379,7 @@ Native buttons with a filled body in Everyday and an outlined command in Termina
 2. **Action button:** Fresh Signal Green with Green Ink, body semibold, optional SF Symbol before the title. Terminal draws a 1 pt phosphor outline on the ground and writes the label as a bracketed lowercase command: `[ let in ]`.
 3. **Quiet button:** Quiet Fill with ink text (Not now). Terminal: a 1 pt outline in the outline colour with ink text, as `[ not now ]`.
 4. **Pressed:** opacity 0.7. **Disabled:** quiet fill with muted text. **Busy:** a small spinner replaces the icon and the button takes no tap.
+5. **Row actions:** an action inside a list row (Add contact, Link a device, Choose photo) is tinted text on the iPhone, as iOS lists draw it. The Mac draws it as a push button with the filled body: the action green for the row's main action, the quiet fill for the others, and the outlined command in Terminal. A destructive row action takes the error colour as its ink.
 
 ### Avatars
 
@@ -384,6 +387,7 @@ Native buttons with a filled body in Everyday and an outlined command in Termina
 2. **Agent:** a rounded square in its agent hue fill, its symbol at 0.44 of the size in the hue ink. From 32 pt in Everyday it wears the AI badge: the word AI, bold, on Badge Blue in a capsule, offset 4 pt right and down, ringed 1.5 pt in the ground colour.
 3. **Terminal:** square corners and a 1 pt outline; no AI badge on the avatar since `[ai]` follows every handle.
 4. **Accessibility:** avatars are decorative and hidden from VoiceOver; the name beside them carries the meaning.
+5. **Proportion:** an avatar keeps a square frame at its size wherever it sits, so a Mac toolbar draws it round.
 
 ### Agent mark
 

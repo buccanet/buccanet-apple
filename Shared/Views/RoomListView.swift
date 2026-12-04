@@ -102,7 +102,12 @@ struct RoomListView: View {
         // Profile holds the appearance on the iPhone, which leaves the bar room for the title.
         ToolbarItem(placement: .topBarLeading) { ProfileButton { sheet = .profile } }
         #else
-        ToolbarItem(placement: .navigation) { ProfileButton { sheet = .profile } }
+        // The face stands alone at the head of the sidebar, without the glass capsule of a bar button.
+        if #available(macOS 26, *) {
+            ToolbarItem(placement: .navigation) { ProfileButton { sheet = .profile } }.sharedBackgroundVisibility(.hidden)
+        } else {
+            ToolbarItem(placement: .navigation) { ProfileButton { sheet = .profile } }
+        }
         #endif
         ToolbarItem { barButton("Contacts", "person.crop.circle", .contacts) }
         ToolbarItem { barButton("Devices", "laptopcomputer.and.iphone", .devices) }

@@ -3,7 +3,6 @@ import SwiftUI
 struct JoinView: View {
     @Environment(Session.self) private var session
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.theme) private var theme
     @State private var link = ""
     @State private var error: String?
     @State private var busy = false
@@ -14,8 +13,7 @@ struct JoinView: View {
                 Section {
                     LinkField(title: "Invite link", text: $link, identifier: "invite-link", accepts: Self.isInviteLink)
                 } footer: {
-                    Text("An admin of the room lets you in. The room appears here as soon as they do.")
-                        .font(theme.font(.footnote)).foregroundStyle(theme.palette.muted)
+                    SectionFooter("An admin of the room lets you in. The room appears here as soon as they do.")
                 }
                 .themedRows()
                 if let error { ErrorText(error).themedRows() }

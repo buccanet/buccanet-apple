@@ -13,6 +13,16 @@ struct ConversationHeader: ToolbarContent {
     let showAppearance: () -> Void
 
     var body: some ToolbarContent {
+        #if os(macOS)
+        // The Mac bar would set the header in a glass capsule too narrow for the Terminal title.
+        if #available(macOS 26, *) { header.sharedBackgroundVisibility(.hidden) } else { header }
+        #else
+        header
+        #endif
+        actions
+    }
+
+    private var header: some ToolbarContent {
         ToolbarItem(placement: .principal) {
             if theme.terminal {
                 VStack(spacing: 1) {
@@ -20,12 +30,19 @@ struct ConversationHeader: ToolbarContent {
                     Text(names).font(theme.font(.caption)).foregroundStyle(theme.palette.muted)
                 }
                 .lineLimit(1)
+                #if os(macOS)
+                .fixedSize()
+                #endif
             } else {
                 Button(action: showPeople) { FaceStack(faces: ConversationModel.faces(room), size: 30) }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Members of \(title)")
             }
         }
+    }
+
+    @ToolbarContentBuilder
+    private var actions: some ToolbarContent {
         ToolbarItem(placement: .primaryAction) {
             Button(action: showPeople) {
                 if theme.terminal {

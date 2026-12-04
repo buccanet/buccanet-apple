@@ -11,7 +11,7 @@ struct ContactsView: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            GroupedList {
                 Section {
                     if session.contacts.isEmpty {
                         Text("No contact yet. Add someone from People in a room, or from a contact link.")
@@ -21,14 +21,13 @@ struct ContactsView: View {
                         ContactRow(contact: contact, message: { message(contact) }, remove: { remove(contact) })
                     }
                 } footer: {
-                    Text("A direct chat or an invitation from a contact opens at once.")
-                        .font(theme.font(.footnote)).foregroundStyle(theme.palette.muted)
+                    SectionFooter("A direct chat or an invitation from a contact opens at once.")
                 }
                 .themedRows()
                 Section {
                     LinkField(title: "Contact link", text: $link, identifier: "contact-link-field", accepts: Self.isContactLink)
-                    Button("Add contact", action: add)
-                        .font(theme.font(.body, .semibold))
+                    Button(action: add) { RowLabel("Add contact") }
+                        .rowButton(prominent: true)
                         .disabled(!Self.isContactLink(link))
                         .accessibilityIdentifier("add-contact")
                 } header: {
@@ -50,8 +49,8 @@ struct ContactsView: View {
             if let myLink {
                 LinkCard(link: myLink, identifier: "my-contact-link", note: "Send it to someone so they can message you.")
             } else {
-                Button("Copy my contact link", action: publish)
-                    .font(theme.font(.body, .semibold))
+                Button(action: publish) { RowLabel("Copy my contact link") }
+                    .rowButton()
                     .accessibilityIdentifier("copy-contact-link")
             }
         } header: {

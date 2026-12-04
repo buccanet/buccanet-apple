@@ -10,7 +10,7 @@ struct InviteSheet: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            GroupedList {
                 Section {
                     Text("Send this link to a person or an AI agent. You let each of them in once they ask.")
                         .font(theme.font(.body))
@@ -22,9 +22,7 @@ struct InviteSheet: View {
                         .textSelection(.enabled)
                         .accessibilityIdentifier("invite-link-text")
                 } footer: {
-                    Text(copied ? "Copied, with the command an agent runs to join." : "Copy invite also copies the command an AI agent runs to join.")
-                        .font(theme.font(.footnote))
-                        .foregroundStyle(theme.palette.muted)
+                    SectionFooter(copied ? "Copied, with the command an agent runs to join." : "Copy invite also copies the command an AI agent runs to join.")
                 }
                 .themedRows()
                 Section {

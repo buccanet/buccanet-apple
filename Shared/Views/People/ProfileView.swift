@@ -13,27 +13,18 @@ struct ProfileView: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            GroupedList {
                 Section {
                     header.frame(maxWidth: .infinity).listRowBackground(Color.clear)
                 }
                 Section {
-                    PhotosPicker(selection: $picked, matching: .images) {
-                        Label("Choose photo", systemImage: "photo")
-                    }
-                    .font(theme.font(.body, .semibold))
-                    .disabled(busy)
-                    .accessibilityIdentifier("choose-photo")
-                    if session.myPhoto != nil {
-                        Button("Remove photo", systemImage: "trash", role: .destructive) { run { try await session.removePhoto() } }
-                            .font(theme.font(.body))
-                            .foregroundStyle(theme.palette.error)
-                            .disabled(busy)
-                            .accessibilityIdentifier("remove-photo")
-                    }
+                    PhotosPicker(selection: $picked, matching: .images) { RowLabel("Choose photo", systemImage: "photo") }
+                        .rowButton()
+                        .disabled(busy)
+                        .accessibilityIdentifier("choose-photo")
+                    if session.myPhoto != nil { removePhoto }
                 } footer: {
-                    Text("Everyone in your rooms and your contacts sees this photo. Your other devices use it too.")
-                        .font(theme.font(.footnote)).foregroundStyle(theme.palette.muted)
+                    SectionFooter("Everyone in your rooms and your contacts sees this photo. Your other devices use it too.")
                 }
                 .themedRows()
                 if let error { ErrorText(error).accessibilityIdentifier("profile-error").themedRows() }
@@ -49,6 +40,21 @@ struct ProfileView: View {
             .onChange(of: picked) { if let picked { choose(picked) } }
         }
         .macSheet(width: 420, height: 420)
+    }
+
+    /// The Mac draws it as a push button in the error colour; the iPhone as red text in the list.
+    private var removePhoto: some View {
+        Button(role: .destructive) { run { try await session.removePhoto() } } label: {
+            RowLabel("Remove photo", systemImage: "trash")
+        }
+            #if os(macOS)
+            .rowButton()
+            #else
+            .font(theme.font(.body))
+            .foregroundStyle(theme.palette.error)
+            #endif
+            .disabled(busy)
+            .accessibilityIdentifier("remove-photo")
     }
 
     private var header: some View {

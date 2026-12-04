@@ -36,20 +36,21 @@ struct QuietButton: View {
 
     var body: some View {
         Button(action: action) {
-            ThemedLabel(title: title, command: nil, systemImage: nil, busy: false, wide: wide)
+            ThemedLabel(title: title, wide: wide)
         }
         .buttonStyle(FilledStyle(prominent: false))
         .accessibilityLabel(title)
     }
 }
 
-private struct ThemedLabel: View {
+/// The label of a button: its symbol and title in Everyday, a bracketed command in Terminal.
+struct ThemedLabel: View {
     @Environment(\.theme) private var theme
     let title: String
-    let command: String?
-    let systemImage: String?
-    let busy: Bool
-    let wide: Bool
+    var command: String?
+    var systemImage: String?
+    var busy = false
+    var wide = false
 
     var body: some View {
         HStack(spacing: 8) {
@@ -67,7 +68,8 @@ private struct ThemedLabel: View {
     }
 }
 
-private struct FilledStyle: ButtonStyle {
+/// The filled body of the app's buttons: the green action or the quiet fill in Everyday, an outline in Terminal.
+struct FilledStyle: ButtonStyle {
     let prominent: Bool
 
     func makeBody(configuration: Configuration) -> some View {
@@ -102,9 +104,48 @@ private struct FilledBody: View {
     private var ink: Color {
         let palette = theme.palette
         guard enabled else { return palette.muted }
+        if configuration.role == .destructive { return palette.error }
         if theme.terminal { return prominent ? palette.action : palette.ink }
         return prominent ? palette.onAction : palette.ink
     }
+}
+
+/// An action inside a list row. The iPhone draws it as the tinted text of an iOS list; the Mac
+/// draws a push button with the filled body, the action's green when it is the row's main action.
+struct RowLabel: View {
+    let title: String
+    var systemImage: String?
+
+    init(_ title: String, systemImage: String? = nil) {
+        self.title = title
+        self.systemImage = systemImage
+    }
+
+    var body: some View {
+        #if os(macOS)
+        ThemedLabel(title: title, systemImage: systemImage)
+        #else
+        if let systemImage { Label(title, systemImage: systemImage) } else { Text(title) }
+        #endif
+    }
+}
+
+private struct RowButton: ViewModifier {
+    @Environment(\.theme) private var theme
+    let prominent: Bool
+
+    func body(content: Content) -> some View {
+        #if os(macOS)
+        content.buttonStyle(FilledStyle(prominent: prominent)).frame(maxWidth: .infinity, alignment: .leading)
+        #else
+        content.font(theme.font(.body, .semibold))
+        #endif
+    }
+}
+
+extension View {
+    /// The look of a button whose label is a `RowLabel`.
+    func rowButton(prominent: Bool = false) -> some View { modifier(RowButton(prominent: prominent)) }
 }
 
 /// A list section's title, read as a heading; Terminal writes it as a comment.
@@ -122,6 +163,26 @@ struct SectionTitle: View {
             .foregroundStyle(theme.palette.muted)
             .textCase(nil)
             .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// The note under a list section. On the Mac it wraps to every line it needs, where a form would
+/// cut it to one; the iPhone wraps it by itself.
+struct SectionFooter: View {
+    @Environment(\.theme) private var theme
+    let text: String
+
+    init(_ text: String) {
+        self.text = text
+    }
+
+    var body: some View {
+        Text(text)
+            .font(theme.font(.footnote))
+            .foregroundStyle(theme.palette.muted)
+            #if os(macOS)
+            .fixedSize(horizontal: false, vertical: true)
+            #endif
     }
 }
 

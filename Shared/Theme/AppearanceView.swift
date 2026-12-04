@@ -8,7 +8,7 @@ struct AppearanceView: View {
 
     var body: some View {
         NavigationStack {
-            List { PresetSection() }
+            GroupedList { PresetSection() }
             .themedList()
             .themedTitle("Appearance")
             .toolbar {
@@ -24,7 +24,6 @@ struct AppearanceView: View {
 
 /// The presets to pick from, as Appearance and the iPhone's Profile list them.
 struct PresetSection: View {
-    @Environment(\.theme) private var theme
     @AppStorage(Preset.storageKey) private var preset = Preset.everyday
     var title: String?
 
@@ -36,9 +35,7 @@ struct PresetSection: View {
         } header: {
             if let title { SectionTitle(title) }
         } footer: {
-            Text("Everyday follows the light or dark setting of your device. Terminal stays dark.")
-                .font(theme.font(.footnote))
-                .foregroundStyle(theme.palette.muted)
+            SectionFooter("Everyday follows the light or dark setting of your device. Terminal stays dark.")
         }
         .themedRows()
     }

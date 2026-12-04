@@ -34,13 +34,12 @@ struct JoinAsDeviceView: View {
             } else {
                 Section {
                     LinkField(title: "Device link", text: $link, identifier: "device-link-field", accepts: Self.isDeviceLink)
-                    Button("Ask to join", action: ask)
-                        .font(theme.font(.body, .semibold))
+                    Button(action: ask) { RowLabel("Ask to join") }
+                        .rowButton(prominent: true)
                         .disabled(!Self.isDeviceLink(link))
                         .accessibilityIdentifier("ask-join-device")
                 } footer: {
-                    Text("Open Link a device on your other device and paste its link here.")
-                        .font(theme.font(.footnote)).foregroundStyle(theme.palette.muted)
+                    SectionFooter("Open Link a device on your other device and paste its link here.")
                 }
                 .themedRows()
             }
