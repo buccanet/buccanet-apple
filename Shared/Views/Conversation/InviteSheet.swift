@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A room's invite link, made by + in the composer or Invite people in the menu. Copy invite also
+/// A room's invite link, made by + in the composer or Invite with a link in the menu. Copy invite also
 /// copies the command an AI agent runs to join, as the Android app does.
 struct InviteSheet: View {
     @Environment(\.dismiss) private var dismiss

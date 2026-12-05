@@ -151,10 +151,41 @@ extension XCUIApplication {
         #endif
     }
 
+    /// Scrolls a list until the element is on screen: a long sheet, such as Add a friend, draws
+    /// its lower sections only once they come into view. On the Mac the element must clear the
+    /// sheet's edges, where its bottom bar covers the form.
+    func reveal(_ element: XCUIElement) {
+        #if os(macOS)
+        let area = sheets.firstMatch.exists ? sheets.firstMatch.scrollViews.firstMatch : scrollViews.firstMatch
+        for _ in 0..<12 {
+            let visible = area.frame.insetBy(dx: 0, dy: 50)
+            if element.exists && visible.contains(element.frame) { break }
+            area.scroll(byDeltaX: 0, deltaY: element.exists && element.frame.minY < visible.minY ? 160 : -160)
+        }
+        #else
+        for _ in 0..<8 where !(element.exists && element.isHittable) {
+            let list = collectionViews.firstMatch.exists ? collectionViews.firstMatch : tables.firstMatch
+            list.swipeUp(velocity: .slow)
+        }
+        #endif
+        XCTAssertTrue(element.waitForExistence(timeout: 5), "the element did not come into view:\n\(debugDescription)")
+    }
+
+    /// Picks a menu item or an alert button by its identifier, or by its title where the system
+    /// drops the identifier, as a Mac alert does.
+    func choose(_ identifier: String, title: String) {
+        let item = descendants(matching: .any).matching(NSPredicate(format: "identifier == %@ OR label == %@ OR title == %@", identifier, title, title))
+            .matching(NSPredicate(format: "elementType == %d OR elementType == %d", XCUIElement.ElementType.button.rawValue, XCUIElement.ElementType.menuItem.rawValue))
+            .firstMatch
+        XCTAssertTrue(item.waitForExistence(timeout: 10), "no \(title) to choose:\n\(debugDescription)")
+        tap(item)
+    }
+
     /// Opens a sheet from the File menu on the Mac and from the room list's toolbar on the iPhone.
     func openSheet(menuItem: String, button: String) {
         #if os(macOS)
-        XCTAssertTrue(staticTexts["Pick a room"].waitForExistence(timeout: 20))
+        // The window is ready once its toolbar shows, whether or not a room is open.
+        XCTAssertTrue(buttons["new-room"].waitForExistence(timeout: 20))
         tap(menuBars.menuBarItems["File"])
         tap(menuItems[menuItem])
         #else

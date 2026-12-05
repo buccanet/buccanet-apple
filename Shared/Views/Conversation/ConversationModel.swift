@@ -37,7 +37,7 @@ enum ConversationModel {
     static func liveMembers(_ room: RoomInfo, _ activity: [Activity], mine: Set<String>) -> [LiveMember] {
         activity.filter { !mine.contains($0.deviceId) && ($0.presence == .working || $0.typing) }.compactMap { busy in
             room.members.first { $0.deviceId == busy.deviceId }.map { member in
-                LiveMember(face: Face(member), working: busy.presence == .working)
+                LiveMember(face: Face(member), working: busy.presence == .working, step: busy.step)
             }
         }
     }
@@ -70,16 +70,37 @@ enum ConversationModel {
     }
 }
 
-/// A member busy right now: an agent at work, or someone typing.
+/// A member busy right now: an agent at work, with the step it names when it names one, or
+/// someone typing.
 struct LiveMember: Identifiable {
     let face: Face
     let working: Bool
+    var step: String?
 
     var id: String { face.id }
     var name: String { face.name }
     var kind: DeviceKind { face.kind }
 
-    var status: String { working ? "\(name) is working on it" : "\(name) is typing" }
+    /// The Everyday line: `Claude · Drafting release notes`, or what the member does without a step.
+    var status: String {
+        guard working else { return "\(name) is typing" }
+        guard let step else { return "\(name) is working on it" }
+        return "\(name) · \(step)"
+    }
+
+    /// What VoiceOver reads for the line in both presets.
+    var spoken: String {
+        guard working, let step else { return status }
+        return "\(name) is working: \(step)"
+    }
+
+    /// The Terminal command after ▶: `drafting release notes…`, `working on it…` or `typing…`.
+    var command: String {
+        guard working else { return "typing…" }
+        guard let step else { return "working on it…" }
+        let trimmed = step.trimmingCharacters(in: CharacterSet(charactersIn: ".…").union(.whitespaces))
+        return trimmed.lowercased() + "…"
+    }
 }
 
 /// A text on its way to the relay, shown at the end of the conversation until the relay takes it.

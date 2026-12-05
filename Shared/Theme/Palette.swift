@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// A person's avatar colours: a soft fill and the ink of the initials on it.
+/// A fill and the ink drawn on it: a person's avatar and its initials, an agent's square and its
+/// mark, the tile of a QR code and its modules.
 struct AvatarTint {
     let fill: Color
     let ink: Color
@@ -34,6 +35,8 @@ struct Palette {
     let agentBadge: Color
     let onAgentBadge: Color
     let joinCard: Color
+    /// A QR code: dark modules on a light tile in every preset, the polarity camera scanners read.
+    let code: AvatarTint
     let tints: [AvatarTint]
     /// An agent's face: agentHue0 to agentHue7 in the order of `AgentIdentity.symbols`, the same
     /// order as the Android Palette.kt. The ink is the symbol's colour.
@@ -77,6 +80,7 @@ extension Palette {
         agentBadge: Color(hex: 0x1D5FC9),
         onAgentBadge: Color(hex: 0xFFFFFF),
         joinCard: Color(hex: 0xF1F8E4),
+        code: AvatarTint(fill: Color(hex: 0xFFFFFF), ink: Color(hex: 0x1D1D1B)),
         tints: [
             AvatarTint(fill: Color(hex: 0xE4F2C7), ink: Color(hex: 0x3B5A00)),
             AvatarTint(fill: Color(hex: 0xFDE8C8), ink: Color(hex: 0x7A4600)),
@@ -117,6 +121,7 @@ extension Palette {
         agentBadge: Color(hex: 0x8DB8FF),
         onAgentBadge: Color(hex: 0x0B1E3D),
         joinCard: Color(hex: 0x2A2523),
+        code: AvatarTint(fill: Color(hex: 0xF3EFEE), ink: Color(hex: 0x1A1716)),
         tints: [
             AvatarTint(fill: Color(hex: 0x33421A), ink: Color(hex: 0xC8E68F)),
             AvatarTint(fill: Color(hex: 0x4A3518), ink: Color(hex: 0xF5C98A)),
@@ -158,6 +163,7 @@ extension Palette {
         agentBadge: Color(hex: 0x5ED3E6),
         onAgentBadge: Color(hex: 0x001F24),
         joinCard: Color(hex: 0x10170A),
+        code: AvatarTint(fill: Color(hex: 0xE2E7DA), ink: Color(hex: 0x0A0C0A)),
         tints: [AvatarTint(fill: Color(hex: 0x131713), ink: Color(hex: 0xE2E7DA))],
         agentHues: [
             AvatarTint(fill: Color(hex: 0x1A1426), ink: Color(hex: 0xB79CFF)),

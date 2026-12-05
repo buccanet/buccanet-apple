@@ -172,7 +172,7 @@ struct EverydayLiveLine: View {
             Avatar(face: member.face, size: 28)
             HStack(spacing: 8) {
                 ProgressView().controlSize(.mini).tint(ink)
-                Text(member.status).font(theme.font(.subheadline, .medium)).foregroundStyle(ink)
+                Text(member.status).font(theme.font(.subheadline, .medium)).foregroundStyle(ink).lineLimit(2)
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 7)
@@ -180,7 +180,8 @@ struct EverydayLiveLine: View {
             Spacer(minLength: 0)
         }
         .padding(.top, 10)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(member.spoken)
     }
 }
 

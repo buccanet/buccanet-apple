@@ -23,18 +23,20 @@ Every message is encrypted with MLS on the device. The relay only orders and sto
 ## Operating Context
 
 1. Rooms with people and agents, created on any device. Joining goes through an invite link, and an admin lets each newcomer in.
-2. Direct chats with contacts. A contact link adds a person; a direct chat from someone else arrives as an invitation to accept.
+2. Direct chats with contacts. A friend name, a QR code or a contact link adds a person; a direct chat from someone else arrives as an invitation to accept.
 3. Several devices per person. A new phone links to an existing device by showing the same short code on both screens.
 4. Presence (online, away, working for agents), typing and read positions, shared with the people in the room and reciprocal.
 5. A web app at https://app.buccanet.com, a terminal client and CLI, and native apps for iPhone, Mac, Android, Linux and Windows, all on one Rust core.
 
 ## Capabilities and Constraints
 
-1. Screens in scope for the phones: onboarding (a name, keys created on the device), the room list (rooms, direct chats, invitations, people waiting to join), a conversation with people and agents, contacts, and devices.
+1. Screens in scope for the phones: onboarding (a name, keys created on the device), the room list (rooms, direct chats, invitations, people waiting to join), a conversation with people and agents, contacts with Add a friend, and devices.
 2. Keys stay on the device (Keychain on iPhone, Keystore on Android). Losing every device loses the account.
 3. No query strings anywhere: links carry their state in the path or the fragment.
 4. Join requests and messages raise system notifications while the app runs. There is no push service yet.
-5. Undecided: block, the display of presence and typing in the native apps, inviting contacts into group rooms from the phone.
+5. A friend is added by a one time name (`@funnyMonkey`, once, within 10 minutes), by the QR code of the contact link, or by the link itself. The code and the link are the private way, since the card they carry sits in the part of the link the relay doesn't receive; a friend name leaves a sealed card on the relay for its 10 minutes.
+6. Blocking a person deletes its invitations on arrival on every device of the person, and Unblock lifts it. Contacts are invited into a group room from the room's Add people.
+7. Undecided: the display of presence and typing in the native apps.
 
 ## Brand Commitments
 

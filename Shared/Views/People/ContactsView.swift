@@ -1,47 +1,70 @@
 import SwiftUI
 
-/// The person's contacts: a direct chat or an invitation from a contact opens at once.
+/// The person's contacts with Add a friend as the main action: a direct chat or an invitation from
+/// a contact opens at once. The persons blocked follow, each with Unblock.
 struct ContactsView: View {
     @Environment(Session.self) private var session
     @Environment(\.dismiss) private var dismiss
     @Environment(\.theme) private var theme
-    @State private var link = ""
     @State private var myLink: String?
     @State private var error: String?
+    @State private var blocking: BlockTarget?
+    @State private var addingFriend = false
 
     var body: some View {
         NavigationStack {
             GroupedList {
-                Section {
-                    if session.contacts.isEmpty {
-                        Text("No contact yet. Add someone from People in a room, or from a contact link.")
-                            .font(theme.font(.body)).foregroundStyle(theme.palette.muted)
-                    }
-                    ForEach(session.contacts, id: \.personId) { contact in
-                        ContactRow(contact: contact, message: { message(contact) }, remove: { remove(contact) })
-                    }
-                } footer: {
-                    SectionFooter("A direct chat or an invitation from a contact opens at once.")
-                }
-                .themedRows()
-                Section {
-                    LinkField(title: "Contact link", text: $link, identifier: "contact-link-field", accepts: Self.isContactLink)
-                    Button(action: add) { RowLabel("Add contact") }
-                        .rowButton(prominent: true)
-                        .disabled(!Self.isContactLink(link))
-                        .accessibilityIdentifier("add-contact")
-                } header: {
-                    SectionTitle("Add from a contact link")
-                }
-                .themedRows()
+                Section { addFriend }.themedRows()
+                contactsSection
+                BlockedSection { error = $0 }
                 myLinkSection
                 if let error { ErrorText(error).accessibilityIdentifier("contacts-error").themedRows() }
             }
             .themedList()
             .themedTitle("Contacts")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .blockConfirmation($blocking) { person in
+                run { try await session.block(person.personId, name: person.name) }
+            }
         }
+        .overlay(alignment: .bottom) { NoticeToast() }
         .macSheet(width: 480, height: 600)
+    }
+
+    /// The main action. The iPhone opens Add a friend from a row with a chevron, the Mac from a push button.
+    @ViewBuilder
+    private var addFriend: some View {
+        #if os(macOS)
+        Button { addingFriend = true } label: { RowLabel("Add a friend", systemImage: "person.badge.plus") }
+            .rowButton(prominent: true)
+            .accessibilityIdentifier("add-friend")
+            .navigationDestination(isPresented: $addingFriend) { AddFriendView { dismiss() } }
+        #else
+        NavigationLink { AddFriendView { dismiss() } } label: {
+            Label("Add a friend", systemImage: "person.badge.plus")
+                .font(theme.font(.body, .semibold))
+                .foregroundStyle(theme.palette.tint)
+        }
+        .accessibilityIdentifier("add-friend")
+        #endif
+    }
+
+    private var contactsSection: some View {
+        Section {
+            if session.contacts.isEmpty {
+                Text("No contacts yet. Add a friend here, or add someone from People in a room.")
+                    .font(theme.font(.body)).foregroundStyle(theme.palette.muted)
+            }
+            ForEach(session.contacts, id: \.personId) { contact in
+                ContactRow(
+                    contact: contact, message: { message(contact) }, remove: { remove(contact) },
+                    block: { blocking = BlockTarget(personId: contact.personId, name: contact.name) }
+                )
+            }
+        } footer: {
+            SectionFooter("A direct chat or an invitation from a contact opens at once.")
+        }
+        .themedRows()
     }
 
     private var myLinkSection: some View {
@@ -59,20 +82,9 @@ struct ContactsView: View {
         .themedRows()
     }
 
-    static func isContactLink(_ text: String) -> Bool {
-        text.contains("/contact#")
-    }
-
     private func run(_ action: @escaping () async throws -> Void) {
         Task {
             do { try await action(); error = nil } catch { self.error = ErrorWording.message(for: error) }
-        }
-    }
-
-    private func add() {
-        run {
-            try await session.addContact(link: link.trimmingCharacters(in: .whitespacesAndNewlines))
-            link = ""
         }
     }
 
@@ -97,6 +109,7 @@ private struct ContactRow: View {
     let contact: Contact
     let message: () -> Void
     let remove: () -> Void
+    let block: () -> Void
 
     var body: some View {
         HStack(spacing: 12) {
@@ -111,16 +124,28 @@ private struct ContactRow: View {
             }
             Spacer(minLength: 8)
             ActionButton(title: "Message", action: message)
+                .fixedSize()
                 .accessibilityIdentifier("message-contact")
+            #if os(macOS)
+            // A Mac form row has no swipe, so its actions wait behind the more button.
+            PersonMenu(identifier: "contact-actions") { actions }
+            #endif
         }
         .padding(.vertical, 2)
         .swipeActions {
             Button("Remove", role: .destructive, action: remove).accessibilityIdentifier("remove-contact")
+            Button("Block", systemImage: "hand.raised", action: block).tint(theme.palette.outline).accessibilityIdentifier("swipe-block")
         }
-        .contextMenu {
-            Button("Remove contact", role: .destructive, action: remove)
-        }
+        .contextMenu { actions }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("contact")
+    }
+
+    @ViewBuilder
+    private var actions: some View {
+        Button("Remove contact", systemImage: "person.badge.minus", role: .destructive, action: remove)
+            .accessibilityIdentifier("contact-remove")
+        Button("Block…", systemImage: "hand.raised", role: .destructive, action: block)
+            .accessibilityIdentifier("contact-block")
     }
 }

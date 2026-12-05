@@ -5,6 +5,7 @@ import SwiftUI
 struct ConversationView: View {
     @Environment(Session.self) private var session
     @Environment(\.theme) private var theme
+    @Environment(\.noticeCovered) private var covered
     let room: RoomInfo
     @State private var draft = ""
     @State private var sheet: Sheet?
@@ -14,12 +15,14 @@ struct ConversationView: View {
 
     private enum Sheet: Identifiable {
         case people
+        case addPeople
         case appearance
         case invite(String)
 
         var id: String {
             switch self {
             case .people: "people"
+            case .addPeople: "add-people"
             case .appearance: "appearance"
             case let .invite(link): link
             }
@@ -53,21 +56,25 @@ struct ConversationView: View {
         .toolbar {
             ConversationHeader(
                 room: room, title: title, names: names, theme: theme,
-                showPeople: { sheet = .people }, invite: createInvite, showAppearance: { sheet = .appearance }
+                showPeople: { sheet = .people }, invite: createInvite,
+                addPeople: room.peer == nil ? { sheet = .addPeople } : nil, showAppearance: { sheet = .appearance }
             )
         }
-        .sheet(item: $sheet) { presented in
-            Group {
-                switch presented {
-                case .people: MembersView(room: room)
-                case .appearance: AppearanceView()
-                case let .invite(link): InviteSheet(link: link)
-                }
-            }
-            .themed()
-        }
+        // The notice shows on the sheet over the conversation, so it shows once.
+        .environment(\.noticeCovered, covered || sheet != nil)
+        .sheet(item: $sheet) { sheetView($0).themed() }
         .task { await session.refreshMessages(room.roomId) }
         .task(id: session.messages[room.roomId]?.last?.seq) { await session.markRead(room.roomId) }
+    }
+
+    @ViewBuilder
+    private func sheetView(_ presented: Sheet) -> some View {
+        switch presented {
+        case .people: MembersView(room: room)
+        case .addPeople: AddPeopleView(room: room, title: title)
+        case .appearance: AppearanceView()
+        case let .invite(link): InviteSheet(link: link)
+        }
     }
 
     private var prompt: String {

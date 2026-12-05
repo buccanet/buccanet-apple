@@ -5,8 +5,25 @@ extension Session {
     func refreshPeople() async {
         guard let client else { return }
         contacts = await client.contacts()
+        blocked = await client.blocked()
         devices = await client.devices()
         await refreshInvitations()
+    }
+
+    /// A change to the contacts may block or unblock someone, which `contacts()` leaves out, so the
+    /// blocked persons are read again.
+    func applyPeople(_ event: ClientEvent) async {
+        switch event {
+        case let .contactsUpdated(contacts):
+            self.contacts = contacts
+            blocked = await client?.blocked() ?? []
+        case let .devicesUpdated(devices):
+            self.devices = devices
+        case .invited:
+            await refreshInvitations()
+        default:
+            break
+        }
     }
 
     func refreshInvitations() async {
@@ -18,11 +35,6 @@ extension Session {
     func contactLink() async throws -> String {
         guard let client else { return "" }
         return try await client.contactLink()
-    }
-
-    func addContact(link: String) async throws {
-        guard let client else { return }
-        contacts = try await client.addContactLink(link: link)
     }
 
     func addContact(personId: String) async throws {
@@ -51,6 +63,12 @@ extension Session {
         let room = try await client.openDirect(personId: personId)
         await refreshRooms()
         selectedRoom = room.roomId
+    }
+
+    /// Invites contacts into a room; each invitation waits in the person's sealed mailbox.
+    func inviteContacts(_ personIds: [String], to roomId: String) async throws {
+        guard let client else { return }
+        try await client.inviteContacts(roomId: roomId, persons: personIds)
     }
 
     func answer(_ invitation: Invitation, accept: Bool) async throws {

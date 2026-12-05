@@ -52,7 +52,7 @@ struct TerminalSending: View {
     }
 }
 
-/// An agent at work or someone typing, with the cursor of a running command.
+/// An agent at work or someone typing, as a running command: the step after ▶, then a block cursor.
 struct TerminalLiveLine: View {
     @Environment(\.theme) private var theme
     let member: LiveMember
@@ -61,14 +61,12 @@ struct TerminalLiveLine: View {
         let color = ink(theme.palette, own: false, kind: member.kind)
         TimedLine(time: "") {
             HandleLine(name: member.name, kind: member.kind, ink: color, status: nil)
-            HStack(spacing: 1) {
-                Text("▶ " + (member.working ? "working on it…" : "typing…")).font(theme.font(.body)).foregroundStyle(color)
-                Rectangle().fill(color).frame(width: 9, height: 18)
-            }
+            // The cursor is a full block, one cell of the monospace face, so it ends the last line of a long step.
+            Text("▶ \(member.command)█").font(theme.font(.body)).foregroundStyle(color)
         }
         .padding(.top, 14)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(member.status)
+        .accessibilityLabel(member.spoken)
     }
 }
 

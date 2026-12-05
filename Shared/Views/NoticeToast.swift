@@ -1,5 +1,10 @@
 import SwiftUI
 
+extension EnvironmentValues {
+    /// True on a screen under a sheet: the sheet on top shows the notice, so the screen under it doesn't.
+    @Entry var noticeCovered = false
+}
+
 /// What the session tells the person in passing, such as a join request sent or a failure: a note
 /// at the foot of the screen, above the composer in a conversation, that a tap or a few seconds
 /// put away. Everyday draws a dark rounded note; Terminal a square line under a phosphor outline.
@@ -7,10 +12,11 @@ struct NoticeToast: View {
     @Environment(Session.self) private var session
     @Environment(\.theme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.noticeCovered) private var covered
 
     var body: some View {
         Group {
-            if let notice = session.notice {
+            if let notice = session.notice, !covered {
                 Button { session.notice = nil } label: { NoticeLabel(text: notice) }
                     .buttonStyle(.plain)
                     .padding(.horizontal, 16)

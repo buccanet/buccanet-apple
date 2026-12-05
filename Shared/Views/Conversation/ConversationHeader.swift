@@ -10,6 +10,8 @@ struct ConversationHeader: ToolbarContent {
     let theme: Theme
     let showPeople: () -> Void
     let invite: () -> Void
+    /// Opens Add people; nil in a direct chat, which stays between two persons.
+    let addPeople: (() -> Void)?
     let showAppearance: () -> Void
 
     var body: some ToolbarContent {
@@ -52,10 +54,16 @@ struct ConversationHeader: ToolbarContent {
                 }
             }
             .accessibilityLabel("People")
+            .accessibilityIdentifier("people")
         }
         ToolbarItem(placement: .primaryAction) {
             Menu {
-                Button("Invite people", systemImage: "person.badge.plus", action: invite)
+                if let addPeople {
+                    Button("Add people", systemImage: "person.2.badge.plus", action: addPeople)
+                        .accessibilityIdentifier("add-people")
+                }
+                Button("Invite with a link", systemImage: "link.badge.plus", action: invite)
+                    .accessibilityIdentifier("invite-link")
                 Button("Appearance", systemImage: "paintpalette", action: showAppearance)
             } label: {
                 Label("More", systemImage: "ellipsis.circle")

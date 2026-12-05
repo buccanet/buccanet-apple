@@ -31,6 +31,7 @@ targets:
         CFBundleDisplayName: Buccanet
         UILaunchScreen: {}
         UIAppFonts: [JetBrainsMono.ttf]
+        NSCameraUsageDescription: Buccanet uses the camera to scan a friend's code, which adds them as a contact.
         BuccanetRelayURL: $(BUCCANET_RELAY_URL)
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true

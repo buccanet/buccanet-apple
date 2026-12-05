@@ -22,8 +22,9 @@ final class Session {
     var rooms: [RoomInfo] = []
     var messages: [String: [ChatMessage]] = [:]
     var pending: [PendingJoin] = []
-    /// The person's contacts, devices, and the invitations waiting for an answer.
+    /// The person's contacts, the persons it blocked, its devices, and the invitations waiting for an answer.
     var contacts: [Contact] = []
+    var blocked: [Contact] = []
     var devices: [DeviceInfo] = []
     var invitations: [Invitation] = []
     /// Presence, typing and read positions of each room's members, by room.
@@ -118,6 +119,7 @@ final class Session {
         pending = []
         activity = [:]
         contacts = []
+        blocked = []
         devices = []
         invitations = []
         selectedRoom = nil
@@ -236,17 +238,13 @@ final class Session {
         alert(for: event)
         switch event {
         case let .message(message):
-            var list = messages[message.roomId] ?? []
-            if !list.contains(where: { $0.seq == message.seq }) {
-                list.append(message)
-                messages[message.roomId] = list.sorted { $0.seq < $1.seq }
-            }
-            await refreshRooms()
+            await receive(message)
         case let .joinRequested(request):
             pending.removeAll { $0.requestId == request.requestId }
             pending.append(request)
-        case .roomUpdated:
+        case let .roomUpdated(room):
             // A photo change arrives as a room update, from a member or from another of my devices.
+            admitted(in: room)
             await refreshRooms()
             await refreshMyPhoto()
         case .joinedRoom, .leftRoom:
@@ -260,18 +258,33 @@ final class Session {
             live = isLive
         case .deviceUnknown:
             forget()
-        case let .contactsUpdated(contacts):
-            self.contacts = contacts
-        case let .devicesUpdated(devices):
-            self.devices = devices
-        case .invited:
-            await refreshInvitations()
+        case .contactsUpdated, .devicesUpdated, .invited:
+            await applyPeople(event)
         case let .activity(roomId, activity):
             record(activity, in: roomId)
         case .error:
             // The run loop reports a lost connection here; the live state already shows it.
             break
         }
+    }
+
+    /// A request whose device is a member now was let in, by this device on its own, as for a
+    /// contact it invited, or by another admin, so its card goes.
+    private func admitted(in room: RoomInfo) {
+        let members = Set(room.members.map(\.deviceId))
+        for request in pending where request.roomId == room.roomId && members.contains(request.deviceId) {
+            alerts?.clear(id: request.requestId)
+        }
+        pending.removeAll { $0.roomId == room.roomId && members.contains($0.deviceId) }
+    }
+
+    private func receive(_ message: ChatMessage) async {
+        var list = messages[message.roomId] ?? []
+        if !list.contains(where: { $0.seq == message.seq }) {
+            list.append(message)
+            messages[message.roomId] = list.sorted { $0.seq < $1.seq }
+        }
+        await refreshRooms()
     }
 }
 

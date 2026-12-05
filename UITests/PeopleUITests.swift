@@ -1,6 +1,6 @@
 import XCTest
 
-/// Phase 3 flows on the iPhone, each played against bucca profiles by `.tmp/p3/run.sh`. Values
+/// People flows on the iPhone and the Mac, each played against bucca profiles by `.tmp/p3/run.sh`. Values
 /// come in through xcodebuild's TEST_RUNNER_ prefix. What the app hands out (its contact link,
 /// a device link, a code) goes to the files of TEST_OUT, which the script reads while the test runs.
 @MainActor
@@ -17,32 +17,98 @@ final class PeopleUITests: XCTestCase {
         report("contact-link", link.shownText)
     }
 
-    /// Adds TEST_CONTACT from its link, messages TEST_PEER in a direct chat, and reads the answer.
+    /// Adds TEST_CONTACT from its link in Add a friend, messages TEST_PEER in a direct chat, and reads the answer.
     func testContactAndDirect() throws {
         let contact = try value("TEST_CONTACT"), peer = try value("TEST_PEER"), answer = try value("TEST_ANSWER")
         let app = launch()
-        open(app, sheet: "contacts")
-        app.type(contact, into: app.textFields["contact-link-field"])
-        app.tap(app.buttons["add-contact"])
-        let row = element(app, "contact", containing: peer)
-        XCTAssertTrue(row.waitForExistence(timeout: 20), "the contact did not show")
-        app.tap(row.buttons["message-contact"])
+        let added = addByLink(contact, peer: peer, in: app)
+        app.tap(added.buttons["message-friend"])
         say("Hello \(peer) from the iPhone, in our direct chat", in: app)
         XCTAssertTrue(text(app, containing: answer).waitForExistence(timeout: 90), "no answer in the direct chat")
+    }
+
+    /// Shares a friend name for the script to claim with a bucca profile, then adds TEST_PEER by the
+    /// name TEST_FRIEND_NAME that its profile shared, and opens the direct chat with Message.
+    func testAddFriendByName() throws {
+        let name = try value("TEST_FRIEND_NAME"), peer = try value("TEST_PEER")
+        let app = launch()
+        open(app, sheet: "contacts")
+        app.tap(app.buttons["add-friend"])
+        app.tap(app.buttons["create-friend-name"])
+        let shared = app.staticTexts["friend-name"]
+        XCTAssertTrue(shared.waitForExistence(timeout: 30), "no friend name:\n\(app.debugDescription)")
+        XCTAssertTrue(app.staticTexts["friend-name-countdown"].exists, "the name shows no countdown")
+        report("friend-name", shared.shownText)
+        let field = app.textFields["friend-input"]
+        app.reveal(field)
+        // Return adds, as the keyboard's Done key does; the keyboard may cover the Add button.
+        app.type(name + "\n", into: field)
+        let added = element(app, "friend-added", containing: peer)
+        XCTAssertTrue(added.waitForExistence(timeout: 30), "the friend was not added:\n\(app.debugDescription)")
+        app.tap(added.buttons["message-friend"])
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "composer").firstMatch.waitForExistence(timeout: 30), "the direct chat did not open")
+    }
+
+    /// Accepts TEST_FROM's invitation and blocks TEST_FROM from People in the room it opens. The
+    /// invitation TEST_FROM sends next, to TEST_HIDDEN_ROOM, must not show. Once TEST_FROM is
+    /// unblocked in Contacts, its invitation to TEST_SHOWN_ROOM shows.
+    func testBlockMember() throws {
+        let from = try value("TEST_FROM"), hidden = try value("TEST_HIDDEN_ROOM"), shown = try value("TEST_SHOWN_ROOM")
+        let app = launch()
+        openInvitedRoom(from: from, in: app)
+        app.tap(app.buttons["People"])
+        // A menu is a button on the iPhone and a menu button on the Mac.
+        let more = app.descendants(matching: .any).matching(identifier: "member-actions").firstMatch
+        XCTAssertTrue(more.waitForExistence(timeout: 30), "no member to block:\n\(app.debugDescription)")
+        app.tap(more)
+        app.choose("member-block", title: "Block…")
+        app.choose("confirm-block", title: "Block")
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "member-blocked").firstMatch.waitForExistence(timeout: 20), "the member is not blocked")
+        report("blocked", from)
+        app.tap(app.buttons["Done"].firstMatch)
+        backToRooms(app)
+        XCTAssertFalse(element(app, "invitation", containing: hidden).waitForExistence(timeout: 60), "an invitation from a blocked person showed")
+        open(app, sheet: "contacts")
+        let row = element(app, "blocked-contact", containing: from)
+        app.reveal(row)
+        app.tap(row.buttons["unblock-contact"])
+        XCTAssertTrue(row.waitForNonExistence(timeout: 20), "the person stayed blocked")
+        report("unblocked", from)
+        app.tap(app.buttons["Done"].firstMatch)
+        XCTAssertTrue(element(app, "invitation", containing: shown).waitForExistence(timeout: 120), "the invitation after unblocking did not show:\n\(app.debugDescription)")
+        XCTAssertFalse(element(app, "invitation", containing: hidden).exists, "the invitation sent while blocked came back")
+    }
+
+    /// Adds TEST_CONTACT by its link, creates the room TEST_ROOM and invites TEST_PEER from Add people.
+    /// Once TEST_PEER accepts, this device lets them in and the open room names them at once.
+    func testInviteContact() throws {
+        let contact = try value("TEST_CONTACT"), peer = try value("TEST_PEER"), room = try value("TEST_ROOM")
+        let app = launch()
+        _ = addByLink(contact, peer: peer, in: app)
+        app.tap(app.buttons["add-friend-done"])
+        app.openSheet(menuItem: "New Room", button: "new-room")
+        let title = app.descendants(matching: .any).matching(identifier: "room-title").firstMatch
+        XCTAssertTrue(title.waitForExistence(timeout: 10))
+        app.type(room, into: title)
+        app.tap(app.buttons["create-room"])
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "composer").firstMatch.waitForExistence(timeout: 20), "the room did not open")
+        app.tap(app.descendants(matching: .any).matching(identifier: "conversation-more").firstMatch)
+        app.choose("add-people", title: "Add people")
+        let pick = element(app, "pick-contact", containing: peer)
+        XCTAssertTrue(pick.waitForExistence(timeout: 20), "the contact is not offered:\n\(app.debugDescription)")
+        app.tap(pick)
+        app.tap(app.buttons["invite-picked"])
+        XCTAssertTrue(text(app, containing: "Invitation sent to \(peer)").waitForExistence(timeout: 30), "no confirmation:\n\(app.debugDescription)")
+        report("invited", room)
+        // The names under the room's title, with no relaunch: the peer, then this person.
+        XCTAssertTrue(app.showing("\(peer), you").waitForExistence(timeout: 240), "the room does not list the peer let in:\n\(app.debugDescription)")
     }
 
     /// Accepts the invitation from TEST_FROM, who is no contact, and answers in the room it opens.
     func testAcceptInvitation() throws {
         let from = try value("TEST_FROM"), answer = try value("TEST_ANSWER")
         let app = launch()
-        let invitation = element(app, "invitation", containing: from)
-        XCTAssertTrue(invitation.waitForExistence(timeout: 90), "the invitation did not show:\n\(app.debugDescription)")
-        app.tap(invitation.buttons["accept-invitation"])
-        // The room's row names the inviter; the invitation and the note that confirms the answer name them too.
-        let room = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label CONTAINS %@ AND NOT (label CONTAINS 'invites') AND identifier != 'notice'", from)).firstMatch
-        XCTAssertTrue(room.waitForExistence(timeout: 60), "the room did not open:\n\(app.debugDescription)")
-        app.tap(room)
+        openInvitedRoom(from: from, in: app)
         say("The iPhone accepted your invitation", in: app)
         XCTAssertTrue(text(app, containing: answer).waitForExistence(timeout: 90), "no answer in the room")
     }
@@ -82,6 +148,32 @@ final class PeopleUITests: XCTestCase {
         XCTAssertTrue(element(app, "contact", containing: contact).waitForExistence(timeout: 30), "the person's contact did not arrive:\n\(app.debugDescription)")
     }
 
+    /// Accepts the invitation from `from` and opens the room it leads to, once its device let this one in.
+    private func openInvitedRoom(from: String, in app: XCUIApplication) {
+        let invitation = element(app, "invitation", containing: from)
+        XCTAssertTrue(invitation.waitForExistence(timeout: 90), "the invitation did not show:\n\(app.debugDescription)")
+        app.tap(invitation.buttons["accept-invitation"])
+        // The room's row names the inviter; the invitation and the note that confirms the answer name them too.
+        let room = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@ AND NOT (label CONTAINS 'invites') AND identifier != 'notice'", from)).firstMatch
+        XCTAssertTrue(room.waitForExistence(timeout: 60), "the room did not open:\n\(app.debugDescription)")
+        app.tap(room)
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "composer").firstMatch.waitForExistence(timeout: 30), "the conversation did not open")
+    }
+
+    /// Opens Add a friend from Contacts, adds the person of `link` and returns the card that shows them.
+    private func addByLink(_ link: String, peer: String, in app: XCUIApplication) -> XCUIElement {
+        open(app, sheet: "contacts")
+        app.tap(app.buttons["add-friend"])
+        let field = app.textFields["contact-link-field"]
+        app.reveal(field)
+        app.type(link + "\n", into: field)
+        let added = element(app, "friend-added", containing: peer)
+        XCTAssertTrue(added.waitForExistence(timeout: 30), "the contact did not show:\n\(app.debugDescription)")
+        app.reveal(added)
+        return added
+    }
+
     private func launch() -> XCUIApplication {
         let app = XCUIApplication.buccanet()
         app.launch()
@@ -103,13 +195,23 @@ final class PeopleUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts[line].waitForExistence(timeout: 15))
     }
 
-    private func element(_ app: XCUIApplication, _ identifier: String, containing text: String) -> XCUIElement {
-        app.descendants(matching: .any).matching(identifier: identifier)
-            .containing(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
+    /// The iPhone shows the room list again from the bar's back button; the Mac shows it beside the room.
+    private func backToRooms(_ app: XCUIApplication) {
+        #if os(iOS)
+        app.tap(app.navigationBars.buttons.element(boundBy: 0))
+        XCTAssertTrue(app.buttons["new-room"].waitForExistence(timeout: 10), "the room list did not show")
+        #endif
     }
 
+    /// An element holding a text that contains `text`: the iPhone puts a text in its label, the Mac in its value.
+    private func element(_ app: XCUIApplication, _ identifier: String, containing text: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: identifier)
+            .containing(NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", text, text)).firstMatch
+    }
+
+    /// A text that holds `text`, in a message, a card or the notice.
     private func text(_ app: XCUIApplication, containing text: String) -> XCUIElement {
-        app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", text, text)).firstMatch
     }
 
     private func value(_ key: String) throws -> String {

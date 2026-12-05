@@ -19,6 +19,8 @@ colors:
   light-agent-badge: "#1D5FC9"
   light-on-agent-badge: "#FFFFFF"
   light-join-card: "#F1F8E4"
+  light-code-tile: "#FFFFFF"
+  light-code-ink: "#1D1D1B"
   light-person-tint-0-fill: "#E4F2C7"
   light-person-tint-0-ink: "#3B5A00"
   light-person-tint-1-fill: "#FDE8C8"
@@ -66,6 +68,8 @@ colors:
   dark-agent-badge: "#8DB8FF"
   dark-on-agent-badge: "#0B1E3D"
   dark-join-card: "#2A2523"
+  dark-code-tile: "#F3EFEE"
+  dark-code-ink: "#1A1716"
   dark-person-tint-0-fill: "#33421A"
   dark-person-tint-0-ink: "#C8E68F"
   dark-person-tint-1-fill: "#4A3518"
@@ -108,6 +112,8 @@ colors:
   terminal-agent-ink: "#5ED3E6"
   terminal-on-agent-badge: "#001F24"
   terminal-join-card: "#10170A"
+  terminal-code-tile: "#E2E7DA"
+  terminal-code-ink: "#0A0C0A"
   terminal-agent-hue-0-fill: "#1A1426"
   terminal-agent-hue-0-ink: "#B79CFF"
   terminal-agent-hue-1-fill: "#221C0A"
@@ -297,6 +303,7 @@ Each preset has a neutral ground, one green for the person and the action, and a
 6. **Join Card Tint** (`light-join-card`, `dark-join-card`, `terminal-join-card`): the ground of a pinned join request.
 7. **Separator** and **Outline**: hairlines, the Terminal time column rule, and dim outlines of quiet Terminal controls.
 8. **Error** (`light-error`, `dark-error`, `terminal-error`): error text next to what failed.
+9. **Code Tile** (`code-tile`, `code-ink`): the QR code of the contact link, dark modules on a light tile in every preset, Terminal included, since camera scanners read that polarity.
 
 ### Named Rules
 
@@ -379,7 +386,8 @@ Native buttons with a filled body in Everyday and an outlined command in Termina
 2. **Action button:** Fresh Signal Green with Green Ink, body semibold, optional SF Symbol before the title. Terminal draws a 1 pt phosphor outline on the ground and writes the label as a bracketed lowercase command: `[ let in ]`.
 3. **Quiet button:** Quiet Fill with ink text (Not now). Terminal: a 1 pt outline in the outline colour with ink text, as `[ not now ]`.
 4. **Pressed:** opacity 0.7. **Disabled:** quiet fill with muted text. **Busy:** a small spinner replaces the icon and the button takes no tap.
-5. **Row actions:** an action inside a list row (Add contact, Link a device, Choose photo) is tinted text on the iPhone, as iOS lists draw it. The Mac draws it as a push button with the filled body: the action green for the row's main action, the quiet fill for the others, and the outlined command in Terminal. A destructive row action takes the error colour as its ink.
+5. **Row actions:** an action inside a list row (Add contact, Link a device, Choose photo) is tinted text on the iPhone in both presets, as iOS lists draw it, and muted while it can't act. The Mac draws it as a push button with the filled body: the action green for the row's main action, the quiet fill for the others, and the outlined command in Terminal. A destructive row action takes the error colour as its ink. Two actions that share a row, such as Copy and Share, each keep their own tap (`sharedRowButton`). A busy row action shows a small spinner before its title.
+6. **More button:** the actions of a person's row that ask before they act (Block, Remove contact) sit behind an `ellipsis.circle` in the tint at the end of the row: in a room's members sheet on both platforms (44 pt on the iPhone), and in Contacts on the Mac. An iPhone contact row keeps its width for the name and Message, and offers Remove and Block as swipe actions and in its long press menu.
 
 ### Avatars
 
@@ -399,7 +407,7 @@ An agent's symbol and hue share one index: the sum of the UTF-8 bytes of the age
 2. **Theirs (Everyday):** Their Bubble Grey with ink text and a muted time; agents use Assistant Blue Wash. Padding 8 pt top, 6 pt bottom, 14 pt leading, 12 pt trailing. The author line above a run's first bubble shows the name in label style and, for agents, the AI chip.
 3. **Unreadable message:** italic muted text.
 4. **Terminal lines:** time in the column, then the handle in bold on the first line of a run (`[ai]` after agents, `sent` or `read` in muted after mine), then the text. Mine in phosphor, agents in cyan, everyone else in ink.
-5. **Working line:** Everyday shows a 28 pt avatar and a capsule with a mini spinner and the status ("Drafting release notes") in the agent blue or muted. Terminal shows `▶ working on it…` or `▶ typing…` followed by a solid block cursor in the writer's colour.
+5. **Working line:** Everyday shows a 28 pt avatar and a capsule with a mini spinner and the status in the agent blue or muted: the step an agent at work names (`Claude · Drafting release notes`), else `Claude is working on it` or `Ada is typing`. Terminal shows the step in lowercase as a running command, `▶ drafting release notes…`, else `▶ working on it…` or `▶ typing…`, ended by a full block `█` in the writer's colour, so the cursor follows the last line of a long step. VoiceOver reads `Claude is working: Drafting release notes`. The members sheet shows the step under the agent's name in place of Working on it.
 
 ### Join request card
 
@@ -409,9 +417,26 @@ Pinned at the top of the conversation. Everyday: Join Card Tint, 22 pt corners, 
 
 A row with 8 pt gaps, 10 pt side padding and 8 pt vertical padding: invite button, field, send button, each 44 pt. Everyday: round invite (+) and send buttons in Quiet Fill; send turns Fresh Signal Green with Green Ink once the draft has text. The field is a 22 pt pill in Quiet Fill with the placeholder "Message Room name", growing to five lines. Terminal: a hairline above, a square field with a phosphor outline at 70 % and the prompt `me@room ›` in phosphor before the text; square outlined buttons.
 
+### Add a friend
+
+Contacts opens with Add a friend as its main action: a tinted row with a chevron on the iPhone, a green push button on the Mac. The screen it opens has these sections, in this order.
+
+1. **Tell a friend:** a note and Share my name. Once made, the one time name (`@funnyMonkey`) shows in JetBrains Mono at largeTitle bold in the ink colour, with `Expires in 9:41` counting down each second in subheadline semibold, a note that it works once for 10 minutes, and Copy and Share (the system share sheet) side by side. Expired, the name turns muted and New name makes another. The section title uses other words than its button.
+2. **My code:** the contact link as a QR code in a Code Tile at most 260 pt wide, 16 pt corners in Everyday and 4 pt with a 1 pt phosphor outline in Terminal. CoreImage encodes it on the device at the lowest error correction, and every module covers a whole number of pixels with a 4 module quiet zone, so it stays sharp at any size. The footer says the code and the link are the most private way to add someone. Copy my link follows.
+3. **Add by name:** a field with the placeholder `@funnyMonkey` that takes a name in any case, with or without @, or a contact link, and Add friend as the green action. The friend just added shows below on Join Card Tint: a 44 pt avatar, the name, "is now one of your contacts" and Message, which opens the direct chat and closes Contacts.
+4. **Scan a code** (iPhone, where VisionKit scans): a row that opens the camera in a sheet with Cancel; the first QR code read adds its person. **Paste a link** (the Mac, and an iPhone that can't scan, such as the simulator): the link field with the iOS paste button and Add contact.
+
+### Blocking
+
+Block sits behind a person's more button in Contacts and in a room's members sheet. A system alert asks first, titled `Block Name?`, and says what blocking does: the person leaves the contacts, the devices delete its invitations on arrival, it gets no notice, shared rooms and their messages stay, and Contacts can undo it. Block is destructive and Cancel is the default. A blocked member shows Blocked in the error colour in place of its actions. Contacts lists the blocked persons in a Blocked section after the contacts, each with Unblock.
+
+### Add people
+
+A group room's menu offers Add people above Invite with a link; a direct chat does not. The sheet lists the contacts not blocked and not in the room, under a search field that matches names in any case. A tap on a row toggles it: a check circle in the tint (an outline circle when off) in Everyday, `[x]` and `[ ]` in Terminal. Invite (Invite 2 for several) sits at the confirmation place of the toolbar and shows a spinner while the invitations leave. The notice then confirms: "Invitation sent to Ivy. Ivy joins Crew after accepting." With no contact to offer, the sheet says why.
+
 ### Notice
 
-A note at the foot of the screen, above the composer in a conversation. A tap or six seconds dismiss it, and VoiceOver announces it. Everyday: ink ground with ground coloured text, 16 pt corners, the notice shadow, at most 520 pt wide. Terminal: the ground with a 1 pt phosphor outline and the text written as `> text`. With Reduce Motion it fades instead of sliding.
+A note at the foot of the screen, above the composer in a conversation. A tap or six seconds dismiss it, and VoiceOver announces it. Everyday: ink ground with ground coloured text, 16 pt corners, the notice shadow, at most 520 pt wide. Terminal: the ground with a 1 pt phosphor outline and the text written as `> text`. With Reduce Motion it fades instead of sliding. The notice shows on the screen in front: a sheet shows its own, and the screen under an open sheet shows none (`noticeCovered`).
 
 ### Section titles
 
@@ -424,7 +449,9 @@ Errors show next to what failed, in the error colour at footnote, or in the noti
 1. `network`: "Buccanet can't reach the relay right now. It keeps trying and catches up when you're back online."
 2. `relay_unavailable`: "The relay isn't answering right now. Try again in a moment."
 3. `room_full`: "This room is full."
-4. Any other code: "That didn't work. Try again."
+4. `handle_unknown`: "The relay holds no card under this name. A name works once and lasts 10 minutes, so ask your friend for a new one."
+5. `rate_limited`: "This device made too many tries. Try again later."
+6. Any other code: "That didn't work. Try again."
 
 ## Do's and Don'ts
 
@@ -436,7 +463,7 @@ Errors show next to what failed, in the error colour at footnote, or in the noti
 4. **Do** give each agent the mark and hue at index (sum of the device id's UTF-8 bytes) mod 8, and keep the symbol order in step with Android.
 5. **Do** keep 44 pt touch targets on the iPhone, including the hide cross and the composer buttons.
 6. **Do** write Terminal controls as bracketed lowercase commands and Terminal section titles as `#` comments.
-7. **Do** word failures from the error code with the four sentences above.
+7. **Do** word failures from the error code with the sentences above.
 
 ### Don't:
 

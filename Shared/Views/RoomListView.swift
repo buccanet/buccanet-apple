@@ -35,6 +35,8 @@ struct RoomListView: View {
                     .background(theme.palette.ground)
             }
         }
+        // The notice shows on the sheet over the list, so it shows once.
+        .environment(\.noticeCovered, sheet != nil)
         .sheet(item: $sheet) { presented in sheetView(presented).themed() }
         .onChange(of: session.request) {
             if let request = session.request { sheet = Self.sheet(for: request) }

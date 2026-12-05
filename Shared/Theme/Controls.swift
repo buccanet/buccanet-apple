@@ -112,40 +112,59 @@ private struct FilledBody: View {
 
 /// An action inside a list row. The iPhone draws it as the tinted text of an iOS list; the Mac
 /// draws a push button with the filled body, the action's green when it is the row's main action.
+/// While busy a small spinner stands before the title.
 struct RowLabel: View {
     let title: String
-    var systemImage: String?
+    let systemImage: String?
+    let busy: Bool
 
-    init(_ title: String, systemImage: String? = nil) {
+    /// Nonisolated, so a label closure that runs off the main actor, as PhotosPicker's does, can make one.
+    nonisolated init(_ title: String, systemImage: String? = nil, busy: Bool = false) {
         self.title = title
         self.systemImage = systemImage
+        self.busy = busy
     }
 
     var body: some View {
         #if os(macOS)
-        ThemedLabel(title: title, systemImage: systemImage)
+        ThemedLabel(title: title, systemImage: systemImage, busy: busy)
         #else
-        if let systemImage { Label(title, systemImage: systemImage) } else { Text(title) }
+        HStack(spacing: 8) {
+            if busy { ProgressView().controlSize(.small) }
+            if let systemImage, !busy { Label(title, systemImage: systemImage) } else { Text(title) }
+        }
         #endif
     }
 }
 
 private struct RowButton: ViewModifier {
     @Environment(\.theme) private var theme
+    @Environment(\.isEnabled) private var enabled
     let prominent: Bool
+    /// True when the button shares its row with another, so each keeps its own tap.
+    let shared: Bool
 
     func body(content: Content) -> some View {
         #if os(macOS)
-        content.buttonStyle(FilledStyle(prominent: prominent)).frame(maxWidth: .infinity, alignment: .leading)
+        content.buttonStyle(FilledStyle(prominent: prominent)).frame(maxWidth: shared ? nil : .infinity, alignment: .leading)
         #else
-        content.font(theme.font(.body, .semibold))
+        // Tinted in both presets, as an iOS list draws an action, and muted while it can't act.
+        let ink = enabled ? theme.palette.tint : theme.palette.muted
+        if shared {
+            content.buttonStyle(.borderless).font(theme.font(.body, .semibold)).foregroundStyle(ink)
+        } else {
+            content.font(theme.font(.body, .semibold)).foregroundStyle(ink)
+        }
         #endif
     }
 }
 
 extension View {
     /// The look of a button whose label is a `RowLabel`.
-    func rowButton(prominent: Bool = false) -> some View { modifier(RowButton(prominent: prominent)) }
+    func rowButton(prominent: Bool = false) -> some View { modifier(RowButton(prominent: prominent, shared: false)) }
+
+    /// The look of a `RowLabel` button that sits beside others in one row, such as Copy and Share.
+    func sharedRowButton(prominent: Bool = false) -> some View { modifier(RowButton(prominent: prominent, shared: true)) }
 }
 
 /// A list section's title, read as a heading; Terminal writes it as a comment.
