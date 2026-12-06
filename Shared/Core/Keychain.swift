@@ -27,8 +27,9 @@ enum Keychain {
         }
     }
 
-    /// kSecUseDataProtectionKeychain would keep the Mac item in the data protection keychain,
-    /// but it needs a team signed build and DEVELOPMENT_TEAM is empty, so it is not set.
+    /// The Mac item stays in the login keychain, where the devices saved by earlier builds live;
+    /// kSecUseDataProtectionKeychain would move new items to the data protection keychain and
+    /// leave those devices behind.
     private static func query(_ account: String) -> [String: Any] {
         [
             kSecClass as String: kSecClassGenericPassword,

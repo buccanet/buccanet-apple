@@ -6,7 +6,7 @@ Besides rooms, the app holds the person behind the device. Contacts come from Pe
 
 ## Build
 
-Needs Xcode, Rust with the `aarch64-apple-ios`, `aarch64-apple-ios-sim` and `aarch64-apple-darwin` targets, XcodeGen and `uv`.
+Needs Xcode, Rust with the `aarch64-apple-ios`, `aarch64-apple-ios-sim`, `aarch64-apple-darwin` and `x86_64-apple-darwin` targets, XcodeGen and `uv`.
 
 ```
 git submodule update --init
@@ -16,6 +16,10 @@ open Buccanet.xcodeproj
 ```
 
 The core speaks protocol v2 (`/api/v2`). A device state saved by a v1 build upgrades itself on launch: it keeps its keys and leaves its v1 rooms.
+
+## App Store
+
+The iPhone app and the Mac app ship as one App Store app under the bundle identifier `chat.buccanet`. `store/archive.sh` archives both in Release against https://app.buccanet.com and exports or uploads them; `store/signing.mjs` prepares the certificates and profiles. [store/APPSTORE.md](store/APPSTORE.md) holds the steps in App Store Connect, the encryption export answers and what is pending, and [store/METADATA.md](store/METADATA.md) the listing copy. Git ignores `store/build/` and the screenshots in `store/screenshots/`, which are never committed.
 
 ## Tests
 

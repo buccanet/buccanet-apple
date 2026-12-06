@@ -1,0 +1,73 @@
+# Buccanet on the App Store
+
+The iPhone app and the Mac app ship as one App Store app with universal purchase, under the Apple Developer account of EMMANUEL MANAGEMENT SAS (Team ID `77W88N7P38`). Both targets use the bundle identifier `chat.buccanet`. This page holds the owner's steps in App Store Connect, the answers to its questionnaires, the commands that archive and upload the apps, and what is still pending. The listing copy lives in [METADATA.md](METADATA.md).
+
+## In the Apple Developer account
+
+1. **Bundle identifier.** `chat.buccanet`, registered for every platform. The App ID needs no capability: the iPhone app keeps its device in the Keychain without an access group and raises local notifications only, and the Mac app's entitlements (App Sandbox, outgoing network connections) need none.
+2. **Certificates.** The Apple Distribution certificate signs both apps. The Mac Installer Distribution certificate (`3rd Party Mac Developer Installer`) signs the Mac package. Both keys sit in the signing keychain named by `SIGNING_KEYCHAIN` in `~/.config/appstoreconnect/.env`, and their files in `~/.config/appstoreconnect/signing/`.
+3. **Profiles.** `Buccanet App Store iOS` and `Buccanet App Store Mac`, App Store profiles on the Apple Distribution certificate.
+
+`node store/signing.mjs` registers the bundle identifier, creates the installer certificate from `signing/installer.csr` when none is valid, creates the two profiles and installs them where Xcode reads them. Each step leaves what already exists as it is, so the script runs again once a certificate or a profile expired (November 2027).
+
+## The owner's steps in App Store Connect
+
+1. **App record.** My Apps, New App, platforms iOS and macOS, name `Buccanet`, primary language English (U.S.), bundle identifier `chat.buccanet`, SKU `buccanet`, full access.
+2. **App Information.** Category Social Networking, secondary Productivity. Content rights: the app shows no third party content. Age rating: the answers of [METADATA.md](METADATA.md#age-rating-answers).
+3. **App Privacy.** Privacy policy URL https://buccanet.com/privacy, then the data types of [METADATA.md](METADATA.md#app-privacy-nutrition-labels): Device ID only, for App Functionality, not linked to the person, no tracking.
+4. **Encryption documentation.** App Information, App Encryption Documentation: upload the receipt of the French encryption declaration (below). App Store Connect then gives a compliance code.
+5. **Version 0.1.0.** For iOS and for macOS: the copy of [METADATA.md](METADATA.md), the screenshots, the App Review notes with the invite link of the review room, the contact of the reviewer's questions, then the build uploaded by `store/archive.sh`.
+6. **Pricing and availability.** Free. France stays among the countries once the declaration is filed (below).
+
+## Encryption export compliance
+
+Buccanet encrypts messages with MLS (RFC 9420) through OpenMLS, with standard algorithms (X25519, Ed25519, AES-GCM, SHA-256, HKDF), and reaches the relay over HTTPS. The MLS code runs inside the app, outside the encryption Apple's systems provide.
+
+1. **What Apple asks.** An app that uses only the system's encryption is exempt and needs no documents. An app that implements "an industry standard algorithm, not provided within the Apple operating system" uploads its French encryption declaration, "only required if you're distributing your app on the App Store in France" (https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption/). The Info.plist key `ITSAppUsesNonExemptEncryption` is YES for non exempt encryption, with `ITSEncryptionExportComplianceCode` beside it (https://developer.apple.com/documentation/bundleresources/information-property-list/itsappusesnonexemptencryption).
+2. **United States.** A messenger built on standard cryptography for the general public is a mass market item under Note 3 to Category 5 Part 2 (ECCN 5D992.c). Since the rule of 29 March 2021, mass market end items need no classification request. The self classification report of 15 CFR 740.17(e)(3) covers mass market components and executable software, and its definition excludes "complete binary images of the software running on an end item" (https://www.law.cornell.edu/cfr/text/15/740.17, https://www.jonesday.com/en/insights/2021/04/commerce-reduces-requirements-relating-to-massmarket-encryption-items-and-publicly-available-software). Buccanet files no report. Counsel or BIS confirms this reading if the stakes require it.
+3. **France.** Supplying a means of cryptology that does more than authentication or integrity needs a prior declaration to the Prime Minister, filed with ANSSI (Loi pour la confiance dans l'économie numérique, article 30 III, https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006421577). None of the exemptions of annex 1 of décret 2007-663 covers end to end messaging with AES and X25519 (https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000646995). The supplier files it, here EMMANUEL MANAGEMENT SAS, online with a Kbis and the technical description, and ANSSI has one month to answer (https://demarche.numerique.gouv.fr/commencer/declaration-relative-a-un-moyen-de-cryptologie). The declaration covers Apple as an intermediary (décret 2007-663, article 6).
+4. **The key in project.yml.** The key stays out of the Info.plist until App Store Connect issued the compliance code: App Store Connect refused a build with YES and no code during validation (error 90592). Without the key, App Store Connect asks the questions below for each build. Once the code exists, project.yml sets `ITSAppUsesNonExemptEncryption: true` and `ITSEncryptionExportComplianceCode: <code>` in the info of both targets.
+5. **Answers in App Store Connect** for each build until then:
+   1. Does your app use encryption? Yes.
+   2. Which algorithms? Standard encryption algorithms instead of, or in addition to, using or accessing the encryption within Apple's operating system.
+   3. Is your app going to be available on the App Store in France? Yes, with the declaration receipt uploaded. Without the receipt, leave France out of the countries of Pricing and Availability until it arrives.
+
+## Archive, export and upload
+
+Needs Xcode, the core in `Core/` (`./build-core.sh`) and XcodeGen.
+
+```
+node store/signing.mjs                 # once, and again when a certificate or a profile expires
+store/archive.sh all --validate        # archive, export, and have App Store Connect check both files
+store/archive.sh all --upload          # archive and upload both apps to App Store Connect
+store/archive.sh ios                   # one platform, exported to store/build/export-ios
+```
+
+1. The script builds Release, which talks to the production relay https://app.buccanet.com (`BUCCANET_RELAY_URL` of the Release configuration in project.yml, written into the Info.plist as `BuccanetRelayURL`). It stops when the archive names another relay or misses its privacy manifest.
+2. The version is `MARKETING_VERSION` of project.yml (0.1.0). The build number is the count of commits on HEAD. `BUILD_NUMBER=<n>` overrides it to upload the same commit again.
+3. The archives, exports and logs go to `store/build/`, which git ignores.
+4. On 6 December 2026, build 19 archived and exported for both platforms: `Buccanet.ipa` for the iPhone and `Buccanet.pkg` for the Mac (Apple silicon and Intel). App Store Connect validated both files after the encryption key left the Info.plist.
+
+## Privacy manifest
+
+`Shared/PrivacyInfo.xcprivacy` goes into both apps. It declares no tracking, the Device ID collected for app functionality, UserDefaults (reason CA92.1, the appearance preset) and the file timestamp APIs (reason C617.1). The Rust core links `fstat` on the iPhone and `stat`, `fstat`, `fstatat` and `lstat` on the Mac, which Rust's standard library calls on files it reads in the app's container. After a change of the core, list the symbols of the archived app again and compare them with Apple's list of required reason APIs (https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api):
+
+```
+xcrun nm -u store/build/Buccanet-ios-*.xcarchive/Products/Applications/Buccanet.app/Buccanet | grep -E '_(f?stat|lstat|fstatat|f?statv?fs|getattrlist|mach_absolute_time)'
+```
+
+## Screenshots
+
+`store/screenshots/` holds the captures. Git ignores the folder, since images are rebuilt and never committed.
+
+1. **iPhone:** App Store Connect requires the iPhone with Dynamic Island, medium display, at 1206 × 2622 pixels or 1179 × 2556 (https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications). `store/screenshots/iphone-pro/` holds the iPhone 18 Pro simulator's screens: the room list, a conversation where people and an agent talk with the agent's step, Contacts, and Add a friend with the QR code.
+2. **Mac:** pending. App Store Connect requires 16:10 screenshots (1280 × 800 up to 2880 × 1800). They need a capture that drives the Mac app.
+
+## Pending
+
+1. **French encryption declaration** to ANSSI, then its receipt in App Store Connect and the compliance code in project.yml (above).
+2. **Report** (App Review Guideline 1.2): an app with user generated content offers a way to report offensive content, besides blocking and the published contact. The core adds it, and a later pass builds its screens.
+3. **Delete this device** (Guideline 5.1.1(v)): Apple asks that people delete an account the app creates for them, guest accounts included. The core adds it, and a later pass builds its screens.
+4. **The review room.** On the production relay, a room `App Review` with an agent that answers (for example `bucca run` under a profile named `Buccanet guide`) and an admin device that lets the reviewer in. Its invite link goes into the App Review notes.
+5. **Mac screenshots** (above).
+6. **Upload.** Once the record, App Privacy and the age rating are filled in: `store/archive.sh all --upload`.

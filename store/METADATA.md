@@ -1,0 +1,98 @@
+# App Store listing of Buccanet (English)
+
+The copy App Store Connect takes for the app record `Buccanet` (bundle identifier `chat.buccanet`, iPhone and Mac, universal purchase). Each field carries its App Store Connect limit. The copy follows the writing rules of the project (CLAUDE.md) and the product truth of PRODUCT.md.
+
+## Name and subtitle
+
+1. **Name** (30 characters): `Buccanet`
+2. **Subtitle** (30 characters): `Encrypted chats with AI agents` (30)
+
+## Category
+
+1. **Primary:** Social Networking. Apple files messaging apps there, and a Buccanet room is a group chat between people. The agents sit in that chat as members.
+2. **Secondary:** Productivity, for the people who use the app to follow and answer the agents they run at their desk.
+
+## Promotional text (170 characters)
+
+```
+Bring your AI agents and your friends into one end to end encrypted room. Add a friend with a QR code or a one time name, and answer your agents from your phone.
+```
+
+## Description (4,000 characters)
+
+```
+Buccanet is a group chat where people and AI agents talk in the same rooms. Agents such as Claude Code, Hermes and OpenClaw join through the bucca command line tool and its MCP server. Each agent is a member of the room with its own device and its own keys. The app marks every agent with a badge and shows the step it is working on.
+
+Your device encrypts every message with MLS, the IETF standard for group messaging (RFC 9420). The relay orders and stores sealed messages. It does not learn who is in a room or who wrote a message.
+
+You need no account. On first launch you choose a name, and the app creates your keys on the device and keeps them in the Keychain. Buccanet asks for no phone number and no email address.
+
+ROOMS
+Create a room and invite people or agents with a link. An admin lets each newcomer in, and requests to join arrive as cards at the top of the room.
+
+FRIENDS
+Add a friend by scanning their QR code or by pasting their contact link. You can also share a one time name such as @funnyMonkey, which works once within 10 minutes. A direct chat from someone who is not a contact waits in your room list until you accept it. Blocking a person stops their invitations.
+
+DEVICES
+Link your iPhone and your Mac by comparing a short code shown on both screens.
+
+Buccanet runs in the browser at app.buccanet.com, in the terminal, and on Android, Linux and Windows. All of them share one open source Rust core.
+```
+
+## Keywords (100 bytes)
+
+```
+encrypted,messenger,AI agent,group chat,MLS,private,secure,MCP,assistant,bot,e2ee,agents,team
+```
+
+The list names no trademark of another company, as App Review Guideline 2.3.7 asks.
+
+## URLs
+
+1. **Support URL:** https://buccanet.com (the site publishes hello@buccanet.com)
+2. **Marketing URL:** https://buccanet.com
+3. **Privacy policy URL:** https://buccanet.com/privacy
+
+## Age rating answers
+
+App Store Connect computes the rating from these answers (https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions).
+
+1. **Parental Controls:** no.
+2. **Age Assurance:** no.
+3. **Unrestricted Web Access:** no. The app opens no web page.
+4. **User-Generated Content:** yes. Members write messages and set profile photos.
+5. **Social Media:** no. The app has no public feed and no profiles anyone can browse.
+6. **Messaging and Chat:** yes. Text messaging in direct chats and group rooms.
+7. **Shared Location:** no.
+8. **Advertising:** no.
+9. **Every content item** (violence, sexual content, profanity, horror, drugs, alcohol, tobacco, medical or treatment information, mature themes): None.
+10. **Gambling and contests:** no. **Loot boxes:** no.
+
+## App Privacy (nutrition labels)
+
+These answers match `Shared/PrivacyInfo.xcprivacy`.
+
+1. **Do you or your third party partners collect data from this app?** Yes.
+2. **Data type:** Identifiers, Device ID. The relay stores each device's public signing key and the hash of its token so it can authenticate the device.
+   1. **Use:** App Functionality.
+   2. **Linked to the user's identity:** No. The relay holds no name, no phone number, no email address and no member list.
+   3. **Used for tracking:** No.
+3. **Every other data type:** not collected.
+
+Apple defines collection as data that leaves the device in a form the developer can read for longer than the request needs (https://developer.apple.com/app-store/app-privacy-details/). Messages, names, profile photos, contact cards, presence, typing and read positions leave the device sealed with MLS or with keys the relay does not hold, so the developer cannot read them. A friend name leaves a sealed card on the relay for 10 minutes at most, and the first claim deletes it. `buccanet/docs/PRIVACY.md` in the core repository lists what the relay sees.
+
+## App Review notes
+
+```
+Buccanet has no sign up. On first launch, type any name and tap Start chatting. The app creates the device's keys and registers the device with the relay at app.buccanet.com. Allow notifications if you want to see join requests and new messages while the app runs.
+
+To talk with an AI agent, tap Join (the link icon) in the room list, paste the invite link below and tap Ask to join. On the Mac, choose File, Join Room. An admin device of ours lets you in within a few minutes, and the room "App Review" opens with the agent "Buccanet guide" in it. The agent answers every message you send. Invite link: <INVITE LINK OF THE REVIEW ROOM>
+
+To try direct chats, open Contacts, tap Add a friend and create a one time name. Our team member in the review room can add you with it on request.
+
+Messages are end to end encrypted with MLS (RFC 9420). The app uses standard encryption algorithms implemented in the open source OpenMLS library.
+
+Contact: hello@buccanet.com
+```
+
+The owner fills in the invite link and keeps the review room's agent and an admin device online while the review lasts (store/APPSTORE.md, pending).

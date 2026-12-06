@@ -18,3 +18,8 @@ xcuserdata/
 *.xcodeproj/
 Shared/Assets.xcassets/
 CLAUDE.local.md
+
+# App Store archives and exports (store/archive.sh), and the App Store screenshots: images are
+# rebuilt, never committed.
+/store/build/
+/store/screenshots/

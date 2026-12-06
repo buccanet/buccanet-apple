@@ -1,3 +1,8 @@
+# The Xcode project of the iPhone app and the Mac app, made by XcodeGen (`xcodegen generate`).
+# DEVELOPMENT_TEAM is the Team ID of the Apple Developer Program membership the apps ship under, the
+# organisation EMMANUEL MANAGEMENT SAS. Signing stays automatic for development. store/archive.sh signs
+# the App Store archives with the Apple Distribution certificate and the App Store profiles that
+# store/signing.mjs installs (store/APPSTORE.md).
 name: Buccanet
 options:
   bundleIdPrefix: chat.buccanet
@@ -9,19 +14,27 @@ settings:
     SWIFT_VERSION: "6.0"
     "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
     MARKETING_VERSION: "0.1.0"
+    # store/archive.sh sets the build number of each archive.
     CURRENT_PROJECT_VERSION: "1"
-    DEVELOPMENT_TEAM: ""
+    DEVELOPMENT_TEAM: 77W88N7P38
     CODE_SIGN_STYLE: Automatic
   configs:
     Debug:
       BUCCANET_RELAY_URL: http://127.0.0.1:8758
     Release:
-      BUCCANET_RELAY_URL: https://buccanet.laboetie.io
+      BUCCANET_RELAY_URL: https://app.buccanet.com
 targets:
   BuccanetiOS:
     type: application
     platform: iOS
-    sources: [Shared, Core/Sources]
+    sources:
+      - path: Shared
+        excludes: [PrivacyInfo.xcprivacy]
+      - path: Core/Sources
+      # The privacy manifest, bundled as a resource of each app. It declares the reasons for the
+      # system APIs the app's Swift code and the Rust core linked into it call (store/APPSTORE.md).
+      - path: Shared/PrivacyInfo.xcprivacy
+        buildPhase: resources
     dependencies:
       - framework: Core/BuccanetCore.xcframework
         embed: false
@@ -29,6 +42,14 @@ targets:
       path: Generated/iOS-Info.plist
       properties:
         CFBundleDisplayName: Buccanet
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.social-networking
+        # No ITSAppUsesNonExemptEncryption yet. MLS encrypts with standard algorithms outside the
+        # system's own, which Apple counts as non exempt encryption: the key is YES and needs the
+        # ITSEncryptionExportComplianceCode that App Store Connect issues once it approved the French
+        # encryption declaration. App Store Connect refuses a build with YES and no code (error 90592).
+        # Until then it asks the export compliance questions of each build (store/APPSTORE.md).
         UILaunchScreen: {}
         UIAppFonts: [JetBrainsMono.ttf]
         NSCameraUsageDescription: Buccanet uses the camera to scan a friend's code, which adds them as a contact.
@@ -38,13 +59,23 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: chat.buccanet.ios
+        PRODUCT_BUNDLE_IDENTIFIER: chat.buccanet
+        # The app is Buccanet on the device and in the App Store; the module keeps the target's name.
+        PRODUCT_NAME: Buccanet
+        PRODUCT_MODULE_NAME: BuccanetiOS
+        # The iPhone app; an iPad runs it as an iPhone app.
+        TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         OTHER_LDFLAGS: ["-lc++"]
   BuccanetMac:
     type: application
     platform: macOS
-    sources: [Shared, Core/Sources]
+    sources:
+      - path: Shared
+        excludes: [PrivacyInfo.xcprivacy]
+      - path: Core/Sources
+      - path: Shared/PrivacyInfo.xcprivacy
+        buildPhase: resources
     dependencies:
       - framework: Core/BuccanetCore.xcframework
         embed: false
@@ -52,6 +83,9 @@ targets:
       path: Generated/macOS-Info.plist
       properties:
         CFBundleDisplayName: Buccanet
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.social-networking
         ATSApplicationFontsPath: .
         BuccanetRelayURL: $(BUCCANET_RELAY_URL)
         NSAppTransportSecurity:
@@ -63,7 +97,9 @@ targets:
         com.apple.security.network.client: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: chat.buccanet.mac
+        PRODUCT_BUNDLE_IDENTIFIER: chat.buccanet
+        PRODUCT_NAME: Buccanet
+        PRODUCT_MODULE_NAME: BuccanetMac
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         OTHER_LDFLAGS: ["-lc++"]
   BuccanetUITests:
@@ -94,6 +130,6 @@ targets:
       - target: BuccanetMac
     settings:
       base:
-        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/BuccanetMac.app/Contents/MacOS/BuccanetMac"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Buccanet.app/Contents/MacOS/Buccanet"
         BUNDLE_LOADER: "$(TEST_HOST)"
         GENERATE_INFOPLIST_FILE: YES
