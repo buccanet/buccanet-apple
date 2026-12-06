@@ -18,6 +18,7 @@ struct ConversationView: View {
         case addPeople
         case appearance
         case invite(String)
+        case report(ReportTarget)
 
         var id: String {
             switch self {
@@ -25,6 +26,7 @@ struct ConversationView: View {
             case .addPeople: "add-people"
             case .appearance: "appearance"
             case let .invite(link): link
+            case let .report(target): "report:\(target.id)"
             }
         }
     }
@@ -40,7 +42,7 @@ struct ConversationView: View {
             } else {
                 ConversationTitle(title: title, names: names)
             }
-            MessageList(room: room, outgoing: outgoing)
+            MessageList(room: room, outgoing: outgoing) { sheet = .report($0) }
                 // The cards stay pinned while the messages scroll on under them, and the inset lets
                 // the oldest message come fully into view below them.
                 .safeAreaInset(edge: .top, spacing: 0) { JoinRequestCards(waiting: waiting) { sheet = .people } }
@@ -74,6 +76,7 @@ struct ConversationView: View {
         case .addPeople: AddPeopleView(room: room, title: title)
         case .appearance: AppearanceView()
         case let .invite(link): InviteSheet(link: link)
+        case let .report(target): ReportSheet(target: target)
         }
     }
 

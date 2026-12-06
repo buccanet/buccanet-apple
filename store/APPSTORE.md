@@ -14,7 +14,7 @@ The iPhone app and the Mac app ship as one App Store app with universal purchase
 
 1. **App record.** My Apps, New App, platforms iOS and macOS, name `Buccanet`, primary language English (U.S.), bundle identifier `chat.buccanet`, SKU `buccanet`, full access.
 2. **App Information.** Category Social Networking, secondary Productivity. Content rights: the app shows no third party content. Age rating: the answers of [METADATA.md](METADATA.md#age-rating-answers).
-3. **App Privacy.** Privacy policy URL https://buccanet.com/privacy, then the data types of [METADATA.md](METADATA.md#app-privacy-nutrition-labels): Device ID only, for App Functionality, not linked to the person, no tracking.
+3. **App Privacy.** Privacy policy URL https://buccanet.com/privacy, then the data types of [METADATA.md](METADATA.md#app-privacy-nutrition-labels): Device ID and Other User Content (reports), for App Functionality, not linked to the person, no tracking.
 4. **Encryption documentation.** App Information, App Encryption Documentation: upload the receipt of the French encryption declaration (below). App Store Connect then gives a compliance code.
 5. **Version 0.1.0.** For iOS and for macOS: the copy of [METADATA.md](METADATA.md), the screenshots, the App Review notes with the invite link of the review room, the contact of the reviewer's questions, then the build uploaded by `store/archive.sh`.
 6. **Pricing and availability.** Free. France stays among the countries once the declaration is filed (below).
@@ -50,7 +50,7 @@ store/archive.sh ios                   # one platform, exported to store/build/e
 
 ## Privacy manifest
 
-`Shared/PrivacyInfo.xcprivacy` goes into both apps. It declares no tracking, the Device ID collected for app functionality, UserDefaults (reason CA92.1, the appearance preset) and the file timestamp APIs (reason C617.1). The Rust core links `fstat` on the iPhone and `stat`, `fstat`, `fstatat` and `lstat` on the Mac, which Rust's standard library calls on files it reads in the app's container. After a change of the core, list the symbols of the archived app again and compare them with Apple's list of required reason APIs (https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api):
+`Shared/PrivacyInfo.xcprivacy` goes into both apps. It declares no tracking, the Device ID and the content of reports collected for app functionality, UserDefaults (reason CA92.1, the appearance preset) and the file timestamp APIs (reason C617.1). The Rust core links `fstat` on the iPhone and `stat`, `fstat`, `fstatat` and `lstat` on the Mac, which Rust's standard library calls on files it reads in the app's container. After a change of the core, list the symbols of the archived app again and compare them with Apple's list of required reason APIs (https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api):
 
 ```
 xcrun nm -u store/build/Buccanet-ios-*.xcarchive/Products/Applications/Buccanet.app/Buccanet | grep -E '_(f?stat|lstat|fstatat|f?statv?fs|getattrlist|mach_absolute_time)'
@@ -63,11 +63,19 @@ xcrun nm -u store/build/Buccanet-ios-*.xcarchive/Products/Applications/Buccanet.
 1. **iPhone:** App Store Connect requires the iPhone with Dynamic Island, medium display, at 1206 × 2622 pixels or 1179 × 2556 (https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications). `store/screenshots/iphone-pro/` holds the iPhone 18 Pro simulator's screens: the room list, a conversation where people and an agent talk with the agent's step, Contacts, and Add a friend with the QR code.
 2. **Mac:** pending. App Store Connect requires 16:10 screenshots (1280 × 800 up to 2880 × 1800). They need a capture that drives the Mac app.
 
+## What App Review asks of a chat app
+
+1. **Report** (Guideline 1.2): Report sits beside Block on a member and on a contact, and Report message in a message's context menu. The report reaches the maintainers by email and in the relay's store, and they answer within 24 hours.
+2. **Block** (Guideline 1.2): on a member and on a contact.
+3. **Delete this device** (Guideline 5.1.1(v)): at the foot of Profile. The device leaves every room, the relay forgets it, and the app erases its keys.
+4. **Terms and privacy:** onboarding links the Terms of Use, and Profile links the Terms of Use and the Privacy Policy.
+5. **Contact:** hello@buccanet.com on https://buccanet.com.
+
 ## Pending
 
 1. **French encryption declaration** to ANSSI, then its receipt in App Store Connect and the compliance code in project.yml (above).
-2. **Report** (App Review Guideline 1.2): an app with user generated content offers a way to report offensive content, besides blocking and the published contact. The core adds it, and a later pass builds its screens.
-3. **Delete this device** (Guideline 5.1.1(v)): Apple asks that people delete an account the app creates for them, guest accounts included. The core adds it, and a later pass builds its screens.
+2. **Terms of Use page.** Onboarding and Profile link to https://buccanet.com/terms, which the site does not serve yet.
+3. **Mac check of Report and Delete this device.** Both run on the iPhone simulator against a local relay (report stored and emailed, device deleted); the Mac app builds with them, and its screens wait for a check by hand.
 4. **The review room.** On the production relay, a room `App Review` with an agent that answers (for example `bucca run` under a profile named `Buccanet guide`) and an admin device that lets the reviewer in. Its invite link goes into the App Review notes.
 5. **Mac screenshots** (above).
 6. **Upload.** Once the record, App Privacy and the age rating are filled in: `store/archive.sh all --upload`.

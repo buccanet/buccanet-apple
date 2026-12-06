@@ -20,10 +20,12 @@ enum Keychain {
     /// A Keychain call that returned something other than success, with its OSStatus.
     struct Failure: LocalizedError {
         let status: OSStatus
+        /// What the Keychain refused: save or erase.
+        var action = "save"
 
         var errorDescription: String? {
             let reason = SecCopyErrorMessageString(status, nil) as String? ?? "status \(status)"
-            return "The Keychain did not save the device: \(reason)."
+            return "The Keychain did not \(action) the device: \(reason)."
         }
     }
 
@@ -55,6 +57,13 @@ enum Keychain {
 
     static func save(_ data: Data) throws {
         try save(data, account: account)
+    }
+
+    /// Erases every item of the service: the device blob and the archives of earlier devices.
+    /// A deleted device leaves no keys behind on this device.
+    static func eraseAll() throws {
+        let status = SecItemDelete([kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service] as CFDictionary)
+        guard status == errSecSuccess || status == errSecItemNotFound else { throw Failure(status: status, action: "erase") }
     }
 
     /// Sets the device blob aside under an archive account and drops the oldest archives, so the

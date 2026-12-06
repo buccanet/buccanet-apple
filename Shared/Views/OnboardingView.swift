@@ -30,6 +30,11 @@ struct OnboardingView: View {
                 }
                 .disabled(trimmed.isEmpty)
                 .accessibilityIdentifier("start")
+                Text(LegalLinks.agreement)
+                    .font(theme.font(.footnote))
+                    .foregroundStyle(theme.palette.muted)
+                    .tint(theme.palette.tint)
+                    .accessibilityIdentifier("terms-agreement")
             }
             .padding(28)
             .frame(maxWidth: 480)
@@ -38,6 +43,8 @@ struct OnboardingView: View {
         .scrollBounceBehavior(.basedOnSize)
         .defaultScrollAnchor(.center)
         .background(theme.palette.ground)
+        // A deleted device says so here, where the app returns.
+        .overlay(alignment: .bottom) { NoticeToast() }
     }
 
     private var nameField: some View {

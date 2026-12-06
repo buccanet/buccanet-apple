@@ -3,7 +3,9 @@
 <!-- The privacy manifest of the iPhone app and the Mac app, with the Rust core linked into each.
      No tracking. The relay stores each device's public signing key, which identifies the device to it
      and to nothing else; messages, names, photos and contact cards reach it sealed end to end, so the
-     developer cannot read them. The appearance preset is the one value kept in UserDefaults. The Rust
+     developer cannot read them. A report is the exception the person chooses: its reason, the person's
+     words and the messages it quotes reach the relay readable, kept 180 days for moderation (Other
+     User Content). The appearance preset is the one value kept in UserDefaults. The Rust
      core links fstat, which Rust's standard library calls to size a file it reads from the app's
      container. The core's other system calls (clock_gettime, sysctlbyname for CPU features) need no
      reason. store/APPSTORE.md tells how to check the linked symbols again. -->
@@ -18,6 +20,18 @@
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypeDeviceID</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeOtherUserContent</string>
 			<key>NSPrivacyCollectedDataTypeLinked</key>
 			<false/>
 			<key>NSPrivacyCollectedDataTypeTracking</key>

@@ -139,7 +139,7 @@ private struct PickRow: View {
                 Text(contact.name).font(theme.font(.body, .semibold)).foregroundStyle(theme.palette.ink).lineLimit(1)
                 if contact.kind == .agent { AiLabel() }
                 Spacer(minLength: 8)
-                check
+                SelectionMark(picked: picked)
             }
             .padding(.vertical, 2)
             .contentShape(Rectangle())
@@ -148,18 +148,5 @@ private struct PickRow: View {
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(picked ? .isSelected : [])
         .accessibilityIdentifier("pick-contact")
-    }
-
-    @ViewBuilder
-    private var check: some View {
-        if theme.terminal {
-            Text(picked ? "[x]" : "[ ]")
-                .font(theme.font(.body, .bold))
-                .foregroundStyle(picked ? theme.palette.action : theme.palette.outline)
-        } else {
-            Image(systemName: picked ? "checkmark.circle.fill" : "circle")
-                .font(theme.font(.title3))
-                .foregroundStyle(picked ? theme.palette.tint : theme.palette.outline)
-        }
     }
 }

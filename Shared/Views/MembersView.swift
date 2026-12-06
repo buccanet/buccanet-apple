@@ -7,6 +7,7 @@ struct MembersView: View {
     let room: RoomInfo
     @State private var error: String?
     @State private var blocking: BlockTarget?
+    @State private var reporting: ReportTarget?
 
     var body: some View {
         NavigationStack {
@@ -24,7 +25,8 @@ struct MembersView: View {
                     ForEach(room.members, id: \.deviceId) { member in
                         MemberRow(
                             member: member, status: status(of: member), working: working(member),
-                            failed: { error = $0 }, block: { blocking = $0 }
+                            failed: { error = $0 }, block: { blocking = $0 },
+                            report: { reporting = Reporting.target(member, in: room) }
                         )
                     }
                     if let error { ErrorText(error) }
@@ -39,6 +41,7 @@ struct MembersView: View {
             .themedTitle("People")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .blockConfirmation($blocking, block: block)
+            .sheet(item: $reporting) { ReportSheet(target: $0).themed() }
         }
         .noticeBar()
         .macSheet(width: 480, height: 560)
@@ -85,6 +88,7 @@ private struct MemberRow: View {
     let working: Bool
     let failed: (String?) -> Void
     let block: (BlockTarget) -> Void
+    let report: () -> Void
     @State private var busy = false
 
     var body: some View {
@@ -110,19 +114,24 @@ private struct MemberRow: View {
         .padding(.vertical, 2)
     }
 
-    /// Message for a contact, Add contact for anyone else whose person is known, and Block behind
-    /// the more button; Blocked for a person blocked. Nothing for this person's own devices.
+    /// Message for a contact, Add contact for anyone else whose person is known, and Report and
+    /// Block behind the more button; Blocked for a person blocked. Nothing for this person's own
+    /// devices. A member whose person this device never learned can be reported, not blocked.
     @ViewBuilder
     private var action: some View {
         if busy {
             ProgressView().controlSize(.small)
-        } else if !session.isOwnDevice(member), let personId = member.personId {
-            if session.blockedPerson(of: member) != nil {
-                Text("Blocked").font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.palette.error)
-                    .accessibilityIdentifier("member-blocked")
-            } else {
-                answer(personId)
-                PersonMenu(identifier: "member-actions") {
+        } else if session.isOwnDevice(member) {
+            EmptyView()
+        } else if session.blockedPerson(of: member) != nil {
+            Text("Blocked").font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.palette.error)
+                .accessibilityIdentifier("member-blocked")
+        } else {
+            if let personId = member.personId { answer(personId) }
+            PersonMenu(identifier: "member-actions") {
+                Button("Report…", systemImage: "exclamationmark.bubble", action: report)
+                    .accessibilityIdentifier("member-report")
+                if let personId = member.personId {
                     Button("Block…", systemImage: "hand.raised", role: .destructive) {
                         block(BlockTarget(personId: personId, name: member.name))
                     }

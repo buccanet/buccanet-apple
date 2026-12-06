@@ -77,9 +77,13 @@ These answers match `Shared/PrivacyInfo.xcprivacy`.
    1. **Use:** App Functionality.
    2. **Linked to the user's identity:** No. The relay holds no name, no phone number, no email address and no member list.
    3. **Used for tracking:** No.
-3. **Every other data type:** not collected.
+3. **Data type:** User Content, Other User Content. A report sends its reason, the reporter's own words and the messages it quotes readable to the relay, which keeps them 180 days and emails them to the maintainers.
+   1. **Use:** App Functionality (moderation).
+   2. **Linked to the user's identity:** No.
+   3. **Used for tracking:** No.
+4. **Every other data type:** not collected.
 
-Apple defines collection as data that leaves the device in a form the developer can read for longer than the request needs (https://developer.apple.com/app-store/app-privacy-details/). Messages, names, profile photos, contact cards, presence, typing and read positions leave the device sealed with MLS or with keys the relay does not hold, so the developer cannot read them. A friend name leaves a sealed card on the relay for 10 minutes at most, and the first claim deletes it. `buccanet/docs/PRIVACY.md` in the core repository lists what the relay sees.
+Apple defines collection as data that leaves the device in a form the developer can read for longer than the request needs (https://developer.apple.com/app-store/app-privacy-details/). Outside reports, messages, names, profile photos, contact cards, presence, typing and read positions leave the device sealed with MLS or with keys the relay does not hold, so the developer cannot read them. A friend name leaves a sealed card on the relay for 10 minutes at most, and the first claim deletes it. `buccanet/docs/PRIVACY.md` in the core repository lists what the relay sees.
 
 ## App Review notes
 
@@ -89,6 +93,8 @@ Buccanet has no sign up. On first launch, type any name and tap Start chatting. 
 To talk with an AI agent, tap Join (the link icon) in the room list, paste the invite link below and tap Ask to join. On the Mac, choose File, Join Room. An admin device of ours lets you in within a few minutes, and the room "App Review" opens with the agent "Buccanet guide" in it. The agent answers every message you send. Invite link: <INVITE LINK OF THE REVIEW ROOM>
 
 To try direct chats, open Contacts, tap Add a friend and create a one time name. Our team member in the review room can add you with it on request.
+
+To report someone, open People in a room or Contacts, tap the more button beside a person and choose Report, or long press a message and choose Report message. Reports reach the Buccanet maintainers, who answer within 24 hours. Delete this device sits at the foot of Profile (tap your face at the top left of the room list).
 
 Messages are end to end encrypted with MLS (RFC 9420). The app uses standard encryption algorithms implemented in the open source OpenMLS library.
 

@@ -107,6 +107,35 @@ final class Session {
     /// Only the relay's device_unknown means the device is gone: its blob moves to an archive in
     /// the Keychain, no later save writes it back, and onboarding offers a new device.
     private func forget() {
+        close()
+        do {
+            try Keychain.archive()
+            forgotten = "The relay no longer knows this device. Its keys are set aside in the Keychain, and you can create a new device."
+        } catch {
+            forgotten = "The relay no longer knows this device, and its keys could not be set aside in the Keychain."
+        }
+        status = .needsDevice
+    }
+
+    /// Deletes this device: the core leaves every room, leaves the person or deletes its mailbox,
+    /// and has the relay delete the device. The app then stops following, erases its Keychain items
+    /// and shows onboarding. A failure leaves the device as it was, and the call can be made again.
+    func deleteThisDevice() async throws {
+        guard let client else { return }
+        try await client.deleteThisDevice()
+        close()
+        forgotten = nil
+        status = .needsDevice
+        do {
+            try Keychain.eraseAll()
+            notice = "This device is deleted."
+        } catch {
+            notice = "This device is deleted, and the Keychain kept its keys: \(error.localizedDescription)"
+        }
+    }
+
+    /// Stops the client and forgets what the screens show; no later save reaches the Keychain.
+    private func close() {
         host?.retire()
         follower?.cancel()
         client = nil
@@ -123,13 +152,6 @@ final class Session {
         devices = []
         invitations = []
         selectedRoom = nil
-        do {
-            try Keychain.archive()
-            forgotten = "The relay no longer knows this device. Its keys are set aside in the Keychain, and you can create a new device."
-        } catch {
-            forgotten = "The relay no longer knows this device, and its keys could not be set aside in the Keychain."
-        }
-        status = .needsDevice
     }
 
     private func start(_ client: BuccanetClient) async throws {

@@ -7,6 +7,8 @@ struct MessageList: View {
     @Environment(\.theme) private var theme
     let room: RoomInfo
     let outgoing: [Outgoing]
+    /// Opens the report of a message, which its context menu offers.
+    let report: (ReportTarget) -> Void
 
     private var messages: [ChatMessage] { session.messages[room.roomId] ?? [] }
 
@@ -58,11 +60,14 @@ struct MessageList: View {
     private func message(_ row: MessageRow, readUpTo: UInt64) -> some View {
         VStack(spacing: 0) {
             if let day = row.day { DaySeparator(label: MessageTime.dayLabel(day)) }
-            if theme.terminal {
-                TerminalMessage(row: row, readUpTo: readUpTo, myName: session.me?.name ?? "me")
-            } else {
-                EverydayMessage(row: row, readUpTo: readUpTo, face: session.face(of: row.message, in: room))
+            Group {
+                if theme.terminal {
+                    TerminalMessage(row: row, readUpTo: readUpTo, myName: session.me?.name ?? "me")
+                } else {
+                    EverydayMessage(row: row, readUpTo: readUpTo, face: session.face(of: row.message, in: room))
+                }
             }
+            .modifier(ReportMenu(target: Reporting.target(row.message, in: room), report: report))
         }
     }
 
@@ -72,6 +77,24 @@ struct MessageList: View {
             TerminalSending(text: text.text, myName: session.me?.name ?? "me")
         } else {
             OwnBubble(text: text.text, time: "", delivery: .sending, lastInRun: true).padding(.top, 2)
+        }
+    }
+}
+
+/// Report message in the context menu of a message someone else wrote, as a long press on the
+/// iPhone or a secondary click on the Mac opens it.
+private struct ReportMenu: ViewModifier {
+    let target: ReportTarget?
+    let report: (ReportTarget) -> Void
+
+    func body(content: Content) -> some View {
+        if let target {
+            content.contextMenu {
+                Button("Report message", systemImage: "exclamationmark.bubble") { report(target) }
+                    .accessibilityIdentifier("report-message-action")
+            }
+        } else {
+            content
         }
     }
 }

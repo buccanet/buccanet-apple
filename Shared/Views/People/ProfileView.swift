@@ -1,8 +1,9 @@
 import PhotosUI
 import SwiftUI
 
-/// The person's own face, the photo every room and contact sees, and on the iPhone the look of the
-/// app; the Mac keeps the look in its Settings window.
+/// The person's own face, the photo every room and contact sees, on the iPhone the look of the
+/// app (the Mac keeps it in its Settings window), the Terms of Use and the Privacy Policy, and
+/// Delete this device.
 struct ProfileView: View {
     @Environment(Session.self) private var session
     @Environment(\.dismiss) private var dismiss
@@ -31,6 +32,8 @@ struct ProfileView: View {
                 #if os(iOS)
                 PresetSection(title: "Appearance")
                 #endif
+                legal
+                DeleteDeviceSection()
             }
             .themedList()
             .themedTitle("Profile")
@@ -39,7 +42,21 @@ struct ProfileView: View {
             }
             .onChange(of: picked) { if let picked { choose(picked) } }
         }
-        .macSheet(width: 420, height: 420)
+        .macSheet(width: 420, height: 560)
+    }
+
+    private var legal: some View {
+        Section {
+            Link(destination: LegalLinks.terms) { RowLabel("Terms of Use", systemImage: "doc.text") }
+                .rowButton()
+                .accessibilityIdentifier("terms-link")
+            Link(destination: LegalLinks.privacy) { RowLabel("Privacy Policy", systemImage: "hand.raised") }
+                .rowButton()
+                .accessibilityIdentifier("privacy-link")
+        } header: {
+            SectionTitle("Terms and privacy")
+        }
+        .themedRows()
     }
 
     /// The Mac draws it as a push button in the error colour; the iPhone as red text in the list.

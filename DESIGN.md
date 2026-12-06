@@ -387,7 +387,7 @@ Native buttons with a filled body in Everyday and an outlined command in Termina
 3. **Quiet button:** Quiet Fill with ink text (Not now). Terminal: a 1 pt outline in the outline colour with ink text, as `[ not now ]`.
 4. **Pressed:** opacity 0.7. **Disabled:** quiet fill with muted text. **Busy:** a small spinner replaces the icon and the button takes no tap.
 5. **Row actions:** an action inside a list row (Add contact, Link a device, Choose photo) is tinted text on the iPhone in both presets, as iOS lists draw it, and muted while it can't act. The Mac draws it as a push button with the filled body: the action green for the row's main action, the quiet fill for the others, and the outlined command in Terminal. A destructive row action takes the error colour as its ink. Two actions that share a row, such as Copy and Share, each keep their own tap (`sharedRowButton`). A busy row action shows a small spinner before its title.
-6. **More button:** the actions of a person's row that ask before they act (Block, Remove contact) sit behind an `ellipsis.circle` in the tint at the end of the row: in a room's members sheet on both platforms (44 pt on the iPhone), and in Contacts on the Mac. An iPhone contact row keeps its width for the name and Message, and offers Remove and Block as swipe actions and in its long press menu.
+6. **More button:** the actions of a person's row that ask before they act (Report, Block, Remove contact) sit behind an `ellipsis.circle` in the tint at the end of the row: in a room's members sheet on both platforms (44 pt on the iPhone), and in Contacts on the Mac. An iPhone contact row keeps its width for the name and Message, and offers Remove, Block and Report as swipe actions and in its long press menu.
 
 ### Avatars
 
@@ -429,6 +429,25 @@ Contacts opens with Add a friend as its main action: a tinted row with a chevron
 ### Blocking
 
 Block sits behind a person's more button in Contacts and in a room's members sheet. A system alert asks first, titled `Block Name?`, and says what blocking does: the person leaves the contacts, the devices delete its invitations on arrival, it gets no notice, shared rooms and their messages stay, and Contacts can undo it. Block is destructive and Cancel is the default. A blocked member shows Blocked in the error colour in place of its actions. Contacts lists the blocked persons in a Blocked section after the contacts, each with Unblock.
+
+### Reporting
+
+Report sits beside Block wherever Block appears: in the more button of a member and of a contact, in an iPhone contact's swipe actions and long press menu. A member whose person the device never learned can be reported and not blocked. A message someone else wrote offers Report message in its context menu (a long press on the iPhone, a secondary click on the Mac). A message of mine, one the device could not read, or one whose author left the room offers none, since the core quotes none of them.
+
+The sheet is titled `Report Name`, with Cancel and Send in its toolbar; Send waits for a reason and shows a spinner while the report leaves.
+
+1. **Reason:** six rows, one picked, with the selection mark of Add people (a check circle in the tint, `[x]` in Terminal): Spam, Harassment or bullying, Sexual content, Violence or threats, Illegal content, Something else. The footer says the maintainers receive the person's name and devices and that the person gets no notice.
+2. **Details:** an optional field of three to eight lines; the core keeps 2,000 characters.
+3. **Message included:** the quoted message, author and text, with a footer saying the maintainers read the text of the messages included.
+4. **Also block Name:** a switch, on by default, when the person is known. Block follows the report.
+
+The notice then confirms: "Report sent. Eve is blocked. The Buccanet maintainers review it within 24 hours." A block that fails after the report says so in the notice, and the report stays sent.
+
+### Profile: terms and deletion
+
+Under Appearance, a section titled Terms and privacy holds Terms of Use (https://buccanet.com/terms) and Privacy Policy (https://buccanet.com/privacy) as row actions that open the browser. Onboarding carries the agreement under Start chatting in muted footnote: "By continuing you agree to the Terms of Use", the link in the tint.
+
+Delete this device ends the profile: a destructive row action in the error colour (a push button in the error ink on the Mac), with a footer. A system alert titled `Delete this device?` asks first and says what goes: the device leaves every room, the relay deletes what it holds for it, the keys and messages on the device are erased, and either the other devices keep working or, for the only device, the contacts, the mailbox and the friend names go too. Delete is destructive and Cancel is the default. Once the core deleted the device, the app erases its Keychain items and opens onboarding with the notice "This device is deleted."
 
 ### Add people
 

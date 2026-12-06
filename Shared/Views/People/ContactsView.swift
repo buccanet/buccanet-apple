@@ -9,6 +9,7 @@ struct ContactsView: View {
     @State private var myLink: String?
     @State private var error: String?
     @State private var blocking: BlockTarget?
+    @State private var reporting: ReportTarget?
     @State private var addingFriend = false
 
     var body: some View {
@@ -26,6 +27,7 @@ struct ContactsView: View {
             .blockConfirmation($blocking) { person in
                 run { try await session.block(person.personId, name: person.name) }
             }
+            .sheet(item: $reporting) { ReportSheet(target: $0).themed() }
         }
         .noticeBar()
         .macSheet(width: 480, height: 600)
@@ -58,7 +60,8 @@ struct ContactsView: View {
             ForEach(session.contacts, id: \.personId) { contact in
                 ContactRow(
                     contact: contact, message: { message(contact) }, remove: { remove(contact) },
-                    block: { blocking = BlockTarget(personId: contact.personId, name: contact.name) }
+                    block: { blocking = BlockTarget(personId: contact.personId, name: contact.name) },
+                    report: { reporting = Reporting.target(contact) }
                 )
             }
         } footer: {
@@ -110,6 +113,7 @@ private struct ContactRow: View {
     let message: () -> Void
     let remove: () -> Void
     let block: () -> Void
+    let report: () -> Void
 
     var body: some View {
         HStack(spacing: 12) {
@@ -135,6 +139,8 @@ private struct ContactRow: View {
         .swipeActions {
             Button("Remove", role: .destructive, action: remove).accessibilityIdentifier("remove-contact")
             Button("Block", systemImage: "hand.raised", action: block).tint(theme.palette.outline).accessibilityIdentifier("swipe-block")
+            Button("Report", systemImage: "exclamationmark.bubble", action: report).tint(theme.palette.muted)
+                .accessibilityIdentifier("swipe-report")
         }
         .contextMenu { actions }
         .accessibilityElement(children: .contain)
@@ -145,6 +151,8 @@ private struct ContactRow: View {
     private var actions: some View {
         Button("Remove contact", systemImage: "person.badge.minus", role: .destructive, action: remove)
             .accessibilityIdentifier("contact-remove")
+        Button("Report…", systemImage: "exclamationmark.bubble", action: report)
+            .accessibilityIdentifier("contact-report")
         Button("Block…", systemImage: "hand.raised", role: .destructive, action: block)
             .accessibilityIdentifier("contact-block")
     }

@@ -231,3 +231,22 @@ struct ErrorText: View {
         Text(text).font(theme.font(.footnote)).foregroundStyle(theme.palette.error)
     }
 }
+
+/// The state of a row a tap picks: a check circle in the tint, an empty circle when off, and in
+/// Terminal `[x]` and `[ ]`.
+struct SelectionMark: View {
+    @Environment(\.theme) private var theme
+    let picked: Bool
+
+    var body: some View {
+        if theme.terminal {
+            Text(picked ? "[x]" : "[ ]")
+                .font(theme.font(.body, .bold))
+                .foregroundStyle(picked ? theme.palette.action : theme.palette.outline)
+        } else {
+            Image(systemName: picked ? "checkmark.circle.fill" : "circle")
+                .font(theme.font(.title3))
+                .foregroundStyle(picked ? theme.palette.tint : theme.palette.outline)
+        }
+    }
+}

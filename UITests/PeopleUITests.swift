@@ -104,6 +104,47 @@ final class PeopleUITests: XCTestCase {
         XCTAssertTrue(app.showing("\(peer), you").waitForExistence(timeout: 240), "the room does not list the peer let in:\n\(app.debugDescription)")
     }
 
+    /// Accepts TEST_FROM's invitation, reports TEST_FROM's message TEST_LINE from its context menu
+    /// for harassment with Also block on, and reads the notice that confirms both.
+    func testReportMessage() throws {
+        let from = try value("TEST_FROM"), line = try value("TEST_LINE")
+        let app = launch()
+        openInvitedRoom(from: from, in: app)
+        let message = text(app, containing: line)
+        XCTAssertTrue(message.waitForExistence(timeout: 120), "the message to report did not show")
+        // The list settles on the new message before the long press, which a scroll would cancel.
+        XCTAssertTrue(message.wait(for: \.isHittable, toEqual: true, timeout: 10))
+        sleep(1)
+        #if os(iOS)
+        message.press(forDuration: 1.2)
+        #else
+        message.rightClick()
+        #endif
+        app.choose("report-message-action", title: "Report message")
+        let reason = app.descendants(matching: .any).matching(identifier: "report-reason")
+            .matching(NSPredicate(format: "label CONTAINS 'Harassment'")).firstMatch
+        XCTAssertTrue(reason.waitForExistence(timeout: 10), "the report sheet did not open:\n\(app.debugDescription)")
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "report-message").firstMatch.exists, "the message is not quoted")
+        app.tap(reason)
+        app.type("Insults in the test room", into: app.descendants(matching: .any).matching(identifier: "report-details").firstMatch)
+        app.tap(app.buttons["send-report"])
+        XCTAssertTrue(text(app, containing: "Report sent. \(from) is blocked.").waitForExistence(timeout: 30), "no confirmation:\n\(app.debugDescription)")
+        report("reported", from)
+    }
+
+    /// Deletes this device from the profile, past the confirmation, and lands on onboarding.
+    func testDeleteDevice() throws {
+        let app = launch()
+        app.openSheet(menuItem: "Profile", button: "profile")
+        let delete = app.buttons["delete-device"]
+        app.reveal(delete)
+        app.tap(delete)
+        app.choose("confirm-delete-device", title: "Delete")
+        XCTAssertTrue(app.textFields["name"].waitForExistence(timeout: 60), "onboarding did not show:\n\(app.debugDescription)")
+        XCTAssertTrue(text(app, containing: "This device is deleted").waitForExistence(timeout: 10), "no notice")
+        report("deleted", "yes")
+    }
+
     /// Accepts the invitation from TEST_FROM, who is no contact, and answers in the room it opens.
     func testAcceptInvitation() throws {
         let from = try value("TEST_FROM"), answer = try value("TEST_ANSWER")
