@@ -436,7 +436,7 @@ A group room's menu offers Add people above Invite with a link; a direct chat do
 
 ### Notice
 
-A note at the foot of the screen, above the composer in a conversation. A tap or six seconds dismiss it, and VoiceOver announces it. Everyday: ink ground with ground coloured text, 16 pt corners, the notice shadow, at most 520 pt wide. Terminal: the ground with a 1 pt phosphor outline and the text written as `> text`. With Reduce Motion it fades instead of sliding. The notice shows on the screen in front: a sheet shows its own, and the screen under an open sheet shows none (`noticeCovered`).
+A note at the foot of the screen, above the composer in a conversation. A tap or six seconds dismiss it, and VoiceOver announces it. Everyday: ink ground with ground coloured text, 16 pt corners, the notice shadow, at most 520 pt wide. Terminal: the ground with a 1 pt phosphor outline and the text written as `> text`. With Reduce Motion it fades instead of sliding. The notice shows on the screen in front: a sheet shows its own, and the screen under an open sheet shows none (`noticeCovered`). In Contacts and People the notice sits in a bottom bar of the sheet, so the list scrolls its last section footer clear of it and fades what passes under it (`noticeBar()`).
 
 ### Section titles
 

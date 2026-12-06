@@ -137,7 +137,7 @@ final class PeopleUITests: XCTestCase {
         let app = launch()
         open(app, sheet: "devices")
         app.tap(app.buttons["join-as-device"])
-        app.type(link, into: app.textFields["device-link-field"])
+        app.paste(link, into: app.textFields["device-link-field"])
         app.tap(app.buttons["ask-join-device"])
         let code = app.staticTexts["device-code"]
         XCTAssertTrue(code.waitForExistence(timeout: 30))
@@ -167,7 +167,8 @@ final class PeopleUITests: XCTestCase {
         app.tap(app.buttons["add-friend"])
         let field = app.textFields["contact-link-field"]
         app.reveal(field)
-        app.type(link + "\n", into: field)
+        app.paste(link, into: field)
+        field.typeText("\n")
         let added = element(app, "friend-added", containing: peer)
         XCTAssertTrue(added.waitForExistence(timeout: 30), "the contact did not show:\n\(app.debugDescription)")
         app.reveal(added)

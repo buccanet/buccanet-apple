@@ -45,7 +45,7 @@ final class BuccanetCrossPlatformTests: XCTestCase {
         app.openSheet(menuItem: "Join Room", button: "join")
         let field = app.textFields["invite-link"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
-        app.type(invite, into: field)
+        app.paste(invite, into: field)
         app.tap(app.buttons["Ask to join"])
         // The Mac sidebar folds a row into one button whose label holds the title and the last line.
         let room = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", title)).firstMatch
@@ -115,6 +115,29 @@ extension XCUIApplication {
         XCTAssertTrue(keyboards.firstMatch.waitForExistence(timeout: 5))
         #endif
         field.typeText(text)
+    }
+
+    /// Puts a link in the field through the clipboard, as a person pastes one they copied: a
+    /// contact link runs past a thousand characters, which take minutes to type key by key.
+    func paste(_ link: String, into field: XCUIElement) {
+        #if os(macOS)
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(link, forType: .string)
+        tap(field)
+        field.typeKey("a", modifierFlags: .command)
+        field.typeKey("v", modifierFlags: .command)
+        #else
+        UIPasteboard.general.string = link
+        tap(field)
+        XCTAssertTrue(keyboards.firstMatch.waitForExistence(timeout: 5))
+        field.press(forDuration: 1)
+        let paste = menuItems["Paste"].exists ? menuItems["Paste"] : buttons["Paste"]
+        XCTAssertTrue(paste.waitForExistence(timeout: 5), "no Paste in the edit menu:\n\(debugDescription)")
+        paste.tap()
+        // iOS asks once before an app reads what another app copied.
+        let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Allow Paste"]
+        if allow.waitForExistence(timeout: 3) { allow.tap() }
+        #endif
     }
 
     /// Creates a device named `name` when the app shows onboarding. Return starts, as a person

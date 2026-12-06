@@ -40,7 +40,7 @@ struct MembersView: View {
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .blockConfirmation($blocking, block: block)
         }
-        .overlay(alignment: .bottom) { NoticeToast() }
+        .noticeBar()
         .macSheet(width: 480, height: 560)
     }
 

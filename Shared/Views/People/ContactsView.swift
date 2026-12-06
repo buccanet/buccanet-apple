@@ -27,7 +27,7 @@ struct ContactsView: View {
                 run { try await session.block(person.personId, name: person.name) }
             }
         }
-        .overlay(alignment: .bottom) { NoticeToast() }
+        .noticeBar()
         .macSheet(width: 480, height: 600)
     }
 

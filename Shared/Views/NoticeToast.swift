@@ -5,6 +5,12 @@ extension EnvironmentValues {
     @Entry var noticeCovered = false
 }
 
+extension View {
+    /// Puts the session's notice in a bar at the foot of this sheet's screens. The lists inside
+    /// scroll their last row and section footer clear of it while it shows.
+    func noticeBar() -> some View { modifier(NoticeBar()) }
+}
+
 /// What the session tells the person in passing, such as a join request sent or a failure: a note
 /// at the foot of the screen, above the composer in a conversation, that a tap or a few seconds
 /// put away. Everyday draws a dark rounded note; Terminal a square line under a phosphor outline.
@@ -13,6 +19,8 @@ struct NoticeToast: View {
     @Environment(\.theme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.noticeCovered) private var covered
+    /// The room above the note, for a note in a bar rather than over the screen.
+    var top: CGFloat = 0
 
     var body: some View {
         Group {
@@ -20,6 +28,7 @@ struct NoticeToast: View {
                 Button { session.notice = nil } label: { NoticeLabel(text: notice) }
                     .buttonStyle(.plain)
                     .padding(.horizontal, 16)
+                    .padding(.top, top)
                     .padding(.bottom, 10)
                     .accessibilityHint("Dismisses the note")
                     .accessibilityIdentifier("notice")
@@ -32,6 +41,18 @@ struct NoticeToast: View {
             }
         }
         .animation(.easeOut(duration: 0.25), value: session.notice)
+    }
+}
+
+private struct NoticeBar: ViewModifier {
+    func body(content: Content) -> some View {
+        // A bar lets the list scroll its last section clear of the note, and fades what passes
+        // under it, as under a toolbar.
+        if #available(iOS 26, macOS 26, *) {
+            content.safeAreaBar(edge: .bottom, spacing: 0) { NoticeToast(top: 10) }
+        } else {
+            content.safeAreaInset(edge: .bottom, spacing: 0) { NoticeToast(top: 10) }
+        }
     }
 }
 
