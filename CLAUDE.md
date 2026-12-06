@@ -25,8 +25,8 @@ Functions stay around 40 lines, files around 400. Scratch work goes in `.tmp/`.
 
 ## Licensing
 
-Proprietary, all rights reserved.
+AGPL 3.0. A code contribution is merged once its author signs the contributor license agreement described in `CONTRIBUTING.md`.
 
-## Writing Rules
+## Writing
 
-All copy and writing must follow the writing rules in `/Users/ilan/Projects/utils/skillslib/plugins/ilan-skills/skills/_shared/references/writing-quality.md`.
+Docs, comments, commit messages and interface copy use plain declarative sentences and no dash as punctuation.
