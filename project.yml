@@ -45,11 +45,9 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.social-networking
-        # No ITSAppUsesNonExemptEncryption yet. MLS encrypts with standard algorithms outside the
-        # system's own, which Apple counts as non exempt encryption: the key is YES and needs the
-        # ITSEncryptionExportComplianceCode that App Store Connect issues once it approved the French
-        # encryption declaration. App Store Connect refuses a build with YES and no code (error 90592).
-        # Until then it asks the export compliance questions of each build (store/APPSTORE.md).
+        # MLS uses standard algorithms and the app is not distributed in France, which App Store
+        # Connect records as no non exempt encryption (store/APPSTORE.md).
+        ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
         UIAppFonts: [JetBrainsMono.ttf]
         NSCameraUsageDescription: Buccanet uses the camera to scan a friend's code, which adds them as a contact.
@@ -86,6 +84,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.social-networking
+        ITSAppUsesNonExemptEncryption: false
         ATSApplicationFontsPath: .
         BuccanetRelayURL: $(BUCCANET_RELAY_URL)
         NSAppTransportSecurity:

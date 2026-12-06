@@ -17,7 +17,7 @@ The iPhone app and the Mac app ship as one App Store app with universal purchase
 3. **App Privacy.** Privacy policy URL https://buccanet.com/privacy, then the data types of [METADATA.md](METADATA.md#app-privacy-nutrition-labels): Device ID and Other User Content (reports), for App Functionality, not linked to the person, no tracking.
 4. **Encryption documentation.** App Information, App Encryption Documentation: upload the receipt of the French encryption declaration (below). App Store Connect then gives a compliance code.
 5. **Version 0.1.0.** For iOS and for macOS: the copy of [METADATA.md](METADATA.md), the screenshots, the App Review notes with the invite link of the review room, the contact of the reviewer's questions, then the build uploaded by `store/archive.sh`.
-6. **Pricing and availability.** Free. France stays among the countries once the declaration is filed (below).
+6. **Pricing and availability.** Free, in every country but France (below).
 
 ## Encryption export compliance
 
@@ -26,11 +26,9 @@ Buccanet encrypts messages with MLS (RFC 9420) through OpenMLS, with standard al
 1. **What Apple asks.** An app that uses only the system's encryption is exempt and needs no documents. An app that implements "an industry standard algorithm, not provided within the Apple operating system" uploads its French encryption declaration, "only required if you're distributing your app on the App Store in France" (https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption/). The Info.plist key `ITSAppUsesNonExemptEncryption` is YES for non exempt encryption, with `ITSEncryptionExportComplianceCode` beside it (https://developer.apple.com/documentation/bundleresources/information-property-list/itsappusesnonexemptencryption).
 2. **United States.** A messenger built on standard cryptography for the general public is a mass market item under Note 3 to Category 5 Part 2 (ECCN 5D992.c). Since the rule of 29 March 2021, mass market end items need no classification request. The self classification report of 15 CFR 740.17(e)(3) covers mass market components and executable software, and its definition excludes "complete binary images of the software running on an end item" (https://www.law.cornell.edu/cfr/text/15/740.17, https://www.jonesday.com/en/insights/2021/04/commerce-reduces-requirements-relating-to-massmarket-encryption-items-and-publicly-available-software). Buccanet files no report. Counsel or BIS confirms this reading if the stakes require it.
 3. **France.** Supplying a means of cryptology that does more than authentication or integrity needs a prior declaration to the Prime Minister, filed with ANSSI (Loi pour la confiance dans l'économie numérique, article 30 III, https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006421577). None of the exemptions of annex 1 of décret 2007-663 covers end to end messaging with AES and X25519 (https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000646995). The supplier files it, here EMMANUEL MANAGEMENT SAS, online with a Kbis and the technical description, and ANSSI has one month to answer (https://demarche.numerique.gouv.fr/commencer/declaration-relative-a-un-moyen-de-cryptologie). The declaration covers Apple as an intermediary (décret 2007-663, article 6).
-4. **The key in project.yml.** The key stays out of the Info.plist until App Store Connect issued the compliance code: App Store Connect refused a build with YES and no code during validation (error 90592). Without the key, App Store Connect asks the questions below for each build. Once the code exists, project.yml sets `ITSAppUsesNonExemptEncryption: true` and `ITSEncryptionExportComplianceCode: <code>` in the info of both targets.
-5. **Answers in App Store Connect** for each build until then:
-   1. Does your app use encryption? Yes.
-   2. Which algorithms? Standard encryption algorithms instead of, or in addition to, using or accessing the encryption within Apple's operating system.
-   3. Is your app going to be available on the App Store in France? Yes, with the declaration receipt uploaded. Without the receipt, leave France out of the countries of Pricing and Availability until it arrives.
+4. **Without France.** The owner chose to leave France out of the App Store countries, so no declaration is filed. For an app with standard algorithms that is not distributed in France, App Store Connect asks for no document and records the build as using no non exempt encryption. Its API refuses an encryption declaration in that case. On 6 December 2026 App Store Connect answered build 25 that way: standard algorithms, not distributed in France.
+5. **The key in project.yml.** Both targets set `ITSAppUsesNonExemptEncryption` to false, the value App Store Connect recorded, so it asks no export compliance question for later builds.
+6. **France later.** Distributing in France needs the declaration to ANSSI (point 3), its receipt in App Store Connect, then `ITSAppUsesNonExemptEncryption: true` with the `ITSEncryptionExportComplianceCode` App Store Connect issues. App Store Connect refuses a build with true and no code (error 90592).
 
 ## Archive, export and upload
 
@@ -83,7 +81,6 @@ ssh vps "su - buccanet -c 'docker exec buccanet-guide-1 bucca serve-guide --prof
 
 ## Pending
 
-1. **French encryption declaration** to ANSSI, then its receipt in App Store Connect and the compliance code in project.yml (above).
-2. **Mac check of Report and Delete this device.** Both run on the iPhone simulator against a local relay (report stored and emailed, device deleted); the Mac app builds with them, and its screens wait for a check by hand.
-3. **Mac screenshots** (above).
-4. **Upload.** Once the record, App Privacy and the age rating are filled in: `store/archive.sh all --upload`.
+1. **Mac check of Report and Delete this device.** Both run on the iPhone simulator against a local relay (report stored and emailed, device deleted); the Mac app builds with them, and its screens wait for a check by hand.
+2. **Mac screenshots** (above).
+3. **Submission.** Build 25 of both platforms is uploaded, cleared for export compliance and attached to version 0.1.0, and the review notes carry the invite link of the review room. The submission waits for the Mac screenshots.
