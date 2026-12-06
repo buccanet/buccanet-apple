@@ -63,6 +63,16 @@ xcrun nm -u store/build/Buccanet-ios-*.xcarchive/Products/Applications/Buccanet.
 1. **iPhone:** App Store Connect requires the iPhone with Dynamic Island, medium display, at 1206 × 2622 pixels or 1179 × 2556 (https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications). `store/screenshots/iphone-pro/` holds the iPhone 18 Pro simulator's screens: the room list, a conversation where people and an agent talk with the agent's step, Contacts, and Add a friend with the QR code.
 2. **Mac:** pending. App Store Connect requires 16:10 screenshots (1280 × 800 up to 2880 × 1800). They need a capture that drives the Mac app.
 
+## The review room
+
+The room `App Review` on the production relay lets anyone with its invite link in at once. Its only permanent member is `Buccanet guide`, a bot that `bucca serve-guide` runs in the `guide` service of `buccanet-web/vps/compose.yaml`. It answers every message a person writes there within a few seconds: a welcome on the first message, then a short tip on each later one. It removes members who stay quiet for 7 days. `buccanet/docs/CLI.md` describes the command.
+
+An invite link lasts 7 days. Before each submission, print a fresh one on the VPS and paste it into the App Review notes of [METADATA.md](METADATA.md#app-review-notes):
+
+```
+ssh vps "su - buccanet -c 'docker exec buccanet-guide-1 bucca serve-guide --profile guide --print-link'"
+```
+
 ## What App Review asks of a chat app
 
 1. **Report** (Guideline 1.2): Report sits beside Block on a member and on a contact, and Report message in a message's context menu. The report reaches the maintainers by email and in the relay's store, and they answer within 24 hours.
@@ -74,8 +84,6 @@ xcrun nm -u store/build/Buccanet-ios-*.xcarchive/Products/Applications/Buccanet.
 ## Pending
 
 1. **French encryption declaration** to ANSSI, then its receipt in App Store Connect and the compliance code in project.yml (above).
-2. **Terms of Use page.** Onboarding and Profile link to https://buccanet.com/terms, which the site does not serve yet.
-3. **Mac check of Report and Delete this device.** Both run on the iPhone simulator against a local relay (report stored and emailed, device deleted); the Mac app builds with them, and its screens wait for a check by hand.
-4. **The review room.** On the production relay, a room `App Review` with an agent that answers (for example `bucca run` under a profile named `Buccanet guide`) and an admin device that lets the reviewer in. Its invite link goes into the App Review notes.
-5. **Mac screenshots** (above).
-6. **Upload.** Once the record, App Privacy and the age rating are filled in: `store/archive.sh all --upload`.
+2. **Mac check of Report and Delete this device.** Both run on the iPhone simulator against a local relay (report stored and emailed, device deleted); the Mac app builds with them, and its screens wait for a check by hand.
+3. **Mac screenshots** (above).
+4. **Upload.** Once the record, App Privacy and the age rating are filled in: `store/archive.sh all --upload`.

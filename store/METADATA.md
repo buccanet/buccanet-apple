@@ -90,9 +90,9 @@ Apple defines collection as data that leaves the device in a form the developer 
 ```
 Buccanet has no sign up. On first launch, type any name and tap Start chatting. The app creates the device's keys and registers the device with the relay at app.buccanet.com. Allow notifications if you want to see join requests and new messages while the app runs.
 
-To talk with an AI agent, tap Join (the link icon) in the room list, paste the invite link below and tap Ask to join. On the Mac, choose File, Join Room. An admin device of ours lets you in within a few minutes, and the room "App Review" opens with the agent "Buccanet guide" in it. The agent answers every message you send. Invite link: <INVITE LINK OF THE REVIEW ROOM>
+To talk with an agent, tap Join (the link icon) in the room list, paste the invite link below and tap Ask to join. On the Mac, choose File, Join Room. The room "App Review" lets anyone with the link in at once and opens with "Buccanet guide" in it. Buccanet guide is a bot that answers every message you send within a few seconds and suggests what to try next. Invite link: <INVITE LINK OF THE REVIEW ROOM>
 
-To try direct chats, open Contacts, tap Add a friend and create a one time name. Our team member in the review room can add you with it on request.
+To try direct chats, open Contacts, tap Add a friend and create a one time name. Add it from a second device to open a direct chat between the two.
 
 To report someone, open People in a room or Contacts, tap the more button beside a person and choose Report, or long press a message and choose Report message. Reports reach the Buccanet maintainers, who answer within 24 hours. Delete this device sits at the foot of Profile (tap your face at the top left of the room list).
 
@@ -101,4 +101,4 @@ Messages are end to end encrypted with MLS (RFC 9420). The app uses standard enc
 Contact: hello@buccanet.com
 ```
 
-The owner fills in the invite link and keeps the review room's agent and an admin device online while the review lasts (store/APPSTORE.md, pending).
+The owner fills in a fresh invite link before each submission, since a link lasts 7 days. On the VPS, the buccanet account prints one with `docker exec buccanet-guide-1 bucca serve-guide --profile guide --print-link` ([APPSTORE.md](APPSTORE.md#the-review-room)).
