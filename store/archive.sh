@@ -129,7 +129,12 @@ archive() {
   PATH=/usr/bin:/bin:/usr/sbin:/sbin:$PATH xcodebuild -exportArchive -archivePath $archive \
     -exportPath $OUT/export-$platform -exportOptionsPlist "$(export_options $platform $profile)" $AUTH >> $log 2>&1 \
     || { tail -20 $log; exit 1; }
-  ls $OUT/export-$platform | sed 's/^/  /'
+  # An upload sends the file to App Store Connect and writes no export folder.
+  if (( UPLOAD )); then
+    print '  uploaded, App Store Connect is processing it'
+  else
+    ls $OUT/export-$platform | sed 's/^/  /'
+  fi
 }
 
 parse_arguments "$@"
