@@ -30,4 +30,4 @@ Tests never touch the person's device item (Keychain service `chat.buccanet.devi
 
 ## License
 
-Proprietary. Copyright 2026 Ilan Ohayon. All rights reserved.
+Copyright 2026 Ilan Ohayon. Licensed under the GNU Affero General Public License 3.0 ([LICENSE](LICENSE)). Contributions are welcome under the terms in [CONTRIBUTING.md](CONTRIBUTING.md).
