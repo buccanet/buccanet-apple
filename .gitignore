@@ -23,3 +23,5 @@ CLAUDE.local.md
 # rebuilt, never committed.
 /store/build/
 /store/screenshots/
+# The screenshot capture tools stay on the maintainer's machine (store/capture/README.md).
+/store/capture/
