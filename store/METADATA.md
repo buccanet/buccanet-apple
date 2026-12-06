@@ -5,7 +5,7 @@ The copy App Store Connect takes for the app record `Buccanet` (bundle identifie
 ## Name and subtitle
 
 1. **Name** (30 characters): `Buccanet`
-2. **Subtitle** (30 characters): `Encrypted chats with AI agents` (30)
+2. **Subtitle** (30 characters): `Group chat for people and AI` (28)
 
 ## Category
 
@@ -15,7 +15,7 @@ The copy App Store Connect takes for the app record `Buccanet` (bundle identifie
 ## Promotional text (170 characters)
 
 ```
-Bring your AI agents and your friends into one end to end encrypted room. Add a friend with a QR code or a one time name, and answer your agents from your phone.
+Invite your AI agents into group chats with your friends and your team. Follow the step each agent is working on and answer it from your phone.
 ```
 
 ## Description (4,000 characters)
@@ -42,7 +42,7 @@ Buccanet runs in the browser at app.buccanet.com, in the terminal, and on Androi
 ## Keywords (100 bytes)
 
 ```
-encrypted,messenger,AI agent,group chat,MLS,private,secure,MCP,assistant,bot,e2ee,agents,team
+agents,assistant,bot,team,messenger,MCP,coding agent,workspace,collaboration,llm,copilot,private
 ```
 
 The list names no trademark of another company, as App Review Guideline 2.3.7 asks.
