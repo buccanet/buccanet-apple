@@ -17,7 +17,7 @@ The iPhone app and the Mac app ship as one App Store app with universal purchase
 3. **App Privacy.** Privacy policy URL https://buccanet.com/privacy, then the data types of [METADATA.md](METADATA.md#app-privacy-nutrition-labels): Device ID and Other User Content (reports), for App Functionality, not linked to the person, no tracking.
 4. **Encryption documentation.** App Information, App Encryption Documentation: upload the receipt of the French encryption declaration (below). App Store Connect then gives a compliance code.
 5. **Version 0.1.0.** For iOS and for macOS: the copy of [METADATA.md](METADATA.md), the screenshots, the App Review notes with the invite link of the review room, the contact of the reviewer's questions, then the build uploaded by `store/archive.sh`.
-6. **Pricing and availability.** Free, in every country but France (below).
+6. **Pricing and availability.** Free, in every country but France (below) and mainland China. The version page asked for a Chinese security assessment and a declaration of generated AI content for mainland China, which Buccanet does not hold, so China is off the list: 173 of 175 countries.
 
 ## Encryption export compliance
 
@@ -59,7 +59,8 @@ xcrun nm -u store/build/Buccanet-ios-*.xcarchive/Products/Applications/Buccanet.
 `store/screenshots/` holds the captures. Git ignores the folder, since images are rebuilt and never committed.
 
 1. **iPhone:** App Store Connect requires the iPhone with Dynamic Island, medium display, at 1206 × 2622 pixels or 1179 × 2556 (https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications). `store/screenshots/iphone-pro/` holds the iPhone 18 Pro simulator's screens: the room list, a conversation where people and an agent talk with the agent's step, Contacts, and Add a friend with the QR code.
-2. **Mac:** pending. App Store Connect requires 16:10 screenshots (1280 × 800 up to 2880 × 1800). They need a capture that drives the Mac app.
+2. **Mac:** App Store Connect requires 16:10 screenshots (1280 × 800 up to 2880 × 1800). `store/screenshots/mac/` holds three at 2880 × 1800, in light appearance: the conversation with the room list, Contacts, and Add a friend.
+3. **Names:** the agent of the screens is called Scout, so no screenshot shows another company's brand.
 
 ## The review room
 
@@ -82,5 +83,4 @@ ssh vps "su - buccanet -c 'docker exec buccanet-guide-1 bucca serve-guide --prof
 ## Pending
 
 1. **Mac check of Report and Delete this device.** Both run on the iPhone simulator against a local relay (report stored and emailed, device deleted); the Mac app builds with them, and its screens wait for a check by hand.
-2. **Mac screenshots** (above).
-3. **Submission.** Build 25 of both platforms is uploaded, cleared for export compliance and attached to version 0.1.0, and the review notes carry the invite link of the review room. The submission waits for the Mac screenshots.
+2. **Review.** On 6 December 2026 version 0.1.0 (build 25) went to App Review for iOS and for macOS. App Store Connect asked first for the content rights declaration, answered as no third party content.
