@@ -21,4 +21,42 @@ final class SessionTests: XCTestCase {
         XCTAssertTrue(restored.rooms.contains { $0.roomId == room.roomId })
         XCTAssertEqual(restored.messages[room.roomId]?.last?.text, "Hello from the Mac")
     }
+
+    /// A request decided outside the session leaves its list through the core's joinClosed, and a
+    /// member that asks again reads that it is in.
+    func testJoinRequestClosesAndAMemberAsksNothing() async throws {
+        let admin = Session()
+        try await admin.createDevice(name: "Mac Admin")
+        let created = try await admin.createRoom(title: "Mac door", approval: true, maxMembers: 8)
+        let room = try XCTUnwrap(created)
+        let link = try await admin.invite(room.roomId)
+        let joiner = try await BuccanetClient.register(relayUrl: admin.relayURL, name: "Mac Joiner", kind: .human, host: QuietHost())
+        let asked = try await joiner.join(link: link)
+        try await waitUntil { admin.pending.contains { $0.requestId == asked.requestId } }
+
+        let client = try XCTUnwrap(admin.client)
+        try await client.approve(roomId: room.roomId, requestId: asked.requestId)
+        try await waitUntil { admin.pending.isEmpty }
+
+        do {
+            _ = try await joiner.join(link: link)
+            XCTFail("a member asks nothing")
+        } catch {
+            XCTAssertEqual(ErrorWording.message(for: error), ErrorWording.alreadyMember)
+        }
+    }
+
+    /// Waits up to 30 seconds for `condition`, which the session's events make true.
+    private func waitUntil(_ condition: () -> Bool) async throws {
+        for _ in 0 ..< 300 where !condition() {
+            try await Task.sleep(for: .milliseconds(100))
+        }
+        XCTAssertTrue(condition(), "the session reached the expected state within 30 seconds")
+    }
+}
+
+/// A second device that keeps nothing: the test reads its calls, not its events.
+private final class QuietHost: BuccanetHost, @unchecked Sendable {
+    func onEvent(event: ClientEvent) {}
+    func saveState(state: Data) {}
 }

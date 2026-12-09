@@ -245,9 +245,14 @@ final class Session {
         } else {
             try await client.reject(roomId: request.roomId, requestId: request.requestId)
         }
-        pending.removeAll { $0.requestId == request.requestId }
-        alerts?.clear(id: request.requestId)
+        closeJoin(request.requestId)
         await refreshRooms()
+    }
+
+    /// A join request no longer waits: its card and its notification go.
+    private func closeJoin(_ requestId: String) {
+        pending.removeAll { $0.requestId == requestId }
+        alerts?.clear(id: requestId)
     }
 
     /// The Keychain refused the device's state; its reason stays in the log.
@@ -264,9 +269,8 @@ final class Session {
         case let .joinRequested(request):
             pending.removeAll { $0.requestId == request.requestId }
             pending.append(request)
-        case let .roomUpdated(room):
+        case .roomUpdated:
             // A photo change arrives as a room update, from a member or from another of my devices.
-            admitted(in: room)
             await refreshRooms()
             await refreshMyPhoto()
         case .joinedRoom, .leftRoom:
@@ -276,6 +280,8 @@ final class Session {
             notice = "\(sharedBy) shared \(count) earlier \(count == 1 ? "message" : "messages")."
         case .joinRejected:
             notice = "Your request to join was declined."
+        case let .joinClosed(_, requestId):
+            closeJoin(requestId)
         case let .connection(isLive):
             live = isLive
         case .deviceUnknown:
@@ -288,16 +294,6 @@ final class Session {
             // The run loop reports a lost connection here; the live state already shows it.
             break
         }
-    }
-
-    /// A request whose device is a member now was let in, by this device on its own, as for a
-    /// contact it invited, or by another admin, so its card goes.
-    private func admitted(in room: RoomInfo) {
-        let members = Set(room.members.map(\.deviceId))
-        for request in pending where request.roomId == room.roomId && members.contains(request.deviceId) {
-            alerts?.clear(id: request.requestId)
-        }
-        pending.removeAll { $0.roomId == room.roomId && members.contains($0.deviceId) }
     }
 
     private func receive(_ message: ChatMessage) async {
