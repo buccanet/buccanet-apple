@@ -167,7 +167,7 @@ final class Session {
         await loadAll(client)
         await refreshPeople()
         follower = Task.detached { await client.run() }
-        await alerts?.requestPermission()
+        if await alerts?.requestPermission() == true { registerForPushes() }
     }
 
     /// Reads every room's messages and every admin room's waiting requests at once, so a slow
@@ -262,7 +262,7 @@ final class Session {
     }
 
     fileprivate func apply(_ event: ClientEvent) async {
-        alert(for: event)
+        await alert(for: event)
         switch event {
         case let .message(message):
             await receive(message)

@@ -15,9 +15,9 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate {
         center.delegate = self
     }
 
-    /// Asked once the device is ready; the system remembers the answer.
-    func requestPermission() async {
-        _ = try? await center.requestAuthorization(options: [.alert, .sound, .badge])
+    /// Asked once the device is ready; the system remembers the answer. True when alerts may show.
+    func requestPermission() async -> Bool {
+        (try? await center.requestAuthorization(options: [.alert, .sound, .badge])) ?? false
     }
 
     func post(title: String, body: String, roomId: String, id: String) {
@@ -34,11 +34,12 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate {
         center.removeDeliveredNotifications(withIdentifiers: [id])
     }
 
+    /// The app in front shows its own decrypted alert, so the generic one a push brings stays hidden.
     nonisolated func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         willPresent notification: UNNotification
     ) async -> UNNotificationPresentationOptions {
-        [.banner, .list, .sound]
+        notification.request.trigger is UNPushNotificationTrigger ? [] : [.banner, .list, .sound]
     }
 
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {

@@ -22,20 +22,21 @@ struct MembersView: View {
                     .themedRows()
                 }
                 Section {
-                    ForEach(room.members, id: \.deviceId) { member in
+                    ForEach(live.members, id: \.deviceId) { member in
                         MemberRow(
-                            member: member, status: status(of: member), working: working(member),
+                            member: member, roomId: room.roomId, status: status(of: member), working: working(member),
                             failed: { error = $0 }, block: { blocking = $0 },
                             report: { reporting = Reporting.target(member, in: room) }
                         )
                     }
                     if let error { ErrorText(error) }
                 } header: {
-                    SectionTitle(room.members.count == 1 ? "1 member" : "\(room.members.count) members")
+                    SectionTitle(live.members.count == 1 ? "1 member" : "\(live.members.count) members")
                 } footer: {
                     SectionFooter("Messages and names are end to end encrypted with MLS. The relay keeps sealed messages for 30 days and holds no member list.")
                 }
                 .themedRows()
+                if !room.devices { RoomNotificationsSection(roomId: room.roomId) }
             }
             .themedList()
             .themedTitle("People")
@@ -45,6 +46,11 @@ struct MembersView: View {
         }
         .noticeBar()
         .macSheet(width: 480, height: 560)
+    }
+
+    /// The room as the session holds it now, so a member silenced or let in shows at once.
+    private var live: RoomInfo {
+        session.rooms.first { $0.roomId == room.roomId } ?? room
     }
 
     private func activity(of member: MemberInfo) -> Activity? {
@@ -84,6 +90,7 @@ private struct MemberRow: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.theme) private var theme
     let member: MemberInfo
+    let roomId: String
     let status: String?
     let working: Bool
     let failed: (String?) -> Void
@@ -114,9 +121,10 @@ private struct MemberRow: View {
         .padding(.vertical, 2)
     }
 
-    /// Message for a contact, Add contact for anyone else whose person is known, and Report and
-    /// Block behind the more button; Blocked for a person blocked. Nothing for this person's own
-    /// devices. A member whose person this device never learned can be reported, not blocked.
+    /// Message for a contact, Add contact for anyone else whose person is known, and Report,
+    /// Silence notifications and Block behind the more button; Blocked for a person blocked. Nothing
+    /// for this person's own devices. A member whose person this device never learned can be
+    /// reported and silenced, not blocked.
     @ViewBuilder
     private var action: some View {
         if busy {
@@ -131,6 +139,7 @@ private struct MemberRow: View {
             PersonMenu(identifier: "member-actions") {
                 Button("Report…", systemImage: "exclamationmark.bubble", action: report)
                     .accessibilityIdentifier("member-report")
+                silence
                 if let personId = member.personId {
                     Button("Block…", systemImage: "hand.raised", role: .destructive) {
                         block(BlockTarget(personId: personId, name: member.name))
@@ -139,6 +148,15 @@ private struct MemberRow: View {
                 }
             }
         }
+    }
+
+    /// Silence notifications, or Hear notifications for a member already silenced.
+    private var silence: some View {
+        let silenced = member.silenced
+        return Button(silenced ? "Hear notifications" : "Silence notifications", systemImage: silenced ? "bell" : "bell.slash") {
+            run { try await session.setMemberSilenced(member, in: roomId, !silenced) }
+        }
+        .accessibilityIdentifier(silenced ? "member-unsilence" : "member-silence")
     }
 
     @ViewBuilder

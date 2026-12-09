@@ -4,7 +4,7 @@ The iPhone app and the Mac app ship as one App Store app with universal purchase
 
 ## In the Apple Developer account
 
-1. **Bundle identifier.** `chat.buccanet`, registered for every platform. The App ID needs no capability: the iPhone app keeps its device in the Keychain without an access group and raises local notifications only, and the Mac app's entitlements (App Sandbox, outgoing network connections) need none.
+1. **Bundle identifier.** `chat.buccanet`, registered for every platform, with the Push Notifications capability (P4, December 2026): a push from the Buccanet push gateway wakes the closed app with a generic alert, and the app shows what arrived once opened. `store/signing.mjs` adds the capability and makes the App Store profiles again. Pending before the release that carries push: running `node store/signing.mjs`, an APNs authentication key for the gateway, the nutrition labels (Device ID now also reaches Apple's push service through the gateway, not linked, for App Functionality), and the privacy policy. The Keychain item keeps no access group, and the Mac app's other entitlements (App Sandbox, outgoing network connections) need no capability.
 2. **Certificates.** The Apple Distribution certificate signs both apps. The Mac Installer Distribution certificate (`3rd Party Mac Developer Installer`) signs the Mac package. Both keys sit in the signing keychain named by `SIGNING_KEYCHAIN` in `~/.config/appstoreconnect/.env`, and their files in `~/.config/appstoreconnect/signing/`.
 3. **Profiles.** `Buccanet App Store iOS` and `Buccanet App Store Mac`, App Store profiles on the Apple Distribution certificate.
 

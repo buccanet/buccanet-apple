@@ -2,7 +2,12 @@ import SwiftUI
 
 @main
 struct BuccanetApp: App {
-    @State private var session = Session()
+    #if os(iOS)
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+    #else
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+    #endif
+    private var session: Session { delegate.session }
     @Environment(\.scenePhase) private var phase
 
     var body: some Scene {

@@ -11,14 +11,15 @@ extension Session {
         }
     }
 
-    /// Every join request is announced, and a message from someone else is too unless its room
-    /// is the one on screen.
-    func alert(for event: ClientEvent) {
+    /// Every join request is announced. A message is when the core says it notifies, by its author
+    /// and the room's choices, and its room is not the one on screen.
+    func alert(for event: ClientEvent) async {
         guard let alerts else { return }
         switch event {
         case let .joinRequested(request):
             alerts.post(title: joinTitle(request), body: joinBody(request), roomId: request.roomId, id: request.requestId)
-        case let .message(message) where !message.own && !onScreen(message.roomId):
+        case let .message(message) where !onScreen(message.roomId):
+            guard await client?.notifies(message: message) == true else { return }
             alerts.post(title: roomTitle(message.roomId, author: message.authorName), body: message.text, roomId: message.roomId, id: "\(message.roomId)/\(message.seq)")
         default:
             break

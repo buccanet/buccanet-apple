@@ -3,9 +3,9 @@
 // as it is, so the script can run again, for example once a profile or a certificate expired.
 //
 // 1. The bundle identifier chat.buccanet, which the iPhone app and the Mac app share, so the App Store
-//    sells them as one app with universal purchase. The App ID needs no capability: the iPhone app keeps
-//    its device in the Keychain without an access group and raises local notifications only, and the
-//    Mac app's sandbox and network client entitlements need no capability.
+//    sells them as one app with universal purchase, with the Push Notifications capability: a push wakes
+//    the closed app (P4). Adding the capability invalidates the profiles made before it, which step 3
+//    replaces. The Mac app's sandbox and network client entitlements need no capability.
 // 2. The Mac Installer Distribution certificate that signs the Mac app's package, made from the request
 //    signing/installer.csr (key signing/installer.key) and imported into SIGNING_KEYCHAIN.
 // 3. The App Store profiles of the iPhone app and the Mac app, on the Apple Distribution certificate,
@@ -54,7 +54,8 @@ function client(bearer) {
       headers: { Authorization: `Bearer ${bearer}`, 'Content-Type': 'application/json' },
       body: data === undefined ? undefined : JSON.stringify({ data }),
     });
-    const json = await response.json();
+    // A deletion answers 204 with no body.
+    const json = response.status === 204 ? {} : await response.json();
     if (!response.ok) {
       throw new Error(`${method} ${path}: ${response.status} ${json.errors?.[0]?.detail ?? ''}`);
     }
@@ -72,6 +73,18 @@ async function ensureBundleId(call) {
   const created = await call('POST', '/v1/bundleIds', { type: 'bundleIds', attributes: BUNDLE_ID });
   console.log(`bundle id ${BUNDLE_ID.identifier}: registered now (${created.id})`);
   return created.id;
+}
+
+async function ensurePushCapability(call, bundleIdId) {
+  const held = await call('GET', `/v1/bundleIds/${bundleIdId}/bundleIdCapabilities`);
+  if (held.some((item) => item.attributes.capabilityType === 'PUSH_NOTIFICATIONS')) {
+    console.log('Push Notifications capability: present');
+    return;
+  }
+  const relationships = { bundleId: { data: { type: 'bundleIds', id: bundleIdId } } };
+  const attributes = { capabilityType: 'PUSH_NOTIFICATIONS' };
+  await call('POST', '/v1/bundleIdCapabilities', { type: 'bundleIdCapabilities', attributes, relationships });
+  console.log('Push Notifications capability: added');
 }
 
 async function certificates(call, type) {
@@ -108,6 +121,10 @@ async function ensureProfile(call, profile, bundleIdId, certificateIds) {
   const found = await call('GET', `/v1/profiles?filter[name]=${encodeURIComponent(profile.name)}`);
   let current = found.find((item) => item.attributes.profileState === 'ACTIVE');
   if (!current) {
+    // A profile a new capability invalidated goes first, so its name is free for the new one.
+    for (const stale of found) {
+      await call('DELETE', `/v1/profiles/${stale.id}`);
+    }
     const relationships = {
       bundleId: { data: { type: 'bundleIds', id: bundleIdId } },
       certificates: { data: certificateIds.map((id) => ({ type: 'certificates', id })) },
@@ -126,6 +143,7 @@ async function ensureProfile(call, profile, bundleIdId, certificateIds) {
 const env = readEnv();
 const call = client(token(env));
 const bundleIdId = await ensureBundleId(call);
+await ensurePushCapability(call, bundleIdId);
 await ensureInstallerCertificate(call, env);
 const distribution = (await certificates(call, 'DISTRIBUTION')).map((item) => item.id);
 for (const profile of PROFILES) {

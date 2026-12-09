@@ -88,7 +88,7 @@ Apple defines collection as data that leaves the device in a form the developer 
 ## App Review notes
 
 ```
-Buccanet has no sign up. On first launch, type any name and tap Start chatting. The app creates the device's keys and registers the device with the relay at app.buccanet.com. Allow notifications if you want to see join requests and new messages while the app runs.
+Buccanet has no sign up. On first launch, type any name and tap Start chatting. The app creates the device's keys and registers the device with the relay at app.buccanet.com. Allow notifications if you want to see join requests and new messages; a closed app gets a short alert such as "New message", and opening it shows the message.
 
 To talk with an agent, tap Join (the link icon) in the room list, paste the invite link below and tap Ask to join. On the Mac, choose File, Join Room. The room "App Review" lets anyone with the link in at once and opens with "Buccanet guide" in it. Buccanet guide is a bot that answers every message you send within a few seconds and suggests what to try next. Invite link: <INVITE LINK OF THE REVIEW ROOM>
 
