@@ -34,6 +34,15 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate {
         center.removeDeliveredNotifications(withIdentifiers: [id])
     }
 
+    /// Takes down a room's message alerts, whose identifiers read `<room>/<seq>`.
+    func clear(roomId: String) {
+        Task {
+            let delivered = await center.deliveredNotifications()
+            let ids = delivered.map(\.request.identifier).filter { $0.hasPrefix("\(roomId)/") }
+            center.removeDeliveredNotifications(withIdentifiers: ids)
+        }
+    }
+
     /// The app in front shows its own decrypted alert, so the generic one a push brings stays hidden.
     nonisolated func userNotificationCenter(
         _ center: UNUserNotificationCenter,

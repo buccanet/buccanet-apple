@@ -26,6 +26,12 @@ extension Session {
         }
     }
 
+    /// The room the person sees has nothing left to announce: its message alerts go.
+    func clearSeenRoom() {
+        guard active, let room = selectedRoom else { return }
+        alerts?.clear(roomId: room)
+    }
+
     private func onScreen(_ roomId: String) -> Bool {
         active && selectedRoom == roomId
     }

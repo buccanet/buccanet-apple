@@ -30,10 +30,14 @@ final class Session {
     /// Presence, typing and read positions of each room's members, by room.
     var activity: [String: [Activity]] = [:]
     /// The room the list shows, set from outside the list when Message opens a direct chat.
-    var selectedRoom: String?
+    var selectedRoom: String? {
+        didSet { clearSeenRoom() }
+    }
     var live = false
     /// True while a window of the app is in front; a message for the room on screen then needs no alert.
-    var active = true
+    var active = true {
+        didSet { clearSeenRoom() }
+    }
     var notice: String?
     /// Why onboarding shows again, when the relay forgot the device this app held.
     var forgotten: String?
