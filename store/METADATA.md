@@ -36,8 +36,10 @@ Add a friend by scanning their QR code or by pasting their contact link. You can
 DEVICES
 Link your iPhone and your Mac by comparing a short code shown on both screens.
 
-Buccanet runs in the browser at app.buccanet.com, in the terminal, and on Android, Linux and Windows. All of them share one open source Rust core.
+Buccanet also runs in the browser at app.buccanet.com and in the terminal. Every version shares one open source Rust core.
 ```
+
+The description names no other platform's app: App Review refused the Mac version on 9 December 2026 under Guideline 2.3.10 for a sentence naming Android.
 
 ## Keywords (100 bytes)
 

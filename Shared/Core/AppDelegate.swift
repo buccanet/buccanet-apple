@@ -33,6 +33,12 @@ extension AppDelegate: UIApplicationDelegate {
 }
 #else
 extension AppDelegate: NSApplicationDelegate {
+    /// The app stays open with its window closed, so it keeps its rooms' alerts; the Window menu
+    /// and the File menu open the window again (`MainCommands`).
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        false
+    }
+
     func application(_ application: NSApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         registered(deviceToken)
     }

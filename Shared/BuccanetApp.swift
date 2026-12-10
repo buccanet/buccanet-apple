@@ -11,35 +11,29 @@ struct BuccanetApp: App {
     @Environment(\.scenePhase) private var phase
 
     var body: some Scene {
-        WindowGroup {
-            RootView()
-                .themed()
-                .environment(session)
-                .task { await session.boot() }
-                .onChange(of: phase, initial: true) { session.active = phase == .active }
-                #if os(macOS)
-                .frame(minWidth: 960, minHeight: 600)
-                #endif
+        #if os(iOS)
+        WindowGroup { main }
+        #else
+        // The Mac app has one window. A Window scene lists it in the Window menu, which reopens it
+        // once the user has closed it, and the app keeps running in the meantime (AppDelegate).
+        Window("Buccanet", id: MainCommands.window) {
+            main.frame(minWidth: 960, minHeight: 600)
         }
-        #if os(macOS)
         .defaultSize(width: 1180, height: 760)
-        .commands {
-            CommandGroup(replacing: .newItem) {
-                Button("New Room") { session.request = .newRoom }.keyboardShortcut("n")
-                Button("Join Room") { session.request = .join }.keyboardShortcut("j")
-                Divider()
-                Button("Contacts") { session.request = .contacts }.keyboardShortcut("k")
-                Button("Devices") { session.request = .devices }.keyboardShortcut("d", modifiers: [.command, .shift])
-                Button("Profile") { session.request = .profile }
-            }
-        }
-        #endif
-        #if os(macOS)
+        .commands { MainCommands(session: session) }
         Settings {
             AppearanceView(showsDone: false)
                 .themed()
                 .frame(width: 460, height: 300)
         }
         #endif
+    }
+
+    private var main: some View {
+        RootView()
+            .themed()
+            .environment(session)
+            .task { await session.boot() }
+            .onChange(of: phase, initial: true) { session.active = phase == .active }
     }
 }
