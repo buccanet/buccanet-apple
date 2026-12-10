@@ -1,8 +1,8 @@
 #if os(macOS)
 import SwiftUI
 
-/// The File menu of the Mac app. Each item opens the main window first, so it also works after the
-/// user has closed the window.
+/// The menus of the Mac app that reach the main window. The Window menu lists it, as App Review asks
+/// (Guideline 4), and each File menu item opens it first, so both work after the user has closed it.
 struct MainCommands: Commands {
     static let window = "main"
 
@@ -17,6 +17,10 @@ struct MainCommands: Commands {
             Button("Contacts") { show(.contacts) }.keyboardShortcut("k")
             Button("Devices") { show(.devices) }.keyboardShortcut("d", modifiers: [.command, .shift])
             Button("Profile") { show(.profile) }
+        }
+        CommandGroup(before: .windowList) {
+            Button("Buccanet") { openWindow(id: Self.window) }.keyboardShortcut("0")
+            Divider()
         }
     }
 

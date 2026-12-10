@@ -4,13 +4,13 @@ import XCTest
 /// The rules behind Report and Delete this device, without the relay.
 @MainActor
 final class ReportingTests: XCTestCase {
-    private let eve = MemberInfo(deviceId: "eve-phone", name: "Eve", kind: .human, admin: false, personId: "eve", photo: nil)
-    private let stranger = MemberInfo(deviceId: "x-phone", name: "X", kind: .human, admin: false, personId: nil, photo: nil)
+    private let eve = MemberInfo(deviceId: "eve-phone", name: "Eve", kind: .human, admin: false, personId: "eve", photo: nil, silenced: false)
+    private let stranger = MemberInfo(deviceId: "x-phone", name: "X", kind: .human, admin: false, personId: nil, photo: nil, silenced: false)
 
     private func room(_ members: [MemberInfo]) -> RoomInfo {
         RoomInfo(
             roomId: "r", title: "Crew", policy: defaultRoomPolicy(), members: members, admin: true, lastSeq: 9,
-            rules: nil, rulesVersion: 0, readSeq: 0, unread: 0, peer: nil, devices: false
+            rules: nil, rulesVersion: 0, readSeq: 0, unread: 0, peer: nil, devices: false, notifications: .every
         )
     }
 

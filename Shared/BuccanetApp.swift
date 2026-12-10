@@ -14,8 +14,8 @@ struct BuccanetApp: App {
         #if os(iOS)
         WindowGroup { main }
         #else
-        // The Mac app has one window. A Window scene lists it in the Window menu, which reopens it
-        // once the user has closed it, and the app keeps running in the meantime (AppDelegate).
+        // The Mac app has one window, which the menus open again once the user has closed it
+        // (MainCommands); the app keeps running in the meantime (AppDelegate).
         Window("Buccanet", id: MainCommands.window) {
             main.frame(minWidth: 960, minHeight: 600)
         }
