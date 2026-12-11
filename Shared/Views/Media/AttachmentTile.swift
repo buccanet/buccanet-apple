@@ -58,9 +58,9 @@ struct AttachmentTile: View {
             Color.black.opacity(0.45)
             Text(verbatim: "+\(extra)").font(theme.level(.title)).foregroundStyle(.white)
         } else if let status = TransferProgressRing.status(message, attachment, session) {
-            TransferProgressRing(status: status)
+            TransferProgressRing(status: status, stop: TransferProgressRing.stopper(message, attachment, session))
         } else if attachment.state == .failed {
-            TransferFailedMark(message: message)
+            TransferFailedMark(message: message, attachment: attachment)
         } else if attachment.kind == .video {
             VideoMark(durationMs: attachment.durationMs)
         }

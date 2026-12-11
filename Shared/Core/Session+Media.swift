@@ -36,6 +36,15 @@ extension Session {
     }
 
     /// The whole bytes of an attachment, once they arrived.
+    /// Stops sending one of the person's attachments; Resume carries on from the first chunk not sent.
+    func cancelUpload(_ attachmentId: String, in roomId: String) async {
+        await perform { try await $0.cancelUpload(roomId: roomId, attachmentId: attachmentId) }
+    }
+
+    func resumeUpload(_ attachmentId: String, in roomId: String) async {
+        await perform { try await $0.resumeUpload(roomId: roomId, attachmentId: attachmentId) }
+    }
+
     func media(_ attachmentId: String) async -> Data? {
         await client?.media(attachmentId: attachmentId)
     }

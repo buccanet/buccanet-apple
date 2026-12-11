@@ -45,3 +45,33 @@ struct JumpToLatest: View {
             .accessibilityIdentifier("jump-to-latest-count")
     }
 }
+
+/// Over the jump to latest: an @ that moves to the first unread message that names the person,
+/// names everyone or answers it, with how many there are.
+struct JumpToMention: View {
+    @Environment(\.theme) private var theme
+    let count: UInt32
+    let jump: () -> Void
+
+    var body: some View {
+        Button(action: jump) {
+            Text(verbatim: "@")
+                .font(theme.level(.heading, .bold))
+                .foregroundStyle(theme.palette.onAction)
+                .frame(width: Size.touch, height: Size.touch)
+                .background(theme.palette.action, in: Circle())
+                .overlay(alignment: .topTrailing) {
+                    Text(verbatim: "\(count)")
+                        .font(theme.level(.small, .bold))
+                        .foregroundStyle(theme.palette.ink)
+                        .padding(.horizontal, Space.xs)
+                        .background(theme.palette.ground, in: Capsule())
+                }
+                .elevation(.floating, terminal: theme.terminal)
+        }
+        .buttonStyle(.plain)
+        .padding(.trailing, Space.md)
+        .accessibilityLabel(String(localized: "Jump to a message that mentions you"))
+        .accessibilityIdentifier("jump-to-mention")
+    }
+}

@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// Above the composer: the member picker while the person types a name after `@` in a group, the
-/// banner of an edit with Cancel, or the quote of the message the next send answers.
+/// preview of the draft's first link, then the banner of an edit with Cancel or the quote of the
+/// message the next send answers.
 struct ComposerContext: View {
     @Environment(ConversationController.self) private var controller
     @Environment(\.theme) private var theme
@@ -11,6 +12,11 @@ struct ComposerContext: View {
         VStack(spacing: 0) {
             if let query = MentionQuery.typed(in: controller.draft), room.peer == nil {
                 MentionPicker(room: room, query: query) { controller.draft = MentionQuery.complete(controller.draft, with: $0) }
+            }
+            if let preview = controller.preview, controller.editing == nil {
+                LinkPreviewCard(preview: preview, ink: theme.palette.ink, remove: controller.removePreview)
+                    .padding(.horizontal, Space.md)
+                    .padding(.top, Space.sm)
             }
             if let editing = controller.editing {
                 ContextCard(symbol: "pencil", title: String(localized: "Editing message"), excerpt: editing.text, close: controller.cancelEditing)

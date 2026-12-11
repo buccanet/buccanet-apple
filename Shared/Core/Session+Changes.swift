@@ -16,6 +16,14 @@ extension Session {
         }
     }
 
+    /// Sends a text with the preview of its first link, answering a message when set.
+    func send(_ text: String, to roomId: String, replyTo: String?, preview: LinkPreview) async -> Bool {
+        await perform { client in
+            let message = try await client.queueWithPreview(roomId: roomId, text: text, replyTo: replyTo, preview: preview)
+            self.timelines[roomId]?.show(queued: message)
+        }
+    }
+
     func edit(_ messageId: String, in roomId: String, to text: String) async -> Bool {
         await perform { client in
             self.timelines[roomId]?.update(try await client.editMessage(roomId: roomId, messageId: messageId, text: text))

@@ -105,6 +105,7 @@ struct BubbleContent: View {
                 if !message.attachments.isEmpty { MessageAttachments(message: message) }
                 if let poll = message.poll { PollCard(message: message, poll: poll) }
                 if let event = message.event { EventCard(message: message, event: event) }
+                if let preview = message.linkPreview { LinkPreviewCard(preview: preview, ink: ink) }
             }
             if message.text.isEmpty && !message.deleted && !message.unsupported {
                 // A photo or a poll without a caption keeps its time and ticks on a line of their own.

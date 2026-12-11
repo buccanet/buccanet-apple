@@ -31,6 +31,11 @@ final class ConversationController {
     var question: ConversationQuestion?
     /// Messages deleted for the person, which Undo brings back for a few seconds.
     private(set) var undo: UndoDeletion?
+    /// The preview of the draft's first link, once fetched; the person may remove it.
+    private(set) var preview: LinkPreview?
+    /// Links whose preview the person removed from this draft.
+    @ObservationIgnored private var refusedPreviews: Set<String> = []
+    @ObservationIgnored private var previewer: Task<Void, Never>?
 
     /// How long the draft waits after the last keystroke before the core keeps it.
     private static let draftPause = Duration.milliseconds(400)
@@ -56,6 +61,7 @@ final class ConversationController {
         let (text, roomId) = (draft, roomId)
         session.setTyping(!Composer.isBlank(text), in: roomId)
         guard editing == nil else { return }
+        followLink(in: text)
         draftSaver?.cancel()
         draftSaver = Task {
             try? await Task.sleep(for: Self.draftPause)
@@ -77,10 +83,14 @@ final class ConversationController {
         draftSaver?.cancel()
         draft = ""
         let (previous, roomId, quote) = (sending, roomId, replyTo)
+        let card = preview.flatMap { $0.url == LinkPreviews.firstLink(in: text)?.absoluteString ? $0 : nil }
         replyTo = nil
+        dropPreview()
         sending = Task {
             await previous?.value
-            let sent = if let quote {
+            let sent = if let card {
+                await session.send(text, to: roomId, replyTo: quote?.id, preview: card)
+            } else if let quote {
                 await session.reply(text, to: quote.id, in: roomId)
             } else {
                 await session.send(text, to: roomId)
@@ -101,6 +111,35 @@ final class ConversationController {
             Task { await session.setDraft(text, in: roomId) }
         }
         session.setTyping(false, in: roomId)
+    }
+
+    // MARK: Link previews
+
+    /// Fetches a preview of the draft's first link once typing pauses, when the person allows it.
+    private func followLink(in text: String) {
+        let link = LinkPreviews.firstLink(in: text)
+        guard LinkPreviews.allowed, let link, !refusedPreviews.contains(link.absoluteString) else {
+            if link == nil { dropPreview() }
+            return
+        }
+        guard preview?.url != link.absoluteString else { return }
+        previewer?.cancel()
+        previewer = Task {
+            try? await Task.sleep(for: .milliseconds(700))
+            guard !Task.isCancelled, let found = await LinkPreviews.fetch(link), !Task.isCancelled else { return }
+            preview = found
+        }
+    }
+
+    /// The person took the preview away; the link stays in the text.
+    func removePreview() {
+        if let url = preview?.url { refusedPreviews.insert(url) }
+        dropPreview()
+    }
+
+    private func dropPreview() {
+        previewer?.cancel()
+        preview = nil
     }
 
     // MARK: Editing

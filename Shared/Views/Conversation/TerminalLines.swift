@@ -32,6 +32,7 @@ struct TerminalMessage: View {
                     if !message.attachments.isEmpty { MessageAttachments(message: message) }
                     if let poll = message.poll { PollCard(message: message, poll: poll) }
                     if let event = message.event { EventCard(message: message, event: event) }
+                    if let preview = message.linkPreview { LinkPreviewCard(preview: preview, ink: theme.palette.ink) }
                 }
                 if !message.text.isEmpty || message.deleted || !row.firstInRun {
                     Text(lineText(message))

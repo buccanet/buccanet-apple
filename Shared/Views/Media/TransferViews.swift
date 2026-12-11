@@ -2,10 +2,12 @@ import SwiftUI
 
 /// How far an attachment's bytes got, as a ring over the picture or the file: the share of chunks
 /// sent or received, from the core's Transfer events. While the message itself waits in the
-/// outbox, the ring turns without a share, since nothing has left yet.
+/// outbox, the ring turns without a share, since nothing has left yet. An upload of the person's
+/// own shows a stop mark in the ring, which a tap uses.
 struct TransferProgressRing: View {
     @Environment(\.theme) private var theme
     let status: TransferStatus
+    var stop: (() -> Void)?
 
     var body: some View {
         ZStack {
@@ -21,8 +23,12 @@ struct TransferProgressRing: View {
             } else {
                 ProgressView().tint(.white)
             }
+            if stop != nil { Image(systemName: "xmark").font(theme.level(.small, .bold)).foregroundStyle(.white) }
         }
         .frame(width: Size.touch, height: Size.touch)
+        .contentShape(Circle())
+        .onTapGesture { stop?() }
+        .accessibilityAction(named: "Stop sending") { stop?() }
         .accessibilityElement()
         .accessibilityLabel(status.fraction.map { String(localized: "Transferring, \(Int($0 * 100)) percent") } ?? String(localized: "Waiting to send"))
         .accessibilityIdentifier("transfer-progress")
@@ -39,6 +45,15 @@ struct TransferProgressRing: View {
     }
 }
 
+extension TransferProgressRing {
+    /// Stops an upload of the person's own once its message went out; nil for anything else.
+    @MainActor
+    static func stopper(_ message: ChatMessage, _ attachment: AttachmentView, _ session: Session) -> (() -> Void)? {
+        guard message.own, message.delivery != .pending, attachment.state == .uploading else { return nil }
+        return { Task { await session.cancelUpload(attachment.id, in: message.roomId) } }
+    }
+}
+
 enum TransferStatus: Equatable {
     case waiting
     case moving(Double)
@@ -50,19 +65,27 @@ enum TransferStatus: Equatable {
 }
 
 /// An attachment whose bytes did not make it. A message the relay refused offers Retry, which
-/// sends it again under the same id; bytes that failed after the message went out cannot be sent
-/// again, and the mark says they are missing.
+/// sends it again under the same id; the person's own bytes stopped or failed after the message
+/// went out offer Resume, which carries on from the first chunk not sent; someone else's missing
+/// bytes say so.
 struct TransferFailedMark: View {
     @Environment(Session.self) private var session
     @Environment(\.theme) private var theme
     let message: ChatMessage
+    let attachment: AttachmentView
 
     var body: some View {
-        if message.delivery == .failed {
+        if message.delivery == .failed || message.own {
             Button {
-                Task { await session.retry(message) }
+                Task {
+                    if message.delivery == .failed {
+                        await session.retry(message)
+                    } else {
+                        await session.resumeUpload(attachment.id, in: message.roomId)
+                    }
+                }
             } label: {
-                Label("Retry", systemImage: "arrow.clockwise")
+                Label(message.delivery == .failed ? String(localized: "Retry") : String(localized: "Resume"), systemImage: "arrow.clockwise")
                     .font(theme.level(.secondary, .semibold))
                     .foregroundStyle(.white)
                     .padding(.horizontal, Space.md)

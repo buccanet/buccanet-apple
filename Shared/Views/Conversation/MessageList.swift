@@ -13,6 +13,9 @@ struct MessageList: View {
     @State private var viewport: CGFloat = 0
 
     private static let bottom = "bottom"
+
+    /// The room as the session holds it now, for its unread mentions.
+    private var live: RoomInfo { session.rooms.first { $0.roomId == room.roomId } ?? room }
     /// How close to the newest message still counts as reading it.
     private static let bottomSlack: CGFloat = 80
 
@@ -38,7 +41,12 @@ struct MessageList: View {
                 .scrollDismissesKeyboard(.interactively)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { viewport = $0 }
                 .overlay(alignment: .bottomTrailing) {
-                    JumpToLatest(count: timeline.newWhileAway, visible: !timeline.atBottom || timeline.detached) { goDown(proxy) }
+                    VStack(spacing: Space.sm) {
+                        if let mention = live.firstUnreadMention, live.unreadMentions > 0 {
+                            JumpToMention(count: live.unreadMentions) { Task { await timeline.jump(to: mention) } }
+                        }
+                        JumpToLatest(count: timeline.newWhileAway, visible: !timeline.atBottom || timeline.detached) { goDown(proxy) }
+                    }
                 }
                 .task { await openAtUnread(proxy) }
                 // A page that leaves the oldest message within reach reads the one before it too.

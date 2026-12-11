@@ -81,9 +81,10 @@ extension Session {
         await refreshRooms()
     }
 
-    /// The messages this device holds in a room, oldest first, for its shared media, links and files.
-    func heldMessages(in roomId: String) async -> [ChatMessage] {
-        (try? await client?.messages(roomId: roomId, afterSeq: 0)) ?? []
+    /// The messages of a room that carry one kind of thing, for the room's media, files, voice,
+    /// links and polls.
+    func shared(_ kind: SharedKind, in roomId: String) async -> [ChatMessage] {
+        (try? await client?.sharedInRoom(roomId: roomId, kind: kind)) ?? []
     }
 
     /// Leaves a room: its messages stop and its keys are deleted on this device.

@@ -34,9 +34,10 @@ private struct SharedContentView: View {
     let close: () -> Void
     @State private var kind = SharedTab.media
     @State private var messages: [ChatMessage] = []
+    @State private var query = ""
 
     var body: some View {
-        let items = SharedContent.items(kind, in: messages)
+        let items = SharedContent.items(kind, in: messages).filter { query.isEmpty || $0.title.localizedStandardContains(query) || $0.detail.localizedStandardContains(query) }
         GroupedList {
             Section {
                 Picker("Show", selection: $kind) {
@@ -58,8 +59,9 @@ private struct SharedContentView: View {
             .themedRows()
         }
         .themedList()
+        .searchable(text: $query, prompt: Text("Search in \(Text(kind.title))"))
         .themedTitle("Media, links and files")
-        .task { messages = await session.heldMessages(in: room.roomId) }
+        .task(id: kind) { messages = await session.shared(kind.core, in: room.roomId) }
     }
 
     private func open(_ message: ChatMessage) {
@@ -85,22 +87,37 @@ private struct SharedRow: View {
     }
 }
 
+/// The kinds of things a room shared, as the core files them.
 enum SharedTab: CaseIterable {
-    case media, links, files
+    case media, files, voice, links, polls
+
+    var core: SharedKind {
+        switch self {
+        case .media: .media
+        case .files: .files
+        case .voice: .voice
+        case .links: .links
+        case .polls: .polls
+        }
+    }
 
     var title: LocalizedStringResource {
         switch self {
         case .media: "Media"
-        case .links: "Links"
         case .files: "Files"
+        case .voice: "Voice"
+        case .links: "Links"
+        case .polls: "Polls"
         }
     }
 
     var empty: LocalizedStringResource {
         switch self {
         case .media: "No photos or videos in this room on this device."
-        case .links: "No links in this room on this device."
         case .files: "No files in this room on this device."
+        case .voice: "No voice messages in this room on this device."
+        case .links: "No links in this room on this device."
+        case .polls: "No polls in this room on this device."
         }
     }
 }
@@ -116,25 +133,35 @@ enum SharedContent {
     }
 
     static func items(_ kind: SharedTab, in messages: [ChatMessage]) -> [Item] {
-        messages.filter { !$0.deleted }.reversed().flatMap { message -> [Item] in
+        messages.filter { !$0.deleted }.sorted(by: MessageCopy.chronological).reversed().flatMap { message -> [Item] in
             let when = MessageTime.date(message.at)?.formatted(date: .abbreviated, time: .omitted) ?? ""
             let detail = "\(message.authorName) · \(when)"
             switch kind {
-            case .media:
-                return message.attachments.filter { $0.kind == .image || $0.kind == .video }.map { attachment in
-                    Item(id: attachment.id, message: message, title: attachment.name ?? QuoteText.excerpt(of: message), detail: detail,
-                         symbol: attachment.kind == .video ? "video" : "photo")
-                }
+            case .media: return attachments(message, [.image, .video], detail)
+            case .files: return attachments(message, [.file, .audio], detail)
+            case .voice: return attachments(message, [.voice], detail)
             case .links:
                 return MessageLinks.links(in: message.text).filter { $0.1.scheme?.hasPrefix("http") == true }.enumerated().map { index, link in
                     Item(id: "\(message.id)/\(index)", message: message, title: link.1.absoluteString, detail: detail, symbol: "link")
                 }
-            case .files:
-                return message.attachments.filter { $0.kind == .file || $0.kind == .audio || $0.kind == .voice }.map { attachment in
-                    Item(id: attachment.id, message: message, title: attachment.name ?? QuoteText.excerpt(of: message), detail: detail,
-                         symbol: attachment.kind == .file ? "doc" : "waveform")
-                }
+            case .polls:
+                return message.poll.map { [Item(id: message.id, message: message, title: $0.question, detail: detail, symbol: "chart.bar.xaxis")] } ?? []
             }
+        }
+    }
+
+    private static func attachments(_ message: ChatMessage, _ kinds: Set<AttachmentKind>, _ detail: String) -> [Item] {
+        message.attachments.filter { kinds.contains($0.kind) }.map { attachment in
+            Item(id: attachment.id, message: message, title: attachment.name ?? MediaWording.line(message), detail: detail, symbol: symbol(attachment.kind))
+        }
+    }
+
+    private static func symbol(_ kind: AttachmentKind) -> String {
+        switch kind {
+        case .image: "photo"
+        case .video: "video"
+        case .voice, .audio: "waveform"
+        case .file: "doc"
         }
     }
 }

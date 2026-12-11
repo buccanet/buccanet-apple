@@ -32,6 +32,7 @@ struct RoomRow: View {
                     PreviewLine(preview: RoomPreview.of(room))
                         .frame(maxWidth: .infinity, alignment: .leading)
                     RoomMarks(room: room)
+                    if room.unreadMentions > 0 { MentionBadge() }
                     if unread > 0 {
                         UnreadBadge(count: unread)
                     } else if room.markedUnread {
@@ -110,6 +111,21 @@ private struct MarkedUnreadDot: View {
 }
 
 /// The count of messages from others since the person last read the room.
+/// Unread messages name the person, name everyone or answer it.
+private struct MentionBadge: View {
+    @Environment(\.theme) private var theme
+
+    var body: some View {
+        Text(verbatim: "@")
+            .font(theme.level(.small, .bold))
+            .foregroundStyle(theme.palette.onAction)
+            .frame(width: Space.xl, height: Space.xl)
+            .background(theme.palette.action, in: Circle())
+            .accessibilityLabel("You were mentioned")
+            .accessibilityIdentifier("mention-badge")
+    }
+}
+
 private struct UnreadBadge: View {
     @Environment(\.theme) private var theme
     let count: Int
