@@ -76,11 +76,9 @@ enum MessageActionItems {
         if message.seq > 0 {
             items.append(MessageActionItem(id: "select", title: String(localized: "Select"), symbol: "checkmark.circle") { controller.startSelecting(message) })
         }
-        #if os(iOS)
         if !message.text.isEmpty && !message.deleted {
             items.append(MessageActionItem(id: "select-text", title: String(localized: "Select text"), symbol: "selection.pin.in.out") { close(); controller.sheet = .selectText(message) })
         }
-        #endif
         if message.delivery == .failed {
             items.append(MessageActionItem(id: "retry", title: String(localized: "Retry"), symbol: "arrow.clockwise") { close(); commands.retry(message) })
             items.append(MessageActionItem(id: "discard", title: String(localized: "Discard"), symbol: "trash", destructive: true) { close(); commands.discard(message) })

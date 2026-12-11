@@ -31,6 +31,13 @@ enum MessageFormatting {
         return result
     }
 
+    /// The styles alone, for an excerpt in a quote or a bar: its addresses stay plain text there.
+    static func excerpt(_ text: String) -> AttributedString {
+        var styled = styled(Array(text), intent: [])
+        styled.link = nil
+        return styled
+    }
+
     /// The device id a mention link opens, or nil for any other link.
     static func member(in url: URL) -> String? {
         guard url.scheme == memberScheme, url.host() == "member" else { return nil }

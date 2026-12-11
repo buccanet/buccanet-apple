@@ -74,7 +74,7 @@ struct MessageFocusOverlay: View {
                     }
                     .foregroundStyle(item.destructive ? palette.error : palette.ink)
                     .padding(.horizontal, Space.lg)
-                    .frame(width: 240, height: Size.touch)
+                    .frame(minWidth: 240, maxWidth: .infinity, minHeight: Size.touch)
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)

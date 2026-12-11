@@ -29,7 +29,7 @@ struct PinnedBar: View {
                         Text(pins.count == 1 ? String(localized: "Pinned message") : String(localized: "Pinned message \(min(index, pins.count - 1) + 1) of \(pins.count)"))
                             .font(theme.level(.small, .semibold))
                             .foregroundStyle(theme.palette.tint)
-                        Text(shown.deleted ? AttributedString(String(localized: "This message was deleted")) : MessageFormatting.attributed("\(shown.authorName): \(shown.excerpt)"))
+                        Text(shown.deleted ? AttributedString(String(localized: "This message was deleted")) : MessageFormatting.excerpt("\(shown.authorName): \(shown.excerpt)"))
                             .font(theme.level(.secondary))
                             .foregroundStyle(theme.palette.ink)
                             .lineLimit(1)

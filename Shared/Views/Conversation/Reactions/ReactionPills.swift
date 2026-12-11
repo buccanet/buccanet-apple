@@ -13,6 +13,14 @@ struct ReactionPills: View {
 
     var body: some View {
         let reactions = message.reactions.filter { $0.count > 0 }
+        Button { controller.sheet = .reactions(message) } label: { pills(reactions) }
+            .buttonStyle(.plain)
+            .accessibilityLabel(label(reactions))
+            .accessibilityHint("Shows who reacted")
+            .accessibilityIdentifier("reactions")
+    }
+
+    private func pills(_ reactions: [ReactionCount]) -> some View {
         HStack(spacing: Space.xs) {
             ForEach(reactions.prefix(Self.shown), id: \.emoji) { reaction in
                 pill(reaction)
@@ -25,11 +33,7 @@ struct ReactionPills: View {
         }
         .animation(.spring(response: 0.18, dampingFraction: 0.6), value: reactions.map(\.emoji))
         .animation(Motion.micro, value: reactions.map(\.count))
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel(label(reactions))
-        .accessibilityHint("Shows who reacted")
-        .accessibilityAddTraits(.isButton)
-        .accessibilityIdentifier("reactions")
+        .contentShape(Rectangle())
     }
 
     private func pill(_ reaction: ReactionCount) -> some View {
@@ -41,16 +45,13 @@ struct ReactionPills: View {
     private func pillLabel(_ text: Text, mine: Bool) -> some View {
         let palette = theme.palette
         let shape = RoundedRectangle(cornerRadius: theme.terminal ? Radius.terminal : Radius.bubble, style: .continuous)
-        return Button { controller.sheet = .reactions(message) } label: {
-            text
-                .font(theme.level(.small, mine ? .semibold : nil))
-                .foregroundStyle(mine ? palette.tint : palette.ink)
-                .padding(.horizontal, Space.sm)
-                .padding(.vertical, Space.xs / 2)
-                .background(mine ? palette.tint.opacity(0.16) : palette.ground, in: shape)
-                .overlay { shape.strokeBorder(mine ? palette.tint.opacity(0.6) : palette.separator, lineWidth: 1) }
-        }
-        .buttonStyle(.plain)
+        return text
+            .font(theme.level(.small, mine ? .semibold : nil))
+            .foregroundStyle(mine ? palette.tint : palette.ink)
+            .padding(.horizontal, Space.sm)
+            .padding(.vertical, Space.xs / 2)
+            .background(mine ? palette.tint.opacity(0.16) : palette.ground, in: shape)
+            .overlay { shape.strokeBorder(mine ? palette.tint.opacity(0.6) : palette.separator, lineWidth: 1) }
     }
 
     private func label(_ reactions: [ReactionCount]) -> String {

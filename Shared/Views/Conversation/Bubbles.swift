@@ -181,7 +181,6 @@ struct BubbleText: View {
                 .foregroundStyle(notice ? (message.own ? ink.opacity(0.8) : theme.palette.muted) : ink)
                 .tint(ink)
                 .multilineTextAlignment(.leading)
-                .bubbleTextSelection()
                 .fixedSize(horizontal: false, vertical: true)
             if message.unsupported {
                 Text("Update Buccanet to see this message")

@@ -27,13 +27,35 @@ enum LinkPreviews {
         return LinkPreview(url: url.absoluteString, title: metadata.title, description: url.host(), thumbnail: thumbnail)
     }
 
-    /// The page's picture, decoded small and cut to the 8 KB the core carries.
+    /// How long the page's picture may take before the preview goes without it.
+    private static let pictureWait = Duration.seconds(4)
+
+    /// The page's picture, decoded small and cut to the 8 KB the core carries; none when it does
+    /// not come in time.
     private static func picture(from provider: NSItemProvider?) async -> Data {
         guard let provider, provider.hasItemConformingToTypeIdentifier(UTType.image.identifier) else { return Data() }
-        let data: Data? = await withCheckedContinuation { done in
-            provider.loadDataRepresentation(forTypeIdentifier: UTType.image.identifier) { data, _ in done.resume(returning: data) }
+        let source = PictureSource(provider: provider)
+        let data = await withTaskGroup(of: Data?.self) { group in
+            group.addTask { await source.load() }
+            group.addTask { try? await Task.sleep(for: pictureWait); return nil }
+            let first = await group.next() ?? nil
+            group.cancelAll()
+            return first
         }
         guard let data, let image = ImagePreparation.decode(data, longestSide: 320) else { return Data() }
         return ImagePreparation.thumbnail(of: image) ?? Data()
+    }
+
+}
+
+/// The item provider of a page's picture, handed to the task that loads it. NSItemProvider
+/// loads from any thread, which Foundation documents, though the type is not marked Sendable.
+private struct PictureSource: @unchecked Sendable {
+    let provider: NSItemProvider
+
+    func load() async -> Data? {
+        await withCheckedContinuation { done in
+            _ = provider.loadDataRepresentation(for: .image) { data, _ in done.resume(returning: data) }
+        }
     }
 }

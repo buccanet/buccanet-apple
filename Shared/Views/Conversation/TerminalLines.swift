@@ -40,7 +40,6 @@ struct TerminalMessage: View {
                         .italic(message.unreadable || message.deleted)
                         .foregroundStyle(message.unreadable || message.deleted ? theme.palette.muted : color)
                         .tint(color)
-                        .bubbleTextSelection()
                 }
                 if message.unsupported {
                     Text("Update Buccanet to see this message").font(theme.level(.small).italic()).foregroundStyle(theme.palette.muted)

@@ -25,7 +25,7 @@ struct QuoteInBubble: View {
                 Rectangle().fill(theme.palette.tint).frame(width: 3)
                 VStack(alignment: .leading, spacing: Space.xs / 2) {
                     Text(verbatim: quote.authorName).font(theme.level(.small, .semibold)).foregroundStyle(theme.terminal ? theme.palette.tint : ink)
-                    Text(quote.deleted ? AttributedString(String(localized: "This message was deleted")) : MessageFormatting.attributed(quote.excerpt))
+                    Text(quote.deleted ? AttributedString(String(localized: "This message was deleted")) : MessageFormatting.excerpt(quote.excerpt))
                         .font(theme.level(.secondary))
                         .italic(quote.deleted)
                         .foregroundStyle(ink.opacity(0.8))

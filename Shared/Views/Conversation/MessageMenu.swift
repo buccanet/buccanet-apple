@@ -20,17 +20,6 @@ extension EnvironmentValues {
 extension View {
     /// Marks the view whose frame the message's actions open around.
     func bubbleFrame() -> some View { modifier(ReportsBubbleFrame()) }
-
-    /// A bubble's text selects in place on the Mac. On the iPhone a long press opens the message's
-    /// actions, whose Select text shows the text with the system's handles.
-    @ViewBuilder
-    func bubbleTextSelection() -> some View {
-        #if os(macOS)
-        textSelection(.enabled)
-        #else
-        self
-        #endif
-    }
 }
 
 private struct ReportsBubbleFrame: ViewModifier {

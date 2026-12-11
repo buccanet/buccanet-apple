@@ -47,7 +47,7 @@ private struct ContextCard: View {
             Image(systemName: symbol).foregroundStyle(theme.palette.tint)
             VStack(alignment: .leading, spacing: Space.xs / 2) {
                 Text(title).font(theme.level(.small, .semibold)).foregroundStyle(theme.palette.tint)
-                Text(MessageFormatting.attributed(excerpt)).font(theme.level(.secondary)).foregroundStyle(theme.palette.muted).lineLimit(2)
+                Text(MessageFormatting.excerpt(excerpt)).font(theme.level(.secondary)).foregroundStyle(theme.palette.muted).lineLimit(2)
             }
             Spacer(minLength: Space.sm)
             Button(action: close) {
