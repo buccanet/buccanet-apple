@@ -6,7 +6,7 @@ import AppKit
 #endif
 
 /// What a message's menu can do, handed down from the conversation.
-struct MessageActions {
+struct MessageCommands {
     let report: (ReportTarget) -> Void
     let retry: (ChatMessage) -> Void
     let discard: (ChatMessage) -> Void
@@ -19,7 +19,7 @@ struct MessageMenu: ViewModifier {
     @Environment(\.theme) private var theme
     let message: ChatMessage
     let report: ReportTarget?
-    let actions: MessageActions
+    let actions: MessageCommands
     @State private var hovered = false
 
     func body(content: Content) -> some View {
@@ -64,7 +64,7 @@ struct MessageMenu: ViewModifier {
 struct FailedMarker: View {
     @Environment(\.theme) private var theme
     let message: ChatMessage
-    let actions: MessageActions
+    let actions: MessageCommands
 
     var body: some View {
         Menu {

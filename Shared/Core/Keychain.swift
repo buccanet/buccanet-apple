@@ -5,13 +5,21 @@ import Security
 enum Keychain {
     /// Test runs keep their devices under a service of their own, so no test reads, writes or
     /// deletes the person's device: UI tests launch the app with BUCCANET_TEST_KEYCHAIN=1, and
-    /// unit tests run inside the app as an XCTest host.
+    /// unit tests run inside the app as an XCTest host. Another value names a test device of its
+    /// own, so several test runs on one Mac keep apart.
     private static let service: String = {
         let environment = ProcessInfo.processInfo.environment
-        let testing = environment["BUCCANET_TEST_KEYCHAIN"] == "1" || environment["XCTestConfigurationFilePath"] != nil
-        return testing ? testService : "chat.buccanet.device"
+        switch environment["BUCCANET_TEST_KEYCHAIN"] {
+        case "1"?: return testService
+        case let name? where !name.isEmpty: return "\(testService).\(name)"
+        default: return environment["XCTestConfigurationFilePath"] != nil ? testService : "chat.buccanet.device"
+        }
     }()
     static let testService = "chat.buccanet.device.uitest"
+    /// The name a test run keeps its device under, and its media folder; nil for the person's device.
+    static var testName: String? {
+        service == "chat.buccanet.device" ? nil : service
+    }
     private static let account = "state"
     private static let archivePrefix = "archived-"
     /// Archived blobs kept, the newest first, as the web app keeps them.
@@ -43,8 +51,9 @@ enum Keychain {
     /// A test run that asks for a fresh device (BUCCANET_TEST_FRESH=1) starts with the test
     /// service empty. It never applies to the person's own service.
     static func prepareForTests() {
-        guard service == testService, ProcessInfo.processInfo.environment["BUCCANET_TEST_FRESH"] == "1" else { return }
-        SecItemDelete([kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: testService] as CFDictionary)
+        guard testName != nil, ProcessInfo.processInfo.environment["BUCCANET_TEST_FRESH"] == "1" else { return }
+        SecItemDelete([kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service] as CFDictionary)
+        MediaFolder.erase()
     }
 
     static func load() -> Data? {

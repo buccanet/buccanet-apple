@@ -33,8 +33,10 @@ enum ConversationModel {
     }
 
     /// Who a run belongs to: the person for every one of its own devices, else the sending device.
+    /// What happened to the room stands alone, so the message after it shows its author again.
     private static func author(_ message: ChatMessage) -> String {
-        message.own ? "own" : message.senderDeviceId
+        if message.system != nil { return "system/\(message.id)" }
+        return message.own ? "own" : message.senderDeviceId
     }
 
     /// The members busy right now: agents at work, people typing.

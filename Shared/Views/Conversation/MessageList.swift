@@ -9,7 +9,7 @@ struct MessageList: View {
     @Environment(\.theme) private var theme
     let room: RoomInfo
     let timeline: Timeline
-    let actions: MessageActions
+    let actions: MessageCommands
     @State private var viewport: CGFloat = 0
 
     private static let bottom = "bottom"
@@ -38,13 +38,18 @@ struct MessageList: View {
                 .scrollDismissesKeyboard(.interactively)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { viewport = $0 }
                 .overlay(alignment: .bottomTrailing) {
-                    JumpToLatest(count: timeline.newWhileAway, visible: !timeline.atBottom) { scrollDown(proxy) }
+                    JumpToLatest(count: timeline.newWhileAway, visible: !timeline.atBottom || timeline.detached) { goDown(proxy) }
                 }
                 .task { await openAtUnread(proxy) }
                 // A page that leaves the oldest message within reach reads the one before it too.
                 .task(id: timeline.entries.oldestSeq) { if timeline.nearOldest { await timeline.loadOlder() } }
                 .onChange(of: rows.last?.id) { if timeline.atBottom { scrollDown(proxy) } }
                 .onChange(of: timeline.sentCount) { scrollDown(proxy) }
+                .onChange(of: timeline.returnCount) { scrollDown(proxy) }
+                .onChange(of: timeline.focus) {
+                    guard let focus = timeline.focus else { return }
+                    withAnimation(Motion.context) { proxy.scrollTo(focus.messageId, anchor: .center) }
+                }
                 // A light tap confirms a send on the iPhone; the Mac has no such feedback.
                 .sensoryFeedback(.impact(weight: .light), trigger: timeline.sentCount)
             }
@@ -78,6 +83,15 @@ struct MessageList: View {
             }
     }
 
+    /// The jump button: back to the newest messages, read again first after a jump far back.
+    private func goDown(_ proxy: ScrollViewProxy) {
+        if timeline.detached {
+            Task { await timeline.returnToLatest() }
+        } else {
+            scrollDown(proxy)
+        }
+    }
+
     private func scrollDown(_ proxy: ScrollViewProxy) {
         withAnimation(Motion.context) { proxy.scrollTo(Self.bottom, anchor: .bottom) }
     }
@@ -96,15 +110,29 @@ struct MessageList: View {
         VStack(spacing: 0) {
             if let day = row.day { DaySeparator(label: MessageTime.dayLabel(day)) }
             if row.unreadStart { UnreadSeparator() }
-            Group {
-                if theme.terminal {
-                    TerminalMessage(row: row, myName: session.me?.name ?? "me", actions: actions)
-                } else {
-                    EverydayMessage(row: row, face: session.face(of: row.message, in: room), actions: actions)
-                }
+            if let event = row.message.system {
+                SystemLine(event: event)
+            } else {
+                message(row)
             }
-            .modifier(MessageMenu(message: row.message, report: Reporting.target(row.message, in: room), actions: actions))
         }
+        .background(
+            theme.palette.tint.opacity(timeline.highlighted == row.id ? 0.16 : 0),
+            in: RoundedRectangle(cornerRadius: theme.terminal ? Radius.terminal : Radius.tail)
+        )
+        .animation(Motion.context, value: timeline.highlighted == row.id)
+    }
+
+    @ViewBuilder
+    private func message(_ row: MessageRow) -> some View {
+        Group {
+            if theme.terminal {
+                TerminalMessage(row: row, myName: session.me?.name ?? "me", actions: actions)
+            } else {
+                EverydayMessage(row: row, face: session.face(of: row.message, in: room), actions: actions)
+            }
+        }
+        .modifier(MessageMenu(message: row.message, report: Reporting.target(row.message, in: room), actions: actions))
     }
 }
 

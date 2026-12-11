@@ -59,6 +59,32 @@ struct TimelineEntries {
         outbox.removeAll { $0.id == messageId }
     }
 
+    func contains(_ messageId: String) -> Bool {
+        stored.contains { $0.id == messageId } || outbox.contains { $0.id == messageId }
+    }
+
+    func message(_ messageId: String) -> ChatMessage? {
+        stored.first { $0.id == messageId } ?? outbox.first { $0.id == messageId }
+    }
+
+    /// A message changed: edited, deleted, reacted to, pinned or starred. It keeps its place; a
+    /// change to a message outside the pages held waits until that page is read, which brings it.
+    mutating func update(_ message: ChatMessage) {
+        if let index = stored.firstIndex(where: { $0.id == message.id }) {
+            stored[index] = message
+        } else if let index = outbox.firstIndex(where: { $0.id == message.id }) {
+            outbox[index] = message
+        }
+    }
+
+    /// Messages that left by themselves, as disappearing ones do, or that the person deleted for
+    /// themselves.
+    mutating func remove(_ ids: some Sequence<String>) {
+        let gone = Set(ids)
+        stored.removeAll { gone.contains($0.id) }
+        outbox.removeAll { gone.contains($0.id) }
+    }
+
     /// Moves the ticks of the person's messages up to what every other member received and read.
     /// A tick never goes back: a late delivery after a read leaves the read.
     mutating func apply(deliveredSeq: UInt64, readSeq: UInt64) {

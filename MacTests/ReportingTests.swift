@@ -4,23 +4,15 @@ import XCTest
 /// The rules behind Report and Delete this device, without the relay.
 @MainActor
 final class ReportingTests: XCTestCase {
-    private let eve = MemberInfo(deviceId: "eve-phone", name: "Eve", kind: .human, admin: false, personId: "eve", photo: nil, silenced: false, own: false)
-    private let stranger = MemberInfo(deviceId: "x-phone", name: "X", kind: .human, admin: false, personId: nil, photo: nil, silenced: false, own: false)
+    private let eve = MemberInfo.fixture("eve-phone", name: "Eve", personId: "eve")
+    private let stranger = MemberInfo.fixture("x-phone", name: "X", personId: nil)
 
     private func room(_ members: [MemberInfo]) -> RoomInfo {
-        RoomInfo(
-            roomId: "r", title: "Crew", policy: defaultRoomPolicy(), members: members, admin: true, lastSeq: 9,
-            rules: nil, rulesVersion: 0, readSeq: 0, unread: 0, peer: nil, devices: false, notifications: .every,
-            lastActivityMs: 0, lastMessage: nil, draft: nil
-        )
+        .fixture(members: members)
     }
 
     private func message(_ seq: UInt64, from device: String, own: Bool = false, unreadable: Bool = false) -> ChatMessage {
-        ChatMessage(
-            roomId: "r", id: "m\(seq)", seq: seq, senderDeviceId: device, authorName: "Eve", authorKind: .human, text: "hi",
-            at: "2026-12-06T10:00:00.000Z", own: own, shared: false, mentions: [], unreadable: unreadable,
-            delivery: own ? .sent : nil, failure: nil
-        )
+        .fixture(seq, from: device, author: "Eve", own: own, delivery: own ? .sent : nil, unreadable: unreadable)
     }
 
     func testReasonsKeepTheirOrder() {

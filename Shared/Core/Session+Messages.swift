@@ -13,6 +13,19 @@ extension Session {
         return timeline
     }
 
+    /// Opens a room at one message, from a star, a search or a notification. A room already open
+    /// moves to it at once; another opens there.
+    func show(roomId: String, messageId: String) {
+        if selectedRoom == roomId, let timeline = timelines[roomId] {
+            Task {
+                if await !timeline.jump(to: messageId) { notice = String(localized: "This message is no longer on this device.") }
+            }
+            return
+        }
+        jumpTarget = (roomId, messageId)
+        selectedRoom = roomId
+    }
+
     func closeTimeline(_ timeline: Timeline) {
         if timelines[timeline.roomId] === timeline { timelines[timeline.roomId] = nil }
     }
@@ -88,19 +101,37 @@ extension Session {
         }
     }
 
-    /// A message ordered by the relay, a text of this device moving through the outbox, or ticks
-    /// moving up: the conversation on screen takes it, and the room list reads its preview again.
+    /// A message ordered by the relay, a text of this device moving through the outbox, ticks
+    /// moving up, a change to a message, messages that disappeared or an attachment's bytes moving:
+    /// the conversation on screen takes it, and the room list reads its preview again.
     func applyMessages(_ event: ClientEvent) async {
         switch event {
         case let .message(message):
             await timelines[message.roomId]?.receive(message)
         case let .outgoing(message):
             timelines[message.roomId]?.apply(outgoing: message)
+        case let .messageUpdated(message):
+            timelines[message.roomId]?.update(message)
         case let .delivery(roomId, deliveredSeq, readSeq):
             timelines[roomId]?.apply(deliveredSeq: deliveredSeq, readSeq: readSeq)
+        case let .messagesRemoved(roomId, ids):
+            timelines[roomId]?.remove(ids)
+        case let .transfer(roomId, _, attachmentId, done, total):
+            timelines[roomId]?.transfer(attachmentId, done: done, total: total)
+            return
+        case let .changeRefused(roomId, messageId, change, text, reason):
+            await refused(change, of: messageId, in: roomId, text: text, reason: reason)
         default:
             return
         }
         await refreshRooms()
+    }
+
+    /// The relay refused a change of this person: the core shows the message as before, and an
+    /// edit's text goes back into the composer while the notice says why.
+    private func refused(_ change: String, of messageId: String, in roomId: String, text: String?, reason: String) async {
+        if let text { refusedEdit = (roomId, messageId, text) }
+        notice = ChangeWording.refused(change)
+        Logger(subsystem: "chat.buccanet", category: "changes").notice("\(change, privacy: .public) refused: \(reason, privacy: .public)")
     }
 }

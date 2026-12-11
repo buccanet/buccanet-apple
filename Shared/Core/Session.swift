@@ -29,6 +29,12 @@ final class Session {
     var invitations: [Invitation] = []
     /// Presence, typing and read positions of each room's members, by room.
     var activity: [String: [Activity]] = [:]
+    /// The lists the person sorts rooms into, on every device of the person.
+    var lists: [ChatList] = []
+    /// A message to show once its room opens, from a quote, a star, a search or a notification.
+    var jumpTarget: (roomId: String, messageId: String)?
+    /// An edit the relay refused, whose text goes back into its room's composer.
+    var refusedEdit: (roomId: String, messageId: String, text: String)?
     /// The room the list shows, set from outside the list when Message opens a direct chat.
     var selectedRoom: String? {
         didSet { clearSeenRoom() }
@@ -119,6 +125,7 @@ final class Session {
         close()
         forgotten = nil
         status = .needsDevice
+        MediaFolder.erase()
         do {
             try Keychain.eraseAll()
             notice = String(localized: "This device is deleted.")
@@ -145,6 +152,9 @@ final class Session {
         blocked = []
         devices = []
         invitations = []
+        lists = []
+        jumpTarget = nil
+        refusedEdit = nil
         selectedRoom = nil
     }
 
@@ -155,14 +165,25 @@ final class Session {
         me = (client.deviceId(), client.name())
         forgotten = nil
         if alerts == nil { alerts = Alerts(session: self) }
+        keepMedia(client)
         photos.source = { await client.photo(id: $0) }
         await refreshRooms()
         activity = Dictionary(uniqueKeysWithValues: rooms.map { ($0.roomId, client.activity(roomId: $0.roomId)) })
         status = .ready
         await refreshMyPhoto()
         await refreshPeople()
+        lists = await client.lists()
         follower = Task.detached { await client.run() }
         if await alerts?.requestPermission() == true { registerForPushes() }
+    }
+
+    /// Names the folder for attachments and older history before the client follows the relay.
+    private func keepMedia(_ client: BuccanetClient) {
+        do {
+            client.setMediaDir(path: try MediaFolder.url().path)
+        } catch {
+            Logger(subsystem: "chat.buccanet", category: "media").error("no media folder: \(error.localizedDescription)")
+        }
     }
 
     /// Once the stream is open the device caught up: the rooms and each admin room's waiting
@@ -238,8 +259,13 @@ final class Session {
     fileprivate func apply(_ event: ClientEvent) async {
         await alert(for: event)
         switch event {
-        case .message, .outgoing, .delivery:
+        case .message, .outgoing, .delivery, .messageUpdated, .messagesRemoved, .transfer, .changeRefused:
             await applyMessages(event)
+        case .reactionReceived:
+            // Shown as a notification by `alert(for:)` above.
+            break
+        case let .listsUpdated(lists):
+            self.lists = lists
         case let .joinRequested(request):
             pending.removeAll { $0.requestId == request.requestId }
             pending.append(request)

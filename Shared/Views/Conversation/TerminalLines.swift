@@ -15,7 +15,7 @@ struct TerminalMessage: View {
     @Environment(\.theme) private var theme
     let row: MessageRow
     let myName: String
-    let actions: MessageActions
+    let actions: MessageCommands
 
     var body: some View {
         let message = row.message
@@ -25,12 +25,23 @@ struct TerminalMessage: View {
                 if row.firstInRun {
                     HandleLine(name: message.own ? myName : message.authorName, kind: message.authorKind, ink: color, delivery: message.delivery)
                 }
-                Text(lineText(message))
-                    .font(theme.level(.body))
-                    .italic(message.unreadable)
-                    .foregroundStyle(message.unreadable ? theme.palette.muted : color)
-                    .tint(color)
-                    .textSelection(.enabled)
+                if message.forwarded && !message.deleted { ForwardedLabel(ink: theme.palette.muted) }
+                if !message.deleted {
+                    if !message.attachments.isEmpty { MessageAttachments(message: message) }
+                    if let poll = message.poll { PollCard(message: message, poll: poll) }
+                    if let event = message.event { EventCard(message: message, event: event) }
+                }
+                if !message.text.isEmpty || message.deleted || !row.firstInRun {
+                    Text(lineText(message))
+                        .font(theme.level(.body))
+                        .italic(message.unreadable || message.deleted)
+                        .foregroundStyle(message.unreadable || message.deleted ? theme.palette.muted : color)
+                        .tint(color)
+                        .textSelection(.enabled)
+                }
+                if message.unsupported {
+                    Text("Update Buccanet to see this message").font(theme.level(.small).italic()).foregroundStyle(theme.palette.muted)
+                }
             }
             if message.delivery == .failed { FailedMarker(message: message, actions: actions) }
         }
@@ -39,7 +50,13 @@ struct TerminalMessage: View {
 
     /// The text with its links; a line of mine under the first of its run ends with its own status.
     private func lineText(_ message: ChatMessage) -> AttributedString {
-        var text = message.unreadable ? AttributedString(message.text) : MessageLinks.attributed(message.text)
+        var text = if message.deleted {
+            AttributedString(String(localized: "this message was deleted"))
+        } else if message.unreadable {
+            AttributedString(message.text)
+        } else {
+            MessageLinks.attributed(message.text)
+        }
         if !row.firstInRun, let delivery = message.delivery {
             var tail = AttributedString("  " + delivery.label.lowercased())
             tail.foregroundColor = statusInk(delivery, theme.palette)

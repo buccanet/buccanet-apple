@@ -32,12 +32,16 @@ struct ConversationView: View {
         case appearance
         case invite(String)
         case report(ReportTarget)
+        case poll
+        case event
 
         var id: String {
             switch self {
             case .people: "people"
             case .addPeople: "add-people"
             case .appearance: "appearance"
+            case .poll: "poll"
+            case .event: "event"
             case let .invite(link): link
             case let .report(target): "report:\(target.id)"
             }
@@ -56,7 +60,10 @@ struct ConversationView: View {
                 ConversationTitle(title: title, subtitle: subtitle)
             }
             conversation
-            Composer(draft: $draft, prompt: prompt, inviting: inviting, invite: createInvite, send: send)
+            Composer(
+                draft: $draft, prompt: prompt, inviting: inviting, invite: createInvite,
+                compose: { sheet = $0 == .poll ? .poll : .event }, send: send
+            )
         }
         .background(theme.palette.ground)
         .navigationTitle(title)
@@ -74,7 +81,7 @@ struct ConversationView: View {
         // The notice shows on the sheet over the conversation, so it shows once.
         .environment(\.noticeCovered, covered || sheet != nil)
         .sheet(item: $sheet) { sheetView($0).themed() }
-        .task { timeline = await session.openTimeline(room) }
+        .task { await open() }
         .task(id: ReadPoint(timeline)) { await markRead() }
         .onChange(of: draft) { draftChanged() }
         .onDisappear(perform: leave)
@@ -105,8 +112,8 @@ struct ConversationView: View {
         return ConversationModel.memberNames(room, mine: mine, terminal: theme.terminal)
     }
 
-    private var actions: MessageActions {
-        MessageActions(
+    private var actions: MessageCommands {
+        MessageCommands(
             report: { sheet = .report($0) },
             retry: { message in Task { await session.retry(message) } },
             discard: { message in Task { await session.discard(message) } }
@@ -121,6 +128,8 @@ struct ConversationView: View {
         case .appearance: AppearanceView()
         case let .invite(link): InviteSheet(link: link)
         case let .report(target): ReportSheet(target: target)
+        case .poll: PollComposer(room: room)
+        case .event: EventComposer(room: room)
         }
     }
 
@@ -174,6 +183,16 @@ struct ConversationView: View {
         }
         session.setTyping(false, in: room.roomId)
         if let timeline { session.closeTimeline(timeline) }
+    }
+
+    /// Reads the conversation, then moves to the message a quote, a star or a search asked for.
+    private func open() async {
+        timeline = await session.openTimeline(room)
+        guard let target = session.jumpTarget, target.roomId == room.roomId else { return }
+        session.jumpTarget = nil
+        if await timeline?.jump(to: target.messageId) == false {
+            session.notice = String(localized: "This message is no longer on this device.")
+        }
     }
 
     private func markRead() async {

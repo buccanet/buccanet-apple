@@ -7,19 +7,14 @@ import XCTest
 final class MessagesTests: XCTestCase {
     private func message(_ seq: UInt64, id: String? = nil, own: Bool = false, from device: String = "eve-phone",
                          delivery: Delivery? = nil, text: String = "hi", at: String = "2026-12-06T10:00:00.000Z") -> ChatMessage {
-        ChatMessage(
-            roomId: "r", id: id ?? "m\(seq)", seq: seq, senderDeviceId: own ? "my-mac" : device, authorName: own ? "Ilan" : "Eve Adams",
-            authorKind: .human, text: text, at: at, own: own, shared: false, mentions: [], unreadable: false,
-            delivery: delivery ?? (own ? .sent : nil), failure: nil
+        .fixture(
+            seq, id: id, from: own ? "my-mac" : device, author: own ? "Ilan" : "Eve Adams", text: text, at: at, own: own,
+            delivery: delivery ?? (own ? .sent : nil)
         )
     }
 
     private func room(peer: String? = nil, last: ChatMessage? = nil, draft: String? = nil) -> RoomInfo {
-        RoomInfo(
-            roomId: "r", title: "Crew", policy: defaultRoomPolicy(), members: [], admin: true, lastSeq: 9,
-            rules: nil, rulesVersion: 0, readSeq: 0, unread: 0, peer: peer, devices: false, notifications: .every,
-            lastActivityMs: 0, lastMessage: last, draft: draft
-        )
+        .fixture(peer: peer, last: last, draft: draft)
     }
 
     func testAQueuedTextIsSwappedInPlaceOnceSent() {
@@ -93,5 +88,23 @@ final class MessagesTests: XCTestCase {
         XCTAssertEqual(MessageTime.listTime(lateYesterday, twentyFour: true, now: now, calendar: calendar), "Yesterday")
         let afterMidnight = try XCTUnwrap(MessageTime.date("2026-12-12T00:05:00Z"))
         XCTAssertNotEqual(MessageTime.listTime(lateYesterday, twentyFour: true, now: afterMidnight, calendar: calendar), "Yesterday")
+    }
+
+    func testAChangedMessageKeepsItsPlaceAndRemovedOnesLeave() {
+        var entries = TimelineEntries()
+        entries.prepend([message(1), message(2), message(3)])
+        entries.update(message(2, text: "edited"))
+        XCTAssertEqual(entries.all.map(\.text), ["hi", "edited", "hi"])
+        entries.update(message(9, text: "elsewhere"))
+        XCTAssertEqual(entries.all.count, 3, "a change to a message outside the pages held adds nothing")
+        entries.remove(["m1", "m3"])
+        XCTAssertEqual(entries.all.map(\.id), ["m2"])
+    }
+
+    func testWhatHappenedToTheRoomBreaksARun() {
+        let joined = ChatMessage.fixture(2, from: "", author: "", text: "", system: .memberJoined(deviceId: "x", name: "Xavier"))
+        let rows = ConversationModel.rows([message(1), joined, message(3)])
+        XCTAssertEqual(rows.map(\.firstInRun), [true, true, true])
+        XCTAssertEqual(SystemLine.sentence(.memberJoined(deviceId: "x", name: "Xavier")), "Xavier joined")
     }
 }

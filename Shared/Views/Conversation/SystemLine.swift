@@ -1,0 +1,59 @@
+import SwiftUI
+
+/// What happened to the room, at its place among the messages: a centred quiet line with no bubble,
+/// no author and no actions.
+struct SystemLine: View {
+    @Environment(\.theme) private var theme
+    let event: SystemEvent
+
+    var body: some View {
+        Text(theme.terminal ? "* " + Self.sentence(event).lowercased() : Self.sentence(event))
+            .font(theme.level(.meta))
+            .foregroundStyle(theme.palette.muted)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, Space.md)
+            .padding(.vertical, Space.xs)
+            .background(theme.terminal ? Color.clear : theme.palette.quietFill.opacity(0.6), in: Capsule())
+            .frame(maxWidth: .infinity)
+            .padding(.top, Space.md)
+            .accessibilityIdentifier("system-line")
+    }
+
+    /// The sentence a room event reads as, in the person's language.
+    static func sentence(_ event: SystemEvent) -> String {
+        switch event {
+        case let .memberJoined(_, name): String(localized: "\(name) joined")
+        case let .memberLeft(_, name): String(localized: "\(name) left")
+        case let .adminAdded(_, name): String(localized: "\(name) is now an admin")
+        case let .adminRemoved(_, name): String(localized: "\(name) is no longer an admin")
+        case let .titleChanged(title): String(localized: "The room is now called \(title)")
+        case .descriptionChanged: String(localized: "The description changed")
+        case .photoChanged: String(localized: "The room photo changed")
+        case let .adminsOnly(on): on ? String(localized: "Only admins can send messages now") : String(localized: "Everyone can send messages now")
+        case let .disappearing(secs): disappearing(secs)
+        case let .historySharing(on): on
+            ? String(localized: "New members now receive earlier messages")
+            : String(localized: "New members no longer receive earlier messages")
+        }
+    }
+
+    private static func disappearing(_ secs: UInt32) -> String {
+        guard secs > 0 else { return String(localized: "Messages no longer disappear") }
+        return String(localized: "New messages disappear after \(DisappearingTime.label(secs))")
+    }
+}
+
+/// The disappearing times an admin can choose, and how each reads.
+enum DisappearingTime {
+    static let choices: [UInt32] = [0, 86_400, 604_800, 7_776_000]
+
+    static func label(_ secs: UInt32) -> String {
+        switch secs {
+        case 0: String(localized: "Off")
+        case 86_400: String(localized: "24 hours")
+        case 604_800: String(localized: "7 days")
+        case 7_776_000: String(localized: "90 days")
+        default: Duration.seconds(Int(secs)).formatted(.units(allowed: [.days, .hours, .minutes], width: .wide))
+        }
+    }
+}

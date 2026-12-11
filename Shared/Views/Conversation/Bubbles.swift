@@ -27,7 +27,7 @@ struct EverydayMessage: View {
     let row: MessageRow
     /// The author's face, with the photo their member record carries.
     let face: Face
-    let actions: MessageActions
+    let actions: MessageCommands
 
     var body: some View {
         let message = row.message
@@ -53,10 +53,7 @@ struct EverydayMessage: View {
 
     private func theirBubble(_ message: ChatMessage) -> some View {
         let palette = theme.palette
-        return BubbleMetaLayout {
-            BubbleText(text: message.text, ink: palette.ink, unreadable: message.unreadable)
-            BubbleMeta(time: messageTime(message, twentyFour: false), delivery: nil, ink: palette.muted)
-        }
+        return BubbleContent(message: message, ink: palette.ink, metaInk: palette.muted)
         .padding(.horizontal, Space.md)
         .padding(.vertical, Space.sm)
         .background(message.authorKind == .agent ? palette.agentBubble : palette.theirBubble, in: bubbleShape(own: false, lastInRun: row.lastInRun))
@@ -69,17 +66,14 @@ struct OwnBubble: View {
     @Environment(\.theme) private var theme
     let message: ChatMessage
     let lastInRun: Bool
-    let actions: MessageActions
+    let actions: MessageCommands
 
     var body: some View {
         let palette = theme.palette
         HStack(spacing: 0) {
             Spacer(minLength: Space.xxl + Space.lg)
             if message.delivery == .failed { FailedMarker(message: message, actions: actions) }
-            BubbleMetaLayout {
-                BubbleText(text: message.text, ink: palette.onAction, unreadable: false)
-                BubbleMeta(time: messageTime(message, twentyFour: false), delivery: message.delivery, ink: palette.ownMeta)
-            }
+            BubbleContent(message: message, ink: palette.onAction, metaInk: palette.ownMeta)
             .padding(.horizontal, Space.md)
             .padding(.vertical, Space.sm)
             .background(palette.action.opacity(message.delivery == .failed ? 0.55 : 1), in: bubbleShape(own: true, lastInRun: lastInRun))
@@ -87,23 +81,86 @@ struct OwnBubble: View {
     }
 }
 
-/// The text of a bubble, its addresses as links, selectable. A message this device could not
-/// decrypt reads as a dimmed notice.
-struct BubbleText: View {
-    @Environment(\.theme) private var theme
-    let text: String
+/// What a bubble holds: the forwarded label, its attachments, a poll or an event, then its text
+/// with the time and, for the person's own, the ticks. A message deleted for everyone says so in
+/// place of all of it.
+struct BubbleContent: View {
+    let message: ChatMessage
     let ink: Color
-    let unreadable: Bool
+    let metaInk: Color
 
     var body: some View {
-        Text(unreadable ? AttributedString(text) : MessageLinks.attributed(text))
-            .font(theme.level(.body))
-            .italic(unreadable)
-            .foregroundStyle(unreadable ? theme.palette.muted : ink)
-            .tint(ink)
-            .multilineTextAlignment(.leading)
-            .textSelection(.enabled)
-            .fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: Space.xs) {
+            if !message.deleted {
+                if message.forwarded { ForwardedLabel(ink: metaInk) }
+                if !message.attachments.isEmpty { MessageAttachments(message: message) }
+                if let poll = message.poll { PollCard(message: message, poll: poll) }
+                if let event = message.event { EventCard(message: message, event: event) }
+            }
+            if message.text.isEmpty && !message.deleted && !message.unsupported {
+                // A photo or a poll without a caption keeps its time and ticks on a line of their own.
+                meta.frame(maxWidth: .infinity, alignment: .trailing)
+            } else {
+                BubbleMetaLayout {
+                    BubbleText(message: message, ink: ink)
+                    meta
+                }
+            }
+        }
+    }
+
+    private var meta: some View {
+        BubbleMeta(time: messageTime(message, twentyFour: false), delivery: message.delivery, ink: metaInk)
+    }
+}
+
+/// The small label of a message passed on from another room.
+struct ForwardedLabel: View {
+    @Environment(\.theme) private var theme
+    let ink: Color
+
+    var body: some View {
+        Label("Forwarded", systemImage: "arrowshape.turn.up.right")
+            .font(theme.level(.small).italic())
+            .foregroundStyle(ink)
+            .labelStyle(.titleAndIcon)
+            .accessibilityIdentifier("forwarded-label")
+    }
+}
+
+/// The text of a bubble, its addresses as links, selectable. A message this device could not
+/// decrypt, or deleted for everyone, reads as a dimmed notice; a kind of message this version
+/// cannot show keeps its fallback text with a note.
+struct BubbleText: View {
+    @Environment(\.theme) private var theme
+    let message: ChatMessage
+    let ink: Color
+
+    private var notice: Bool { message.unreadable || message.deleted }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.xs) {
+            Text(text)
+                .font(theme.level(.body))
+                .italic(notice)
+                .foregroundStyle(notice ? (message.own ? ink.opacity(0.8) : theme.palette.muted) : ink)
+                .tint(ink)
+                .multilineTextAlignment(.leading)
+                .textSelection(.enabled)
+                .fixedSize(horizontal: false, vertical: true)
+            if message.unsupported {
+                Text("Update Buccanet to see this message")
+                    .font(theme.level(.small).italic())
+                    .foregroundStyle(ink.opacity(0.75))
+                    .accessibilityIdentifier("unsupported-note")
+            }
+        }
+    }
+
+    private var text: AttributedString {
+        if message.deleted { return AttributedString(String(localized: "This message was deleted")) }
+        if message.unreadable { return AttributedString(message.text) }
+        return MessageLinks.attributed(message.text)
     }
 }
 

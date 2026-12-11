@@ -21,6 +21,9 @@ extension Session {
         case let .message(message) where !onScreen(message.roomId):
             guard await client?.notifies(message: message) == true else { return }
             alerts.post(title: roomTitle(message.roomId, author: message.authorName), body: message.text, roomId: message.roomId, id: "\(message.roomId)/\(message.seq)")
+        case let .reactionReceived(roomId, messageId, emoji, name, excerpt) where !onScreen(roomId):
+            let title = String(localized: "\(name) reacted \(emoji)")
+            alerts.post(title: title, body: excerpt, roomId: roomId, id: "\(roomId)/reaction/\(messageId)")
         default:
             break
         }

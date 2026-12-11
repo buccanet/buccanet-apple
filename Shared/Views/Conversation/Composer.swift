@@ -5,6 +5,12 @@ import SwiftUI
 /// since the core sends no attachments. The field grows with the text up to a few lines, then
 /// scrolls. On the iPhone Return starts a new line and the send button sends; on the Mac Return
 /// sends and Shift Return starts a new line.
+/// What the attachment menu writes besides photos and files.
+enum ComposeKind {
+    case poll
+    case event
+}
+
 struct Composer: View {
     @Environment(\.theme) private var theme
     @Binding var draft: String
@@ -12,6 +18,8 @@ struct Composer: View {
     let prompt: String
     let inviting: Bool
     let invite: () -> Void
+    /// Opens the composer of a poll or an event, from the attachment menu.
+    let compose: (ComposeKind) -> Void
     let send: () -> Void
 
     /// The most lines the field shows before it scrolls.
