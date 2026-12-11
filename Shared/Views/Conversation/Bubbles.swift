@@ -107,8 +107,9 @@ struct BubbleContent: View {
                 if let event = message.event { EventCard(message: message, event: event) }
                 if let preview = message.linkPreview { LinkPreviewCard(preview: preview, ink: ink) }
             }
-            if message.text.isEmpty && !message.deleted && !message.unsupported {
-                // A photo or a poll without a caption keeps its time and ticks on a line of their own.
+            if (message.text.isEmpty || message.poll != nil || message.event != nil) && !message.deleted && !message.unsupported {
+                // A photo without a caption, a poll or an event keeps its time and ticks on a line of
+                // their own; the text a poll or an event carries is for older apps.
                 meta.frame(maxWidth: .infinity, alignment: .trailing)
             } else {
                 BubbleMetaLayout {

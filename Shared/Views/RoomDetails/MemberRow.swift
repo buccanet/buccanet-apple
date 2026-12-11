@@ -85,14 +85,18 @@ struct MemberRow: View {
     @ViewBuilder
     private func answer(_ personId: String) -> some View {
         if session.contact(for: member) != nil {
-            Button("Message") { run { try await session.openDirect(personId); dismiss() } }
+            Button { run { try await session.openDirect(personId); dismiss() } } label: { Image(systemName: "bubble.left") }
                 .buttonStyle(.borderless)
-                .font(theme.level(.body, .semibold))
+                .font(theme.level(.heading))
+                .frame(minWidth: Size.touch, minHeight: Size.touch)
+                .accessibilityLabel("Message")
                 .accessibilityIdentifier("member-message")
         } else {
-            Button("Add contact") { run { try await session.addContact(personId: personId) } }
+            Button { run { try await session.addContact(personId: personId) } } label: { Image(systemName: "person.badge.plus") }
                 .buttonStyle(.borderless)
-                .font(theme.level(.body, .semibold))
+                .font(theme.level(.heading))
+                .frame(minWidth: Size.touch, minHeight: Size.touch)
+                .accessibilityLabel("Add contact")
                 .accessibilityIdentifier("member-add-contact")
         }
     }

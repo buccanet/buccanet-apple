@@ -34,7 +34,7 @@ struct TerminalMessage: View {
                     if let event = message.event { EventCard(message: message, event: event) }
                     if let preview = message.linkPreview { LinkPreviewCard(preview: preview, ink: theme.palette.ink) }
                 }
-                if !message.text.isEmpty || message.deleted || !row.firstInRun {
+                if (!message.text.isEmpty && message.poll == nil && message.event == nil) || message.deleted || !row.firstInRun {
                     Text(lineText(message))
                         .font(theme.level(.body))
                         .italic(message.unreadable || message.deleted)

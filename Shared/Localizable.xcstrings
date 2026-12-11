@@ -45,6 +45,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "%@ could not be read." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ n’a pas pu être lu."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "%@ in %@" : {
       "localizations" : {
         "fr" : {
@@ -54,7 +65,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ invites you to %@" : {
       "localizations" : {
@@ -84,6 +95,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ est bloqué. Vos appareils suppriment ses invitations dès leur arrivée."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ is no longer an admin" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ n’est plus admin"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ is now an admin" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ est maintenant admin"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ is over 16 MB, the most an attachment can hold." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ dépasse 16 Mo, le maximum d’une pièce jointe."
           }
         }
       },
@@ -144,12 +188,45 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "%@ joined" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ a rejoint le salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "%@ leaves your contacts, and your devices delete the invitations %@ sends you on arrival. %@ gets no notice. The rooms you share stay as they are, with %@'s messages in them. You can unblock %@ from Contacts." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ quitte vos contacts, et vos appareils suppriment dès leur arrivée les invitations que %2$@ vous envoie. %3$@ n’en est pas averti. Les salons que vous partagez restent tels quels, avec les messages de %4$@. Vous pouvez débloquer %5$@ depuis Contacts."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ left" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ a quitté le salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ reacted %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ a réagi %2$@"
           }
         }
       },
@@ -249,6 +326,28 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "%@, %u" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$u"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@, until %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, jusqu’à %2$@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "%@:" : {
       "localizations" : {
         "fr" : {
@@ -301,6 +400,58 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "%lld files" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld file"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld files"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld fichier"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld fichiers"
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%lld going · %lld maybe · %lld declined" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld participent · %2$lld peut-être · %3$lld déclinent"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "%lld members" : {
       "localizations" : {
         "en" : {
@@ -342,12 +493,198 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "%lld messages copied" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld message copied"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld messages copied"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld message copié"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld messages copiés"
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%lld messages deleted for you" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld message deleted for you"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld messages deleted for you"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld message supprimé pour vous"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld messages supprimés pour vous"
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "%lld more waiting to join" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld autres attendent d’entrer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%lld of %lld" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld sur %2$lld"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%lld photos" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photo"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photos"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photo"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photos"
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%lld photos and videos" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld photos et vidéos"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%lld selected" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld selected"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld selected"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld sélectionné"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld sélectionnés"
+                }
+              }
+            }
           }
         }
       },
@@ -389,6 +726,143 @@
                 }
               }
             }
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%lld videos" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld video"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld videos"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld vidéo"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld vidéos"
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%u votes · View votes" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%u vote · View votes"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%u votes · View votes"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%u vote · Voir les votes"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%u votes · Voir les votes"
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "(edited)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(modifié)"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "24 hours" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 heures"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "30 days" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 jours"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "7 days" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7 jours"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "90 days" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "90 jours"
           }
         }
       },
@@ -438,6 +912,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "A room can be in several lists, and every device of yours shows them." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un salon peut appartenir à plusieurs listes, et tous vos appareils les affichent."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "AI" : {
       "localizations" : {
         "fr" : {
@@ -460,12 +945,67 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "About %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos de %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Accept" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Accepter"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Actions" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actions"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Activities" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activités"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Add a caption" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter une légende"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Add a description" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter une description"
           }
         }
       },
@@ -526,12 +1066,45 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Add more" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Add option" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter une option"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Add people" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajouter des personnes"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Add to list" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter à une liste"
           }
         }
       },
@@ -548,6 +1121,91 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Admin settings" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages des admins"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Album of %lld items" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Album of %lld item"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Album of %lld items"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Album de %lld élément"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Album de %lld éléments"
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "All" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toutes"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "All %lld" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toutes %lld"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Allow several answers" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser plusieurs réponses"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Also block %@" : {
       "localizations" : {
         "fr" : {
@@ -559,12 +1217,34 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Amber" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ambre"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "An admin of the room lets you in. The room appears here as soon as they do." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un admin du salon vous laisse entrer. Le salon apparaît ici dès qu’il le fait."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Animals and nature" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animaux et nature"
           }
         }
       },
@@ -587,6 +1267,61 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Valider chaque entrée"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Archive" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiver"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Archived" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archivées"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Archived, %lld chats" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archivées, %lld discussions"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Are we still on for Friday?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On maintient vendredi ?"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Ask a question" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posez une question"
           }
         }
       },
@@ -620,6 +1355,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Au plus une toutes les 10 minutes"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Attach" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Joindre"
           }
         }
       },
@@ -680,6 +1426,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Blush" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rose poudré"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Buccanet" : {
       "localizations" : {
         "fr" : {
@@ -690,6 +1447,17 @@
         }
       },
       "comment" : "The app's name, the same in every language.",
+      "extractionState" : "extracted_with_value"
+    },
+    "Buccanet can't add to your photos. Allow it in Settings, under Privacy, Photos." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buccanet ne peut pas ajouter à vos photos. Autorisez-le dans Réglages, sous Confidentialité, Photos."
+          }
+        }
+      },
       "extractionState" : "extracted_with_value"
     },
     "Buccanet can't reach the relay right now. It keeps trying and catches up when you're back online." : {
@@ -714,12 +1482,56 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Buccanet can't use the microphone. Allow it in Settings, under Privacy, Microphone." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buccanet ne peut pas utiliser le micro. Autorisez-le dans Réglages, sous Confidentialité, Micro."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Buccanet can't use the microphone. Allow it in System Settings, under Privacy and Security, Microphone." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buccanet ne peut pas utiliser le micro. Autorisez-le dans Réglages Système, sous Confidentialité et sécurité, Micro."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "By continuing you agree to the Terms of Use." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "En continuant, vous acceptez les Conditions d’utilisation."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Camera" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appareil photo"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Can't go" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je ne peux pas"
           }
         }
       },
@@ -736,6 +1548,50 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Cancel event" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler l’événement"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Cancel this event?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler cet événement ?"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Change photo" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changer la photo"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Chat details" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Infos de la conversation"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Chats" : {
       "localizations" : {
         "fr" : {
@@ -747,12 +1603,78 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Choose one" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez une réponse"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Choose one or more" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez une ou plusieurs réponses"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Choose photo" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choisir une photo"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Close" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Close poll" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clôturer le sondage"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Close this poll?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clôturer ce sondage ?"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Compare these numbers with %@'s screen, side by side or on a call. When they match, nobody stands between your devices. Messages in this room are end to end encrypted; links you open and the relay's address book are not part of it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparez ces chiffres avec l’écran de %@, côte à côte ou au téléphone. S’ils sont identiques, personne ne s’interpose entre vos appareils. Les messages de ce salon sont chiffrés de bout en bout ; les liens que vous ouvrez et le carnet d’adresses du relais n’en font pas partie."
           }
         }
       },
@@ -890,6 +1812,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Coral" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corail"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Create" : {
       "localizations" : {
         "fr" : {
@@ -923,6 +1856,39 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Crop and rotate" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recadrer et pivoter"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Crop corner" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coin du recadrage"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Day" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jour"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Decline" : {
       "localizations" : {
         "fr" : {
@@ -934,12 +1900,89 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Default" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Par défaut"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Delete" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Supprimer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Delete %lld messages?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer %lld messages ?"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Delete for everyone" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer pour tout le monde"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Delete for me" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer pour moi"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Delete list" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer la liste"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Delete message?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer le message ?"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Delete recording" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer l’enregistrement"
           }
         }
       },
@@ -978,6 +2021,28 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Delivered to" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distribué à"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Description" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Details" : {
       "localizations" : {
         "fr" : {
@@ -1011,6 +2076,39 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Disappearing messages" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messages éphémères"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Disappearing messages apply to new messages and leave every device once their time is up." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les messages éphémères s’appliquent aux nouveaux messages et quittent chaque appareil une fois leur durée écoulée."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Disappears" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disparaît"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Discard" : {
       "localizations" : {
         "fr" : {
@@ -1028,6 +2126,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ferme la note"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Document" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Document"
           }
         }
       },
@@ -1055,6 +2164,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Draw" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dessiner"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Each invitation waits in the person's mailbox. This device lets them into %@ once they accept." : {
       "localizations" : {
         "fr" : {
@@ -1072,6 +2192,116 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chaque réglage vaut dans les deux sens : sans confirmations de lecture, vous ne voyez plus quand les autres lisent vos messages."
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "Each works both ways: turn read receipts off and you no longer see when others read your messages. With link previews on, this device opens the first link of a text you write to show its title and picture; the others read the preview from your message." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque réglage vaut dans les deux sens : sans confirmations de lecture, vous ne voyez plus quand les autres lisent vos messages. Avec les aperçus de liens, cet appareil ouvre le premier lien d’un texte que vous écrivez pour en montrer le titre et l’image ; les autres lisent l’aperçu depuis votre message."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Edit" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Edit event" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier l’événement"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Edited" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifié"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Editing message" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modification du message"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Ends" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fin"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Ends at a set time" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heure de fin"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Event" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Événement"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Event: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Événement : %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Every chat is archived." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toutes les discussions sont archivées."
           }
         }
       },
@@ -1132,6 +2362,28 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Everyone" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout le monde"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Everyone can send messages now" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout le monde peut maintenant envoyer des messages"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Everyone in the room sees its name, people and agents alike." : {
       "localizations" : {
         "fr" : {
@@ -1165,12 +2417,133 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "File" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fichier"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Files" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fichiers"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Find in Chat" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher dans la discussion"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Food and drink" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nourriture et boissons"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Forest" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forêt"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Forward" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transférer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Forward %lld messages" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transférer %lld messages"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Forward message" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transférer le message"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Forwarded" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transféré"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Forwarded to %lld rooms" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transféré dans %lld salons"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Friend name" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nom d’ami"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "From 2 to 12 options." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De 2 à 12 options."
           }
         }
       },
@@ -1187,12 +2560,89 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Go" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aller"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Go to a date" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aller à une date"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Going" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "J’y vais"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Graphite" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Graphite"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Group chats where your AI agents and people talk together." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Des discussions de groupe où vos agents IA et les personnes parlent ensemble."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Groups" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Groupes"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "HD off: standard quality, quicker to send" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HD désactivée : qualité standard, plus rapide à envoyer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "HD on: sharper photos and videos, larger to send" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HD activée : photos et vidéos plus nettes, plus lourdes à envoyer"
           }
         }
       },
@@ -1231,12 +2681,67 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Hold to record a voice message" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenez pour enregistrer un message vocal"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "I'll bring the map." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "J’apporte la carte."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Illegal content" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contenu illégal"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Image" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "In this room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans ce salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Info" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Infos"
           }
         }
       },
@@ -1374,6 +2879,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Item %lld of %lld" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Élément %1$lld sur %2$lld"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Join" : {
       "localizations" : {
         "fr" : {
@@ -1424,6 +2940,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Demande envoyée. Le salon apparaît dès qu’un admin vous laisse entrer."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Jump to a message that mentions you" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aller à un message qui vous mentionne"
           }
         }
       },
@@ -1481,6 +3008,72 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Keep chats archived" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garder les discussions archivées"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Keep it" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le garder"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Leave" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitter"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Leave chat" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitter la conversation"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Leave room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitter le salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Leave this room?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitter ce salon ?"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Let them in" : {
       "localizations" : {
         "fr" : {
@@ -1514,6 +3107,160 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Link previews" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aperçus de liens"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Links" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liens"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Listen" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écouter"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Lock" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verrouiller"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Locked" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verrouillée"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Make admin" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nommer admin"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Mark as read" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marquer comme lue"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Mark as unread" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marquer comme non lue"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Mark as verified" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marquer comme vérifié"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Marked as unread" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marquée comme non lue"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Maybe" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peut-être"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Media" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Médias"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Media, links and files" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Médias, liens et fichiers"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Member" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membre"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Member limit: %lld" : {
       "localizations" : {
         "fr" : {
@@ -1531,6 +3278,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Membres de %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Mentions and replies only" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mentions et réponses seulement"
           }
         }
       },
@@ -1558,8 +3316,18 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Message deleted for you" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message supprimé pour vous"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Message included" : {
-      "extractionState" : "extracted_with_value",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -1567,7 +3335,41 @@
             "value" : "Message joint"
           }
         }
-      }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Message info" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Infos du message"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Message privately" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écrire en privé"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Messages" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messages"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
     },
     "Messages and names are end to end encrypted with MLS. The relay keeps sealed messages for 30 days and holds no member list." : {
       "localizations" : {
@@ -1580,8 +3382,18 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Messages disappear after %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les messages disparaissent après %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Messages included" : {
-      "extractionState" : "extracted_with_value",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -1589,7 +3401,19 @@
             "value" : "Messages joints"
           }
         }
-      }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Messages no longer disappear" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les messages ne disparaissent plus"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
     },
     "More" : {
       "localizations" : {
@@ -1597,6 +3421,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plus"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "More reactions" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus de réactions"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Mute" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettre en sourdine"
           }
         }
       },
@@ -1635,6 +3481,83 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "New event" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvel événement"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "New list" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle liste"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "New members no longer receive earlier messages" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les nouveaux membres ne reçoivent plus les messages précédents"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "New members now receive earlier messages" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les nouveaux membres reçoivent maintenant les messages précédents"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "New members receive earlier messages" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les nouveaux membres reçoivent les messages précédents"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "New message" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveau message"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "New messages disappear after %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les nouveaux messages disparaissent après %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "New name" : {
       "localizations" : {
         "fr" : {
@@ -1646,12 +3569,56 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "New poll" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveau sondage"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "New room" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nouveau salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Newer match" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résultat plus récent"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Next" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivant"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Night" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuit"
           }
         }
       },
@@ -1701,12 +3668,155 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "No files in this room on this device." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun fichier de ce salon sur cet appareil."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "No groups yet." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun groupe pour l’instant."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "No links in this room on this device." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun lien de ce salon sur cet appareil."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "No matches" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun résultat"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "No messages yet" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun message pour l’instant"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "No photos or videos in this room on this device." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune photo ni vidéo de ce salon sur cet appareil."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "No polls in this room on this device." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun sondage de ce salon sur cet appareil."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "No starred messages. Star a message from its actions to keep it here." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun message favori. Ajoutez un message aux favoris depuis ses actions pour le retrouver ici."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "No unread chats." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune discussion non lue."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "No voice messages in this room on this device." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun message vocal de ce salon sur cet appareil."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "No votes" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun vote"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Nobody can vote once it is closed. The results stay." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus personne ne peut voter une fois le sondage clôturé. Les résultats restent visibles."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Not available" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indisponible"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Not delivered yet" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore distribué"
           }
         }
       },
@@ -1745,12 +3855,45 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Nothing matches %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien ne correspond à %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Notifications" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notifications"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Notify everyone in the room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prévenir tout le monde dans le salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Objects and symbols" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objets et symboles"
           }
         }
       },
@@ -1773,6 +3916,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hors ligne"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Older match" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résultat plus ancien"
           }
         }
       },
@@ -1811,12 +3965,56 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Only admins" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seuls les admins"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Only admins can send messages" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seuls les admins peuvent envoyer des messages"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Only admins can send messages now" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seuls les admins peuvent maintenant envoyer des messages"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Only you" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vous seul"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Open" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir"
           }
         }
       },
@@ -1877,6 +4075,39 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Opens the message" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre le message"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Option %lld" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Option %lld"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Options" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Options"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Or paste the contact link your friend copied." : {
       "localizations" : {
         "fr" : {
@@ -1910,6 +4141,28 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Pause" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Pen %lld" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stylo %lld"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "People" : {
       "localizations" : {
         "fr" : {
@@ -1932,6 +4185,50 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Photo" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Photo saved to Photos." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo enregistrée dans Photos."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Photo, %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo, %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Photos and videos" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photos et vidéos"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Pick a room" : {
       "localizations" : {
         "fr" : {
@@ -1943,12 +4240,229 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Pin" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Épingler"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Pin for" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Épingler pendant"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Pinned" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Épinglée"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Pinned message" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message épinglé"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Pinned message %lld of %lld" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message épinglé %1$lld sur %2$lld"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Place" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lieu"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Play" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Play voice message" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire le message vocal"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Plum" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prune"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Point the camera at the code on your friend's screen." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pointez l’appareil photo vers le code sur l’écran de votre ami."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Poll" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sondage"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Poll closed" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sondage clôturé"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Poll: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sondage : %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Polls" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sondages"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Position" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Preparing %lld items" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Preparing %lld item"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Preparing %lld items"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Préparation de %lld élément"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Préparation de %lld éléments"
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Preview" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aperçu"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Previous" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Précédent"
           }
         }
       },
@@ -1987,12 +4501,56 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Question" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Question"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "React and more" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réagir et plus"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Reactions" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réactions"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Read" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lu"
+            "value" : "Lue"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Read by" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lu par"
           }
         }
       },
@@ -2020,12 +4578,45 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Record hands free" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer sans les mains"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Remove" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retirer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Remove %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Remove %@ from the room?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer %@ du salon ?"
           }
         }
       },
@@ -2042,12 +4633,122 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Remove from the room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer du salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Remove lock" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer le verrou"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Remove option %lld" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer l’option %lld"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Remove photo" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retirer la photo"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Remove the lock of this chat" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer le verrou de cette discussion"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Remove the preview" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer l’aperçu"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Rename" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renommer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Rename list" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renommer la liste"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Reply" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Répondre"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Reply to %@: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réponse à %1$@ : %2$@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Replying to %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réponse à %@"
           }
         }
       },
@@ -2081,6 +4782,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Signaler le message"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Report sends what you choose to the relay's operator and blocks nobody. Block keeps this person's invitations away and leaves your shared rooms as they are." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaler envoie ce que vous choisissez à l’opérateur du relais et ne bloque personne. Bloquer écarte les invitations de cette personne et laisse vos salons communs tels quels."
           }
         }
       },
@@ -2130,12 +4842,122 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Reset" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réinitialiser"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Resume" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reprendre"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Retry" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réessayer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Room details" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Infos du salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Room name" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom du salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Rotate" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pivoter"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Safety code" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code de sécurité"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Safety number" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Numéro de sécurité"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Sage" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauge"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Sand" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sable"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Save" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer"
           }
         }
       },
@@ -2152,6 +4974,28 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Scan their code" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanner son code"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Search" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Search contacts" : {
       "localizations" : {
         "fr" : {
@@ -2163,12 +5007,119 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Search emoji" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher un emoji"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Search in %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher dans %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Search in this chat" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher dans cette discussion"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Search rooms" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher un salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Select" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélectionner"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Select text" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélectionner le texte"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Send" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Envoyer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Send %lld items" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Send %lld item"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Send %lld items"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Envoyer %lld élément"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Envoyer %lld éléments"
+                }
+              }
+            }
           }
         }
       },
@@ -2196,6 +5147,28 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Send to %lld rooms" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer dans %lld salons"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Send voice message" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer le message vocal"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Sending" : {
       "localizations" : {
         "fr" : {
@@ -2213,6 +5186,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Envoyé"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Set a passcode on this device to lock chats." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Définissez un code sur cet appareil pour verrouiller des discussions."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Set a passcode on this device to open locked chats." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Définissez un code sur cet appareil pour ouvrir les discussions verrouillées."
           }
         }
       },
@@ -2262,12 +5257,111 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Show" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Show code to scan" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher le code à scanner"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Shows the message" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche le message"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Shows the pinned message, then the next one" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche le message épinglé, puis le suivant"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Shows who reacted" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche qui a réagi"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Silence notifications" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couper les notifications"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Sky" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ciel"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Slide to cancel" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glissez pour annuler"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Smileys" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smileys"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Some of these messages can only be deleted for you." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certains de ces messages ne peuvent être supprimés que pour vous."
           }
         }
       },
@@ -2295,12 +5389,133 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Speed %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vitesse %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Star" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favori"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Starred" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favori"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Starred messages" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messages favoris"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Start chatting" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Commencer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Starts" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Début"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Starts at %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commence à %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Stop and close" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêter et fermer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Stop and listen" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêter et écouter"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Stop sending" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêter l’envoi"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Take back admin role" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer le rôle d’admin"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Teal" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bleu canard"
           }
         }
       },
@@ -2372,12 +5587,56 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "The description changed" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La description a changé"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "The maintainers read the text of the messages included. The room's other messages stay end to end encrypted." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "L’équipe lit le texte des messages joints. Les autres messages du salon restent chiffrés de bout en bout."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "The microphone could not start." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le micro n’a pas pu démarrer."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "The numbers differ. Check that you scanned this member's code." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les chiffres diffèrent. Vérifiez que vous avez scanné le code de ce membre."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "The numbers match. The member is verified." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les chiffres correspondent. Le membre est vérifié."
           }
         }
       },
@@ -2438,12 +5697,78 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "The room is now called %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le salon s’appelle maintenant %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "The room photo changed" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La photo du salon a changé"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This chat holds no messages yet." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette discussion ne contient encore aucun message."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This chat is locked" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette discussion est verrouillée"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "This code holds no Buccanet contact link." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce code ne contient aucun lien de contact Buccanet."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This could not be saved there." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’enregistrer à cet endroit."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This could not be saved to Photos." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’enregistrer dans Photos."
           }
         }
       },
@@ -2488,6 +5813,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cet appareil n’a pas pu enregistrer ses dernières modifications, elles risquent d’être perdues au redémarrage de l’app."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This device has no key for this member yet." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil n’a pas encore de clé pour ce membre."
           }
         }
       },
@@ -2559,12 +5895,100 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "This event was cancelled" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet événement a été annulé"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This file is not on this device yet." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fichier n’est pas encore sur cet appareil."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "This image could not be used as a photo. Pick another one." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cette image ne peut pas servir de photo. Choisissez-en une autre."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This list holds no chat yet. Add one from a chat's menu." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette liste ne contient encore aucune discussion. Ajoutez-en une depuis le menu d’une discussion."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This message couldn't be deleted for everyone." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce message n’a pas pu être supprimé pour tout le monde."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This message couldn't be pinned." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce message n’a pas pu être épinglé."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This message is no longer on this device." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce message n’est plus sur cet appareil."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This message was deleted" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce message a été supprimé"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This message was deleted." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce message a été supprimé."
           }
         }
       },
@@ -2592,6 +6016,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "This poll couldn't be closed." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce sondage n’a pas pu être clôturé."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "This room is full." : {
       "localizations" : {
         "fr" : {
@@ -2603,12 +6038,67 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Times show in each member's own time zone. You get a reminder 30 minutes before." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les heures s’affichent dans le fuseau horaire de chaque membre. Vous recevez un rappel 30 minutes avant."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Title" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titre"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Today" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aujourd’hui"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Transferring, %lld percent" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transfert, %lld %"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Travel and places" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voyages et lieux"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Trim" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couper"
           }
         }
       },
@@ -2647,12 +6137,34 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Unarchive" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désarchiver"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Unblock" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Débloquer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Undo" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
           }
         }
       },
@@ -2669,12 +6181,78 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Unlock" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déverrouiller"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Unlock this chat" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déverrouiller cette discussion"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Unmute" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réactiver le son"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Unpin" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désépingler"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Unread" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non lues"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Unread messages" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Messages non lus"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Unstar" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer des favoris"
           }
         }
       },
@@ -2691,12 +6269,122 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Update Buccanet to see this message" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettez Buccanet à jour pour voir ce message"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Verified" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifié"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Video" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vidéo"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Video saved to Photos." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vidéo enregistrée dans Photos."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Video, %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vidéo, %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Violence or threats" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Violence ou menaces"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Violet" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Violet"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Voice" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vocaux"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Voice message" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message vocal"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Voice message (%@)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message vocal (%@)"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Votes" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votes"
           }
         }
       },
@@ -2746,12 +6434,56 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Waiting to send" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente d’envoi"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Wallpaper" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fond d’écran"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Wallpaper and colour" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fond d’écran et couleur"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "What happened (optional)" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce qui s’est passé (facultatif)"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Who can send messages" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qui peut envoyer des messages"
           }
         }
       },
@@ -2768,12 +6500,45 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "With this on, an archived chat stays here when a new message arrives." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec ce réglage, une discussion archivée reste ici quand un nouveau message arrive."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Work, Family, Clients" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Travail, Famille, Clients"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Working on it" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "S’en occupe"
+            "value" : "Au travail"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Write the first one below. More, at the top, makes an invite link for people and agents." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écrivez le premier ci-dessous. Plus, en haut, crée un lien d’invitation pour les personnes et les agents."
           }
         }
       },
@@ -2788,6 +6553,17 @@
           }
         }
       },
+      "extractionState" : "stale"
+    },
+    "Yes, see you at eight." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oui, à huit heures."
+          }
+        }
+      },
       "extractionState" : "extracted_with_value"
     },
     "Yesterday" : {
@@ -2796,6 +6572,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hier"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "You" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "You stop receiving its messages and can no longer write in it. This device deletes the room's keys, and the room leaves your list. Others keep what was said." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous ne recevez plus ses messages et ne pouvez plus y écrire. Cet appareil supprime les clés du salon, et le salon quitte votre liste. Les autres gardent ce qui a été dit."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "You were mentioned" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez été mentionné"
           }
         }
       },
@@ -2834,6 +6643,39 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Your answer wasn't saved." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre réponse n’a pas été enregistrée."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Your bubbles" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos bulles"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Your change to this event wasn't saved." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre modification de cet événement n’a pas été enregistrée."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Your contact code" : {
       "localizations" : {
         "fr" : {
@@ -2851,6 +6693,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Votre lien de contact"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Your contact scans this code from your card in their app." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre contact scanne ce code depuis votre fiche dans son app."
           }
         }
       },
@@ -2900,6 +6753,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Your edit wasn't saved. Your text is back in the composer." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre modification n’a pas été enregistrée. Votre texte est revenu dans la zone de saisie."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Your name" : {
       "localizations" : {
         "fr" : {
@@ -2933,6 +6797,39 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Your reaction wasn't saved." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre réaction n’a pas été enregistrée."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Your reply wasn't sent. It waits as a draft in the chat." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre réponse n’est pas partie. Elle vous attend en brouillon dans la discussion."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Your reply wasn't sent. Open the chat to try again." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre réponse n’est pas partie. Ouvrez la discussion pour réessayer."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Your request to join was declined." : {
       "localizations" : {
         "fr" : {
@@ -2944,12 +6841,34 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Your vote wasn't saved." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre vote n’a pas été enregistré."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "[ai]" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "[ia]"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "[pinned]" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[épinglé]"
           }
         }
       },
@@ -3016,6 +6935,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "partagé"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "this message was deleted" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ce message a été supprimé"
           }
         }
       },
