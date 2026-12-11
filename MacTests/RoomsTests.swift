@@ -38,4 +38,24 @@ final class RoomsTests: XCTestCase {
         XCTAssertEqual(links.map(\.title), ["https://b.example", "https://a.example/one"])
         XCTAssertEqual(links.first?.message.id, "m2")
     }
+
+    @MainActor
+    func testAGroupDraftCarriesEveryStepAndKeepsThePickOrder() {
+        let form = GroupForm()
+        form.toggle("ada")
+        form.toggle("bob")
+        form.toggle("ada")
+        form.toggle("cy")
+        form.title = "  Trip "
+        form.about = " "
+        form.adminsOnly = true
+        form.disappearingSecs = 86_400
+        let draft = form.draft
+        XCTAssertEqual(draft.persons, ["bob", "cy"])
+        XCTAssertEqual(draft.title, "Trip")
+        XCTAssertNil(draft.description, "a blank description sends none")
+        XCTAssertEqual(draft.settings.adminsOnly, true)
+        XCTAssertEqual(draft.settings.disappearingSecs, 86_400)
+        XCTAssertEqual(draft.policy.approval, true)
+    }
 }

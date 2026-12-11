@@ -86,11 +86,7 @@ final class PeopleUITests: XCTestCase {
         let app = launch()
         _ = addByLink(contact, peer: peer, in: app)
         app.tap(app.buttons["add-friend-done"])
-        app.openSheet(menuItem: "New Room", button: "new-room")
-        let title = app.descendants(matching: .any).matching(identifier: "room-title").firstMatch
-        XCTAssertTrue(title.waitForExistence(timeout: 10))
-        app.type(room, into: title)
-        app.tap(app.buttons["create-room"])
+        app.createGroup(room)
         XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "composer").firstMatch.waitForExistence(timeout: 20), "the room did not open")
         app.tap(app.descendants(matching: .any).matching(identifier: "conversation-more").firstMatch)
         app.choose("add-people", title: "Add people")

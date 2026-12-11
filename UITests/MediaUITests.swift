@@ -44,11 +44,7 @@ final class MediaUITests: XCTestCase {
         let app = XCUIApplication.buccanet()
         app.launch()
         app.onboard(as: "Media Tester")
-        app.openSheet(menuItem: "New Room", button: "new-room")
-        let field = app.descendants(matching: .any).matching(identifier: "room-title").firstMatch
-        XCTAssertTrue(field.waitForExistence(timeout: 5))
-        app.type("\(title) \(Int(Date().timeIntervalSince1970) % 100_000)", into: field)
-        app.tap(app.buttons["create-room"])
+        app.createGroup("\(title) \(Int(Date().timeIntervalSince1970) % 100_000)")
         XCTAssertTrue(app.descendants(matching: .any)["composer-attach"].waitForExistence(timeout: 15), "the new room did not open")
         return app
     }

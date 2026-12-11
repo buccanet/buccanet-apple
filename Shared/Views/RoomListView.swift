@@ -114,7 +114,7 @@ struct RoomListView: View {
     @ViewBuilder
     private func sheetView(_ presented: Sheet) -> some View {
         switch presented {
-        case .newRoom: NewRoomView { roomId in session.selectedRoom = roomId }
+        case .newRoom: NewGroupView { roomId in session.selectedRoom = roomId }
         case .join: JoinView()
         case .contacts: ContactsView()
         case .devices: DevicesView()

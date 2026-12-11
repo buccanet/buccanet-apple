@@ -5,11 +5,19 @@ import XCTest
 /// a device is created, persisted in the Keychain, restored, and exchanges messages.
 @MainActor
 final class SessionTests: XCTestCase {
+    /// A group of up to eight members that asks an admin before each join, made in one call.
+    private func draft(_ title: String) -> GroupDraft {
+        let form = GroupForm()
+        form.title = title
+        form.maxMembers = 8
+        return form.draft
+    }
+
     func testDeviceRoomAndMessageRoundTrip() async throws {
         let session = Session()
         try await session.createDevice(name: "Mac Tester")
         XCTAssertEqual(session.status, .ready)
-        let created = try await session.createRoom(title: "Mac room", approval: true, maxMembers: 8)
+        let created = try await session.createGroup(draft("Mac room"))
         let room = try XCTUnwrap(created)
         let queued = await session.send("Hello from the Mac", to: room.roomId)
         XCTAssertTrue(queued)
@@ -30,7 +38,7 @@ final class SessionTests: XCTestCase {
     func testJoinRequestClosesAndAMemberAsksNothing() async throws {
         let admin = Session()
         try await admin.createDevice(name: "Mac Admin")
-        let created = try await admin.createRoom(title: "Mac door", approval: true, maxMembers: 8)
+        let created = try await admin.createGroup(draft("Mac door"))
         let room = try XCTUnwrap(created)
         let link = try await admin.invite(room.roomId)
         let joiner = try await BuccanetClient.register(relayUrl: admin.relayURL, name: "Mac Joiner", kind: .human, host: QuietHost())

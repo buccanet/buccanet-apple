@@ -359,6 +359,47 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "%lld chosen" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld chosen"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld chosen"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld choisie"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld choisies"
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "%lld devices" : {
       "localizations" : {
         "en" : {
@@ -1094,6 +1135,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajouter des personnes"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Add photo" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter une photo"
           }
         }
       },
@@ -2186,6 +2238,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Each person gets an invitation in their mailbox and joins once they accept." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque personne reçoit une invitation dans sa boîte et rejoint le groupe une fois qu’elle l’accepte."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Each works both ways: turn read receipts off and you no longer see when others read your messages." : {
       "localizations" : {
         "fr" : {
@@ -2390,6 +2453,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tout le monde dans le salon voit son nom, personnes comme agents."
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "Everyone in the room sees its name, photo and description, people and agents alike." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tous les membres du salon voient son nom, sa photo et sa description, personnes comme agents."
           }
         }
       },
@@ -3470,6 +3544,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Name and photo" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom et photo"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "New Room" : {
       "localizations" : {
         "fr" : {
@@ -3487,6 +3572,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nouvel événement"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "New group" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveau groupe"
           }
         }
       },
@@ -3663,6 +3759,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun contact pour l’instant. Ajoutez un ami ici, ou quelqu’un depuis Personnes dans un salon."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "No contacts yet. You can add people once the group exists." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore de contacts. Vous pourrez ajouter des personnes une fois le groupe créé."
           }
         }
       },
@@ -5213,6 +5320,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Settings" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Sexual content" : {
       "localizations" : {
         "fr" : {
@@ -6016,6 +6134,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "This photo could not be used. Pick another one." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette photo n’a pas pu être utilisée. Choisissez-en une autre."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "This poll couldn't be closed." : {
       "localizations" : {
         "fr" : {
@@ -6495,6 +6624,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Avec la validation, un admin fait entrer chaque personne ou agent qui ouvre un lien d’invitation."
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "With approval on, an admin lets in each person or agent who opens an invite link. The people you chose join once they accept." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec l’approbation, un admin laisse entrer chaque personne ou agent qui ouvre un lien d’invitation. Les personnes choisies rejoignent le groupe une fois l’invitation acceptée."
           }
         }
       },

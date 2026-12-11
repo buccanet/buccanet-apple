@@ -224,16 +224,6 @@ final class Session {
         rooms = await client.rooms().filter { !$0.devices }
     }
 
-    func createRoom(title: String, approval: Bool, maxMembers: UInt32) async throws -> RoomInfo? {
-        guard let client else { return nil }
-        var policy = defaultRoomPolicy()
-        policy.approval = approval
-        policy.maxMembers = maxMembers
-        let room = try await client.createRoom(title: title.isEmpty ? nil : title, policy: policy)
-        await refreshRooms()
-        return room
-    }
-
     func invite(_ roomId: String) async throws -> String {
         guard let client else { return "" }
         return try await client.createInvite(roomId: roomId)

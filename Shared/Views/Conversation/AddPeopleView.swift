@@ -128,7 +128,7 @@ struct AddPeopleView: View {
 }
 
 /// A contact to pick: the whole row toggles, and a check shows the state. Terminal writes it `[x]`.
-private struct PickRow: View {
+struct PickRow: View {
     @Environment(\.theme) private var theme
     let contact: Contact
     let picked: Bool

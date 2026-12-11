@@ -38,11 +38,7 @@ final class ConversationUITests: XCTestCase {
 
     private func createRoom(_ title: String, in app: XCUIApplication) {
         openRoomList(app)
-        app.openSheet(menuItem: "New Room", button: "new-room")
-        let field = app.descendants(matching: .any).matching(identifier: "room-title").firstMatch
-        XCTAssertTrue(field.waitForExistence(timeout: 5))
-        app.type(title, into: field)
-        app.tap(app.buttons["create-room"])
+        app.createGroup(title)
         let composer = app.descendants(matching: .any).matching(identifier: "composer").firstMatch
         XCTAssertTrue(composer.waitForExistence(timeout: 15), "the new room did not open")
     }

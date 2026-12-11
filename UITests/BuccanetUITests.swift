@@ -11,11 +11,7 @@ final class BuccanetUITests: XCTestCase {
             print("onboarding after a forgotten device: \(app.staticTexts["forgotten"].label)")
         }
         app.onboard(as: "Apple Tester")
-        app.openSheet(menuItem: "New Room", button: "new-room")
-        let title = app.descendants(matching: .any).matching(identifier: "room-title").firstMatch
-        XCTAssertTrue(title.waitForExistence(timeout: 5))
-        app.type("iPhone room", into: title)
-        app.tap(app.buttons["create-room"])
+        app.createGroup("iPhone room")
         let composer = app.descendants(matching: .any).matching(identifier: "composer").firstMatch
         guard composer.waitForExistence(timeout: 15) else {
             XCTFail("conversation did not open:\n\(app.windows.firstMatch.debugDescription)")
@@ -202,6 +198,25 @@ extension XCUIApplication {
             .firstMatch
         XCTAssertTrue(item.waitForExistence(timeout: 10), "no \(title) to choose:\n\(debugDescription)")
         tap(item)
+    }
+
+    /// Makes a group through its steps: the people picked by name, then the name, then Create
+    /// with the settings as they stand.
+    func createGroup(_ title: String, with people: [String] = []) {
+        openSheet(menuItem: "New Room", button: "new-room")
+        for person in people {
+            let row = descendants(matching: .any).matching(identifier: "pick-contact")
+                .matching(NSPredicate(format: "label CONTAINS %@", person)).firstMatch
+            XCTAssertTrue(row.waitForExistence(timeout: 20), "\(person) is not offered")
+            tap(row)
+        }
+        tap(buttons["group-next"])
+        let field = descendants(matching: .any).matching(identifier: "room-title").firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 10), "no name field")
+        type(title, into: field)
+        tap(buttons["group-next"])
+        XCTAssertTrue(buttons["create-room"].waitForExistence(timeout: 10), "no Create")
+        tap(buttons["create-room"])
     }
 
     /// Opens a sheet from the File menu on the Mac and from the room list's toolbar on the iPhone.

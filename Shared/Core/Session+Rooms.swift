@@ -46,6 +46,15 @@ extension Session {
         }
     }
 
+    /// Makes a group with its people, name, photo, description and settings in one call; the core
+    /// checks the whole draft before the room exists.
+    func createGroup(_ draft: GroupDraft) async throws -> RoomInfo? {
+        guard let client else { return nil }
+        let room = try await client.createGroup(draft: draft)
+        await refreshRooms()
+        return room
+    }
+
     func setRoomSettings(_ roomId: String, _ edit: SettingsEdit) async throws {
         _ = try await client?.setRoomSettings(roomId: roomId, edit: edit)
         await refreshRooms()
