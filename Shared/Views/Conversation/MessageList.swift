@@ -96,11 +96,15 @@ struct MessageList: View {
         withAnimation(Motion.context) { proxy.scrollTo(Self.bottom, anchor: .bottom) }
     }
 
-    /// The list opens at the bottom; with unread messages it moves to the first of them, once the
-    /// lazy rows above it have taken their heights.
+    /// The list opens at the bottom; at a message a search or a star asked for; with unread
+    /// messages at the first of them, once the lazy rows above it have taken their heights.
     private func openAtUnread(_ proxy: ScrollViewProxy) async {
         await Task.yield()
-        if let unread = timeline.unreadFrom { proxy.scrollTo(unread, anchor: .top) }
+        if let focus = timeline.focus {
+            proxy.scrollTo(focus.messageId, anchor: .center)
+        } else if let unread = timeline.unreadFrom {
+            proxy.scrollTo(unread, anchor: .top)
+        }
         await Task.yield()
         timeline.settled = true
     }

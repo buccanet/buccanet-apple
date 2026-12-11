@@ -1,13 +1,22 @@
 import SwiftUI
 
-/// The rooms, most recently active first, beside or before the open conversation. The list
-/// keeps its scroll position while a room is open, and its times follow the days at midnight.
+/// The rooms, pinned first then most recently active, beside or before the open conversation. A
+/// search field and filter chips narrow the list without reading the network, and the archive
+/// opens in place. The list keeps its scroll position while a room is open, and its times follow
+/// the days at midnight. Locked rooms open behind the system's check, which the background resets.
 struct RoomListView: View {
     @Environment(Session.self) private var session
     @Environment(\.theme) private var theme
+    @Environment(\.scenePhase) private var phase
     @State private var sheet: Sheet?
     /// The moment the rows' times count from, moved on at each midnight.
     @State private var now = Date.now
+    @State private var filter: RoomFilter = .all
+    @State private var query = ""
+    @State private var results: SearchResults?
+    @State private var showsArchive = false
+    @State private var naming: ListNaming?
+    @State private var locks = RoomLocks()
 
     private enum Sheet: String, Identifiable {
         /// Each raw value is the accessibility identifier of the bar button that opens it.
@@ -19,15 +28,18 @@ struct RoomListView: View {
         @Bindable var session = session
         NavigationSplitView {
             List(selection: $session.selectedRoom) {
-                sections
+                content
             }
             .themedList()
+            .searchable(text: $query, placement: searchPlacement, prompt: Text("Search"))
+            .task(id: query) { await search() }
             #if os(iOS)
             .safeAreaInset(edge: .top, spacing: 0) { VStack(spacing: 0) { ConnectionLine(); MiniPlayerBar() } }
             #else
             .safeAreaInset(edge: .top, spacing: 0) { MiniPlayerBar() }
             #endif
             .animation(Motion.context, value: session.rooms.map(\.roomId))
+            .animation(Motion.context, value: filter)
             .overlay { if isEmpty { NoRooms() } }
             // With a room open, the conversation shows the note above its composer.
             .overlay(alignment: .bottom) { if session.selectedRoom == nil { NoticeToast() } }
@@ -36,26 +48,66 @@ struct RoomListView: View {
             .navigationSplitViewColumnWidth(min: 340, ideal: 360, max: 440)
             .toolbar { toolbar }
         } detail: {
-            if let selection = session.selectedRoom, let room = session.rooms.first(where: { $0.roomId == selection }) {
-                // One view per room, so a draft or a scroll position never follows into the next room.
-                ConversationView(room: room).id(room.roomId)
-            } else {
-                ContentUnavailableView("Pick a room", systemImage: "bubble.left.and.text.bubble.right")
-                    .foregroundStyle(theme.palette.muted)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(theme.palette.ground)
-            }
+            detail
         }
+        .environment(locks)
         // The notice shows on the sheet over the list, so it shows once.
-        .environment(\.noticeCovered, sheet != nil)
+        .environment(\.noticeCovered, sheet != nil || naming != nil)
         .sheet(item: $sheet) { presented in sheetView(presented).themed() }
+        .sheet(item: $naming) { ListNameSheet(naming: $0).themed() }
         .onChange(of: session.request) {
             if let request = session.request { sheet = Self.sheet(for: request) }
             session.request = nil
         }
+        .onChange(of: session.lists.map(\.id)) { filter = filter.valid(in: session.lists) }
+        .onChange(of: phase) { if phase == .background { locks.lockAll() } }
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in now = .now }
         #if os(macOS)
         .navigationSubtitle(session.connection.label ?? "")
+        #endif
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        if !query.trimmingCharacters(in: .whitespaces).isEmpty {
+            SearchResultsView(query: query, results: results)
+        } else if showsArchive {
+            ArchivedSections(now: now, close: { showsArchive = false }, naming: { naming = $0 })
+        } else {
+            RoomSections(
+                filter: $filter, now: now, openDevices: { sheet = .devices },
+                openArchive: { showsArchive = true }, naming: { naming = $0 }
+            )
+        }
+    }
+
+    @ViewBuilder
+    private var detail: some View {
+        if let selection = session.selectedRoom, let room = session.rooms.first(where: { $0.roomId == selection }) {
+            // One view per room, so a draft or a scroll position never follows into the next room.
+            LockGate(room: room) { ConversationView(room: room) }.id(room.roomId)
+        } else {
+            ContentUnavailableView("Pick a room", systemImage: "bubble.left.and.text.bubble.right")
+                .foregroundStyle(theme.palette.muted)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(theme.palette.ground)
+        }
+    }
+
+    /// Searches what the device holds once typing pauses; an empty field drops the results.
+    private func search() async {
+        let trimmed = query.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty else { return results = nil }
+        try? await Task.sleep(for: SearchResultsView.pause)
+        guard !Task.isCancelled else { return }
+        results = await session.search(trimmed)
+    }
+
+    private var searchPlacement: SearchFieldPlacement {
+        #if os(iOS)
+        .navigationBarDrawer(displayMode: .always)
+        #else
+        .sidebar
         #endif
     }
 
@@ -85,34 +137,6 @@ struct RoomListView: View {
         session.rooms.isEmpty && session.invitations.isEmpty && session.pending.isEmpty
     }
 
-    @ViewBuilder
-    private var sections: some View {
-        let joins = session.pending.filter { $0.code == nil }
-        ForEach(session.waitingDevices, id: \.requestId) { request in
-            WaitingDeviceRow(request: request) { sheet = .devices }.themedRows()
-        }
-        if !joins.isEmpty {
-            Section {
-                ForEach(joins, id: \.requestId) { request in
-                    JoinRequestRow(request: request, roomName: roomName(request.roomId))
-                }
-            } header: {
-                SectionTitle("Waiting to join")
-            }
-            .themedRows()
-        }
-        InvitationsSection()
-        let others = !joins.isEmpty || !session.invitations.isEmpty || !session.waitingDevices.isEmpty
-        Section {
-            ForEach(session.rooms, id: \.roomId) { room in
-                NavigationLink(value: room.roomId) { RoomRow(room: room, now: now) }
-            }
-        } header: {
-            if others && !session.rooms.isEmpty { SectionTitle("Chats") }
-        }
-        .themedRows()
-    }
-
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
         #if os(iOS)
@@ -138,10 +162,6 @@ struct RoomListView: View {
             Label { Text(title) } icon: { OutlineSymbol(name: symbol) }
         }
         .accessibilityIdentifier(opens.rawValue)
-    }
-
-    private func roomName(_ roomId: String) -> String {
-        session.rooms.first { $0.roomId == roomId }.flatMap(session.displayName) ?? String(localized: "your room")
     }
 }
 

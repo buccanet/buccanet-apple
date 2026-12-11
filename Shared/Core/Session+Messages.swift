@@ -92,7 +92,8 @@ extension Session {
     /// unread count.
     func markRead(_ roomId: String, upTo seq: UInt64) async {
         guard let client, let room = rooms.first(where: { $0.roomId == roomId }) else { return }
-        if room.unread == 0 && room.readSeq >= seq { return }
+        // Reading a room the person marked unread clears the mark, on every device.
+        if room.unread == 0 && room.readSeq >= seq && !room.markedUnread { return }
         do {
             let read = try await client.markRead(roomId: roomId, seq: seq)
             if let index = rooms.firstIndex(where: { $0.roomId == roomId }) { rooms[index] = read }

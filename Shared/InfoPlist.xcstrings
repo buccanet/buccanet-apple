@@ -59,6 +59,23 @@
           }
         }
       }
+    },
+    "NSFaceIDUsageDescription" : {
+      "comment" : "Why the iPhone app asks for Face ID.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buccanet uses Face ID to open the chats you lock."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buccanet utilise Face ID pour ouvrir les discussions que vous verrouillez."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

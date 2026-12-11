@@ -23,6 +23,13 @@ final class AppDelegate: NSObject {
 
 #if os(iOS)
 extension AppDelegate: UIApplicationDelegate {
+    /// The notification delegate is in place before launch ends, so a reply typed in a
+    /// notification reaches the app even when that reply launched it.
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        session.prepareAlerts()
+        return true
+    }
+
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         registered(deviceToken)
     }
@@ -33,6 +40,10 @@ extension AppDelegate: UIApplicationDelegate {
 }
 #else
 extension AppDelegate: NSApplicationDelegate {
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        session.prepareAlerts()
+    }
+
     /// The app stays open with its window closed, so it keeps its rooms' alerts; the Window menu
     /// and the File menu open the window again (`MainCommands`).
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {

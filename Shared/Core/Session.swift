@@ -66,7 +66,8 @@ final class Session {
     private(set) var client: BuccanetClient?
     private var host: Host?
     private var follower: Task<Void, Never>?
-    @ObservationIgnored private(set) var alerts: Alerts?
+    @ObservationIgnored private var booting: Task<Void, Never>?
+    @ObservationIgnored var alerts: Alerts?
     /// The conversations on screen, by room, which the core's events keep current.
     @ObservationIgnored var timelines: [String: Timeline] = [:]
 
@@ -78,7 +79,18 @@ final class Session {
         return url
     }
 
+    /// Opens the saved device once. The window and a notification's reply may both ask at launch;
+    /// the second waits for the first, and an open device stays as it is.
     func boot() async {
+        if let booting { return await booting.value }
+        guard client == nil else { return }
+        let task = Task { await openSavedDevice() }
+        booting = task
+        await task.value
+        booting = nil
+    }
+
+    private func openSavedDevice() async {
         status = .loading
         Keychain.prepareForTests()
         guard let stored = Keychain.load() else {

@@ -16,6 +16,7 @@ struct ConversationHeader: ToolbarContent {
     let showAppearance: () -> Void
     /// Opens this room's wallpaper and bubble colour.
     let showWallpaper: () -> Void
+    let search: () -> Void
 
     var body: some ToolbarContent {
         #if os(macOS)
@@ -68,6 +69,8 @@ struct ConversationHeader: ToolbarContent {
                 }
                 Button("Invite with a link", systemImage: "link.badge.plus", action: invite)
                     .accessibilityIdentifier("invite-link")
+                Button("Search", systemImage: "magnifyingglass", action: search)
+                    .accessibilityIdentifier("room-search")
                 Button("Appearance", systemImage: "paintpalette", action: showAppearance)
                 Button("Wallpaper and colour", systemImage: "photo.artframe", action: showWallpaper)
                     .accessibilityIdentifier("room-wallpaper")

@@ -1,7 +1,7 @@
 import Foundation
 
-/// The line under a room's name in the list: the draft the person left there, else the newest
-/// message with who wrote it, else how many members the room has.
+/// The line under a room's name in the list: Locked for a locked room, the draft the person left
+/// there, else the newest message with who wrote it, else how many members the room has.
 struct RoomPreview: Equatable {
     /// "Draft:", "You:" or the author's first name, set apart from the text.
     let lead: String?
@@ -10,6 +10,8 @@ struct RoomPreview: Equatable {
     let draft: Bool
 
     static func of(_ room: RoomInfo) -> RoomPreview {
+        // A locked room shows nothing of what it holds until it is opened.
+        if room.locked { return RoomPreview(lead: nil, text: String(localized: "Locked"), draft: false) }
         if let draft = room.draft, !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             return RoomPreview(lead: String(localized: "Draft:"), text: oneLine(draft), draft: true)
         }

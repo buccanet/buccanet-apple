@@ -69,6 +69,7 @@ targets:
         NSCameraUsageDescription: Buccanet uses the camera to scan a friend's code, which adds them as a contact, and to take photos and videos you send.
         NSMicrophoneUsageDescription: Buccanet uses the microphone to record the voice messages you send.
         NSPhotoLibraryAddUsageDescription: Buccanet saves the photos and videos you choose to your library.
+        NSFaceIDUsageDescription: Buccanet uses Face ID to open the chats you lock.
         BuccanetRelayURL: $(BUCCANET_RELAY_URL)
         BuccanetPushEnvironment: $(APS_ENVIRONMENT)
         NSAppTransportSecurity:

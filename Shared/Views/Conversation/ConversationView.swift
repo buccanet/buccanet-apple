@@ -13,6 +13,7 @@ struct ConversationView: View {
     @State private var timeline: Timeline?
     @State private var sheet: Sheet?
     @State private var inviting = false
+    @State private var searching = false
     /// The pending hand over of the draft to the core, put off while the person types.
     @State private var draftSaver: Task<Void, Never>?
     /// The last send, which the next one waits for, so rapid sends keep their order.
@@ -63,6 +64,9 @@ struct ConversationView: View {
             } else {
                 ConversationTitle(title: title, subtitle: subtitle)
             }
+            if searching, let timeline {
+                RoomSearchBar(room: room, timeline: timeline) { searching = false }
+            }
             conversation
             Composer(
                 draft: $draft, prompt: prompt, roomId: room.roomId, replyTo: nil,
@@ -82,12 +86,14 @@ struct ConversationView: View {
                 room: room, title: title, subtitle: subtitle, theme: theme,
                 showPeople: { sheet = .people }, invite: createInvite,
                 addPeople: room.peer == nil ? { sheet = .addPeople } : nil, showAppearance: { sheet = .appearance },
-                showWallpaper: { sheet = .wallpaper }
+                showWallpaper: { sheet = .wallpaper },
+                search: { searching = true }
             )
         }
         // The notice shows on the sheet over the conversation, so it shows once.
         .environment(\.noticeCovered, covered || sheet != nil)
         .sheet(item: $sheet) { sheetView($0).themed() }
+        .focusedSceneValue(\.findInRoom) { searching = true }
         .task { await open() }
         .task(id: ReadPoint(timeline)) { await markRead() }
         .onChange(of: draft) { draftChanged() }
@@ -202,13 +208,16 @@ struct ConversationView: View {
     }
 
     /// Reads the conversation, then moves to the message a quote, a star or a search asked for.
+    /// The jump happens before the list shows, so the list opens at the message.
     private func open() async {
-        timeline = await session.openTimeline(room)
-        guard let target = session.jumpTarget, target.roomId == room.roomId else { return }
-        session.jumpTarget = nil
-        if await timeline?.jump(to: target.messageId) == false {
-            session.notice = String(localized: "This message is no longer on this device.")
+        let opened = await session.openTimeline(room)
+        if let target = session.jumpTarget, target.roomId == room.roomId {
+            session.jumpTarget = nil
+            if await opened?.jump(to: target.messageId) == false {
+                session.notice = String(localized: "This message is no longer on this device.")
+            }
         }
+        timeline = opened
     }
 
     private func markRead() async {

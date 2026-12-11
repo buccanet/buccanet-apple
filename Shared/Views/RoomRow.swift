@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A room in the list: its face, its name, the newest line or the draft and when the room was
-/// last active, and the unread count. `now` moves at midnight so the times follow the days.
+/// last active, the marks of its state, and the unread count or the dot of a room marked unread. `now` moves at midnight so the times follow the days.
 struct RoomRow: View {
     @Environment(Session.self) private var session
     @Environment(\.theme) private var theme
@@ -31,7 +31,12 @@ struct RoomRow: View {
                 HStack(alignment: .top, spacing: Space.sm) {
                     PreviewLine(preview: RoomPreview.of(room))
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    if unread > 0 { UnreadBadge(count: unread) }
+                    RoomMarks(room: room)
+                    if unread > 0 {
+                        UnreadBadge(count: unread)
+                    } else if room.markedUnread {
+                        MarkedUnreadDot()
+                    }
                 }
             }
         }
@@ -69,6 +74,38 @@ private struct PreviewLine: View {
             .font(theme.level(.secondary))
             .lineLimit(2)
             .accessibilityIdentifier(preview.draft ? "room-draft" : "room-preview")
+    }
+}
+
+/// The quiet marks of a room's state beside its preview: notifications turned down, locked, pinned.
+private struct RoomMarks: View {
+    @Environment(\.theme) private var theme
+    let room: RoomInfo
+
+    var body: some View {
+        HStack(spacing: Space.xs) {
+            if let muted = NotificationLevels.symbol(room.notifications) {
+                Image(systemName: muted).accessibilityLabel(NotificationLevels.label(room.notifications)).accessibilityIdentifier("room-muted")
+            }
+            if room.locked { Image(systemName: "lock.fill").accessibilityLabel("Locked") }
+            if room.pinnedAtMs != nil { Image(systemName: "pin.fill").accessibilityLabel("Pinned").accessibilityIdentifier("room-pinned") }
+        }
+        .font(theme.level(.meta))
+        .foregroundStyle(theme.palette.muted)
+    }
+}
+
+/// A room the person marked unread to come back to it: a dot where the count would stand.
+private struct MarkedUnreadDot: View {
+    @Environment(\.theme) private var theme
+
+    var body: some View {
+        Circle()
+            .fill(theme.palette.action)
+            .frame(width: Space.md, height: Space.md)
+            .padding(.top, Space.xs)
+            .accessibilityLabel("Marked as unread")
+            .accessibilityIdentifier("marked-unread")
     }
 }
 

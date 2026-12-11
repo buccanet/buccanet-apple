@@ -6,18 +6,11 @@ struct RoomNotificationsSection: View {
     let roomId: String
     @State private var error: String?
 
-    private static let levels: [(NotificationLevel, String)] = [
-        (.every, String(localized: "Every message")),
-        (.tenMinutes, String(localized: "At most one every 10 minutes")),
-        (.hourly, String(localized: "At most one an hour")),
-        (.off, String(localized: "Off")),
-    ]
-
     var body: some View {
         let current = session.rooms.first { $0.roomId == roomId }?.notifications ?? .every
         Section {
-            ForEach(Self.levels, id: \.1) { level, label in
-                LevelRow(label: label, selected: level == current) { choose(level) }
+            ForEach(NotificationLevels.all, id: \.self) { level in
+                LevelRow(label: NotificationLevels.label(level), selected: level == current) { choose(level) }
             }
             if let error { ErrorText(error) }
         } header: {
