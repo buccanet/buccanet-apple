@@ -1,0 +1,97 @@
+import XCTest
+@testable import BuccanetMac
+
+/// The rules of a conversation and of the room list that hold without a relay: the outbox swapped
+/// in place, ticks that only move up, runs and the unread separator, previews and drafts, links,
+/// and the room list's times.
+final class MessagesTests: XCTestCase {
+    private func message(_ seq: UInt64, id: String? = nil, own: Bool = false, from device: String = "eve-phone",
+                         delivery: Delivery? = nil, text: String = "hi", at: String = "2026-12-06T10:00:00.000Z") -> ChatMessage {
+        ChatMessage(
+            roomId: "r", id: id ?? "m\(seq)", seq: seq, senderDeviceId: own ? "my-mac" : device, authorName: own ? "Ilan" : "Eve Adams",
+            authorKind: .human, text: text, at: at, own: own, shared: false, mentions: [], unreadable: false,
+            delivery: delivery ?? (own ? .sent : nil), failure: nil
+        )
+    }
+
+    private func room(peer: String? = nil, last: ChatMessage? = nil, draft: String? = nil) -> RoomInfo {
+        RoomInfo(
+            roomId: "r", title: "Crew", policy: defaultRoomPolicy(), members: [], admin: true, lastSeq: 9,
+            rules: nil, rulesVersion: 0, readSeq: 0, unread: 0, peer: peer, devices: false, notifications: .every,
+            lastActivityMs: 0, lastMessage: last, draft: draft
+        )
+    }
+
+    func testAQueuedTextIsSwappedInPlaceOnceSent() {
+        var entries = TimelineEntries()
+        entries.prepend([message(1), message(2)])
+        entries.apply(outgoing: message(0, id: "out", own: true, delivery: .pending))
+        entries.apply(outgoing: message(0, id: "out2", own: true, delivery: .pending))
+        XCTAssertEqual(entries.all.map(\.id), ["m1", "m2", "out", "out2"])
+        entries.apply(outgoing: message(3, id: "out", own: true, delivery: .sent))
+        XCTAssertEqual(entries.all.map(\.id), ["m1", "m2", "out", "out2"], "the sent text keeps its place before the one still waiting")
+        XCTAssertEqual(entries.all.map(\.seq), [1, 2, 3, 0])
+        entries.apply(outgoing: message(0, id: "out2", own: true, delivery: .failed))
+        XCTAssertEqual(entries.outbox.first?.delivery, .failed)
+        entries.discard("out2")
+        XCTAssertEqual(entries.all.map(\.id), ["m1", "m2", "out"])
+    }
+
+    func testATextTheRelayTookBeforeTheQueueReturnedShowsOnce() {
+        var entries = TimelineEntries()
+        entries.apply(outgoing: message(4, id: "fast", own: true, delivery: .sent))
+        entries.apply(outgoing: message(0, id: "fast", own: true, delivery: .pending))
+        XCTAssertEqual(entries.all.map(\.id), ["fast"])
+        XCTAssertEqual(entries.all.first?.delivery, .sent)
+    }
+
+    func testAReceivedMessageTakesItsPlaceOnce() {
+        var entries = TimelineEntries()
+        entries.prepend([message(1), message(3)])
+        XCTAssertTrue(entries.insert(message(2)))
+        XCTAssertFalse(entries.insert(message(2)), "a message the network repeats shows once")
+        XCTAssertEqual(entries.all.map(\.seq), [1, 2, 3])
+    }
+
+    func testTicksOnlyMoveUp() {
+        var entries = TimelineEntries()
+        entries.prepend([message(1, own: true), message(2, own: true), message(3, own: true), message(4)])
+        entries.apply(deliveredSeq: 2, readSeq: 1)
+        XCTAssertEqual(entries.all.map(\.delivery), [.read, .delivered, .sent, nil])
+        entries.apply(deliveredSeq: 1, readSeq: 0)
+        XCTAssertEqual(entries.all.map(\.delivery), [.read, .delivered, .sent, nil], "a late delivery takes no tick back")
+    }
+
+    func testRunsBreakAtTheUnreadSeparator() {
+        let rows = ConversationModel.rows([message(1), message(2), message(3), message(4, own: true)], unreadFrom: "m3")
+        XCTAssertEqual(rows.map(\.firstInRun), [true, false, true, true])
+        XCTAssertEqual(rows.map(\.unreadStart), [false, false, true, false])
+        XCTAssertEqual(rows.compactMap(\.day).count, 1, "one day separator for one day")
+    }
+
+    func testPreviewNamesTheAuthorAndShowsTheDraft() {
+        XCTAssertEqual(RoomPreview.of(room(last: message(1))).lead, "Eve:")
+        XCTAssertNil(RoomPreview.of(room(peer: "eve", last: message(1))).lead, "a direct chat needs no name")
+        XCTAssertEqual(RoomPreview.of(room(last: message(1, own: true))).lead, "You:")
+        let drafted = RoomPreview.of(room(last: message(1), draft: "line one\nline two"))
+        XCTAssertEqual(drafted, RoomPreview(lead: "Draft:", text: "line one line two", draft: true))
+        XCTAssertFalse(RoomPreview.of(room(last: message(1), draft: "  \n")).draft, "a blank draft is no draft")
+    }
+
+    func testLinksLeaveSentencePunctuationOut() {
+        let text = "See https://buccanet.com/docs. Mail ada@example.com, or (https://en.wikipedia.org/wiki/Ada_(language))!"
+        let links = MessageLinks.links(in: text).map { String(text[$0.0]) }
+        XCTAssertEqual(links, ["https://buccanet.com/docs", "ada@example.com", "https://en.wikipedia.org/wiki/Ada_(language)"])
+        XCTAssertEqual(MessageLinks.links(in: text)[1].1.scheme, "mailto")
+    }
+
+    func testListTimesFollowTheDay() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try XCTUnwrap(TimeZone(identifier: "UTC"))
+        let now = try XCTUnwrap(MessageTime.date("2026-12-11T09:00:00Z"))
+        let lateYesterday = try XCTUnwrap(MessageTime.date("2026-12-10T23:30:00Z"))
+        XCTAssertEqual(MessageTime.listTime(lateYesterday, twentyFour: true, now: now, calendar: calendar), "Yesterday")
+        let afterMidnight = try XCTUnwrap(MessageTime.date("2026-12-12T00:05:00Z"))
+        XCTAssertNotEqual(MessageTime.listTime(lateYesterday, twentyFour: true, now: afterMidnight, calendar: calendar), "Yesterday")
+    }
+}

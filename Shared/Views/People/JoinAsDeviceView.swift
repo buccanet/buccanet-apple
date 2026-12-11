@@ -20,13 +20,13 @@ struct JoinAsDeviceView: View {
                         .accessibilityIdentifier("device-code")
                     if session.devices.count > 1 {
                         Text("This device is now one of your devices, with your contacts and direct chats.")
-                            .font(theme.font(.body))
+                            .font(theme.level(.body))
                             .accessibilityIdentifier("device-joined")
                         ActionButton(title: "Open your chats", wide: true, action: close)
                             .accessibilityIdentifier("device-done")
                     } else {
                         Text("Your other device shows the same code. Let this one in there, and keep this app open.")
-                            .font(theme.font(.body))
+                            .font(theme.level(.body))
                             .foregroundStyle(theme.palette.muted)
                     }
                 }

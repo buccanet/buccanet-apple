@@ -44,7 +44,7 @@ struct ContactsView: View {
         #else
         NavigationLink { AddFriendView { dismiss() } } label: {
             Label("Add a friend", systemImage: "person.badge.plus")
-                .font(theme.font(.body, .semibold))
+                .font(theme.level(.body, .semibold))
                 .foregroundStyle(theme.palette.tint)
         }
         .accessibilityIdentifier("add-friend")
@@ -55,7 +55,7 @@ struct ContactsView: View {
         Section {
             if session.contacts.isEmpty {
                 Text("No contacts yet. Add a friend here, or add someone from People in a room.")
-                    .font(theme.font(.body)).foregroundStyle(theme.palette.muted)
+                    .font(theme.level(.body)).foregroundStyle(theme.palette.muted)
             }
             ForEach(session.contacts, id: \.personId) { contact in
                 ContactRow(
@@ -116,17 +116,17 @@ private struct ContactRow: View {
     let report: () -> Void
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Space.md) {
             Avatar(face: Face(contact), size: 40)
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 6) {
-                    Text(contact.name).font(theme.font(.body, .semibold)).foregroundStyle(theme.palette.ink).lineLimit(1)
+            VStack(alignment: .leading, spacing: Space.xs / 2) {
+                HStack(spacing: Space.sm) {
+                    Text(contact.name).font(theme.level(.body, .semibold)).foregroundStyle(theme.palette.ink).lineLimit(1)
                     if contact.kind == .agent { AiLabel() }
                 }
-                Text(contact.devices.count == 1 ? "1 device" : "\(contact.devices.count) devices")
-                    .font(theme.font(.subheadline)).foregroundStyle(theme.palette.muted)
+                Text("\(contact.devices.count) devices")
+                    .font(theme.level(.secondary)).foregroundStyle(theme.palette.muted)
             }
-            Spacer(minLength: 8)
+            Spacer(minLength: Space.sm)
             ActionButton(title: "Message", action: message)
                 .fixedSize()
                 .accessibilityIdentifier("message-contact")
@@ -135,7 +135,7 @@ private struct ContactRow: View {
             PersonMenu(identifier: "contact-actions") { actions }
             #endif
         }
-        .padding(.vertical, 2)
+        .padding(.vertical, Space.xs / 2)
         .swipeActions {
             Button("Remove", role: .destructive, action: remove).accessibilityIdentifier("remove-contact")
             Button("Block", systemImage: "hand.raised", action: block).tint(theme.palette.outline).accessibilityIdentifier("swipe-block")

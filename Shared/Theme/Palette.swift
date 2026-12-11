@@ -26,6 +26,8 @@ struct Palette {
     let onAction: Color
     /// The time and ticks inside my bubble.
     let ownMeta: Color
+    /// The two ticks of a message every other member read, in the accent blue that reads on my bubble.
+    let readTick: Color
     let theirBubble: Color
     /// Quiet controls: Not now, the invite button and the composer's field.
     let quietFill: Color
@@ -73,6 +75,7 @@ extension Palette {
         action: Green.fresh,
         onAction: Green.ink,
         ownMeta: Green.meta,
+        readTick: Color(hex: 0x0B4AB0),
         theirBubble: Color(hex: 0xF0F0EE),
         quietFill: Color(hex: 0xECECEA),
         agentBubble: Color(hex: 0xDCEBFF),
@@ -114,6 +117,7 @@ extension Palette {
         action: Green.fresh,
         onAction: Green.ink,
         ownMeta: Green.meta,
+        readTick: Color(hex: 0x0B4AB0),
         theirBubble: Color(hex: 0x332D2B),
         quietFill: Color(hex: 0x38332F),
         agentBubble: Color(hex: 0x22324A),
@@ -156,6 +160,7 @@ extension Palette {
         action: Color(hex: 0x9BD20F),
         onAction: Color(hex: 0x0A0C0A),
         ownMeta: Color(hex: 0x8F988B),
+        readTick: Color(hex: 0x6FA8FF),
         theirBubble: Color(hex: 0x0A0C0A),
         quietFill: Color(hex: 0x131713),
         agentBubble: Color(hex: 0x0E2226),

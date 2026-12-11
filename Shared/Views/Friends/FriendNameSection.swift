@@ -15,7 +15,7 @@ struct FriendNameSection: View {
                 LiveName(name: handle.name, expiry: expiry, busy: busy, renew: create)
             } else {
                 Text("Get a name such as @funnyMonkey to say aloud or send. It adds you once, within 10 minutes.")
-                    .font(theme.font(.subheadline))
+                    .font(theme.level(.secondary))
                     .foregroundStyle(theme.palette.muted)
                 Button(action: create) { RowLabel("Share my name", systemImage: "at", busy: busy) }
                     .rowButton()
@@ -56,7 +56,7 @@ private struct LiveName: View {
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
             let left = FriendNames.timeLeft(until: expiry, now: context.date)
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: Space.sm) {
                 Text(name)
                     .font(Theme.mono(.largeTitle, .bold))
                     .foregroundStyle(left == nil ? theme.palette.muted : theme.palette.ink)
@@ -66,21 +66,21 @@ private struct LiveName: View {
                     .accessibilityIdentifier("friend-name")
                 if let left { live(left) } else { expired }
             }
-            .padding(.vertical, 6)
+            .padding(.vertical, Space.sm)
         }
     }
 
     @ViewBuilder
     private func live(_ left: String) -> some View {
         Text("Expires in \(left)")
-            .font(theme.font(.subheadline, .semibold))
+            .font(theme.level(.secondary, .semibold))
             .monospacedDigit()
             .foregroundStyle(theme.palette.ink)
             .accessibilityIdentifier("friend-name-countdown")
         Text("It works once, for 10 minutes. The first person who enters it adds you as a contact.")
-            .font(theme.font(.subheadline))
+            .font(theme.level(.secondary))
             .foregroundStyle(theme.palette.muted)
-        HStack(spacing: 20) {
+        HStack(spacing: Space.xl) {
             Button { copy() } label: { RowLabel(copied ? "Copied" : "Copy", systemImage: "doc.on.doc") }
                 .sharedRowButton()
                 .accessibilityIdentifier("copy-friend-name")
@@ -98,7 +98,7 @@ private struct LiveName: View {
     @ViewBuilder
     private var expired: some View {
         Text("This name expired. A new one works for another 10 minutes.")
-            .font(theme.font(.subheadline))
+            .font(theme.level(.secondary))
             .foregroundStyle(theme.palette.muted)
         Button(action: renew) { RowLabel("New name", systemImage: "arrow.clockwise", busy: busy) }
             .sharedRowButton()

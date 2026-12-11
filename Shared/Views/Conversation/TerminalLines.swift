@@ -9,64 +9,52 @@ private func ink(_ palette: Palette, own: Bool, kind: DeviceKind) -> Color {
 }
 
 /// A message in the Terminal preset: a timed line, the handle on the first line of a run, no bubble.
+/// The person's own lines end their handle with how far the text got; a failed one offers Retry
+/// and Discard beside it.
 struct TerminalMessage: View {
     @Environment(\.theme) private var theme
     let row: MessageRow
-    let readUpTo: UInt64
     let myName: String
+    let actions: MessageActions
 
     var body: some View {
         let message = row.message
         let color = ink(theme.palette, own: message.own, kind: message.authorKind)
-        TimedLine(time: message.shared ? "shared" : MessageTime.clock(message.at, twentyFour: true)) {
-            if row.firstInRun {
-                HandleLine(name: message.own ? myName : message.authorName, kind: message.authorKind, ink: color, status: status)
+        HStack(alignment: .top, spacing: 0) {
+            TimedLine(time: messageTime(message, twentyFour: true)) {
+                if row.firstInRun {
+                    HandleLine(name: message.own ? myName : message.authorName, kind: message.authorKind, ink: color, delivery: message.delivery)
+                }
+                Text(lineText(message))
+                    .font(theme.level(.body))
+                    .italic(message.unreadable)
+                    .foregroundStyle(message.unreadable ? theme.palette.muted : color)
+                    .tint(color)
+                    .textSelection(.enabled)
             }
-            Text(message.text)
-                .font(theme.font(.body))
-                .italic(message.unreadable)
-                .foregroundStyle(message.unreadable ? theme.palette.muted : color)
-                .textSelection(.enabled)
+            if message.delivery == .failed { FailedMarker(message: message, actions: actions) }
         }
-        .padding(.top, row.firstInRun ? 14 : 4)
+        .padding(.top, row.firstInRun ? Space.md : Space.xs)
     }
 
-    private var status: String? {
-        guard row.message.own else { return nil }
-        return row.message.seq <= readUpTo ? "read" : "sent"
-    }
-}
-
-/// A text the relay has not taken yet.
-struct TerminalSending: View {
-    @Environment(\.theme) private var theme
-    let text: String
-    let myName: String
-
-    var body: some View {
-        TimedLine(time: "··:··") {
-            HandleLine(name: myName, kind: .human, ink: theme.palette.action, status: "sending")
-            Text(text).font(theme.font(.body)).foregroundStyle(theme.palette.action)
+    /// The text with its links; a line of mine under the first of its run ends with its own status.
+    private func lineText(_ message: ChatMessage) -> AttributedString {
+        var text = message.unreadable ? AttributedString(message.text) : MessageLinks.attributed(message.text)
+        if !row.firstInRun, let delivery = message.delivery {
+            var tail = AttributedString("  " + delivery.label.lowercased())
+            tail.foregroundColor = statusInk(delivery, theme.palette)
+            text += tail
         }
-        .padding(.top, 14)
+        return text
     }
 }
 
-/// An agent at work or someone typing, as a running command: the step after ▶, then a block cursor.
-struct TerminalLiveLine: View {
-    @Environment(\.theme) private var theme
-    let member: LiveMember
-
-    var body: some View {
-        let color = ink(theme.palette, own: false, kind: member.kind)
-        TimedLine(time: "") {
-            HandleLine(name: member.name, kind: member.kind, ink: color, status: nil)
-            // The cursor is a full block, one cell of the monospace face, so it ends the last line of a long step.
-            Text("▶ \(member.command)█").font(theme.font(.body)).foregroundStyle(color)
-        }
-        .padding(.top, 14)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(member.spoken)
+/// The colour of a status after a handle or a line: the accent once read, the error once failed.
+private func statusInk(_ delivery: Delivery, _ palette: Palette) -> Color {
+    switch delivery {
+    case .read: palette.readTick
+    case .failed: palette.error
+    default: palette.muted
     }
 }
 
@@ -78,13 +66,13 @@ private struct TimedLine<Content: View>: View {
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
             Text(time)
-                .font(theme.font(.footnote))
+                .font(theme.level(.meta))
                 .foregroundStyle(theme.palette.muted)
                 .frame(width: timeColumn, alignment: .leading)
-                .padding(.top, 2)
+                .padding(.top, Space.xs / 2)
             Rectangle().fill(theme.palette.separator).frame(width: 1)
-            VStack(alignment: .leading, spacing: 2) { content }
-                .padding(.leading, 12)
+            VStack(alignment: .leading, spacing: Space.xs / 2) { content }
+                .padding(.leading, Space.md)
             Spacer(minLength: 0)
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -96,18 +84,18 @@ private struct HandleLine: View {
     let name: String
     let kind: DeviceKind
     let ink: Color
-    let status: String?
+    let delivery: Delivery?
 
     var body: some View {
         var handle = AttributedString(ConversationModel.handle(name))
-        handle.font = theme.font(.body, .bold)
+        handle.font = theme.level(.body, .bold)
         var line = handle
         if kind == .agent { line += AttributedString(" [ai]") }
-        if let status {
-            var tail = AttributedString("  \(status)")
-            tail.foregroundColor = theme.palette.muted
+        if let delivery {
+            var tail = AttributedString("  " + delivery.label.lowercased())
+            tail.foregroundColor = statusInk(delivery, theme.palette)
             line += tail
         }
-        return Text(line).font(theme.font(.body)).foregroundStyle(ink)
+        return Text(line).font(theme.level(.body)).foregroundStyle(ink)
     }
 }

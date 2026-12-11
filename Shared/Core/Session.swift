@@ -19,8 +19,8 @@ final class Session {
     /// The id of this device's profile photo, which the person's other devices share.
     var myPhoto: String?
     let photos = PhotoStore()
+    /// The rooms, most recently active first as the core orders them.
     var rooms: [RoomInfo] = []
-    var messages: [String: [ChatMessage]] = [:]
     var pending: [PendingJoin] = []
     /// The person's contacts, the persons it blocked, its devices, and the invitations waiting for an answer.
     var contacts: [Contact] = []
@@ -33,7 +33,9 @@ final class Session {
     var selectedRoom: String? {
         didSet { clearSeenRoom() }
     }
+    /// True while the stream to the relay is open.
     var live = false
+    let network = NetworkWatch()
     /// True while a window of the app is in front; a message for the room on screen then needs no alert.
     var active = true {
         didSet { clearSeenRoom() }
@@ -59,6 +61,8 @@ final class Session {
     private var host: Host?
     private var follower: Task<Void, Never>?
     @ObservationIgnored private(set) var alerts: Alerts?
+    /// The conversations on screen, by room, which the core's events keep current.
+    @ObservationIgnored var timelines: [String: Timeline] = [:]
 
     /// Set per build configuration in project.yml: the local relay in Debug, production in Release.
     var relayURL: String {
@@ -76,7 +80,7 @@ final class Session {
             return
         }
         do {
-            await begin(try BuccanetClient.restore(state: stored, host: newHost()))
+            await start(try BuccanetClient.restore(state: stored, host: newHost()))
         } catch {
             status = .failed(ErrorWording.message(for: error))
         }
@@ -84,7 +88,7 @@ final class Session {
 
     /// Registers the device; a registration failure stays with the caller, the onboarding view.
     func createDevice(name: String) async throws {
-        await begin(try await BuccanetClient.register(relayUrl: relayURL, name: name, kind: .human, host: newHost()))
+        await start(try await BuccanetClient.register(relayUrl: relayURL, name: name, kind: .human, host: newHost()))
     }
 
     private func newHost() -> Host {
@@ -93,30 +97,15 @@ final class Session {
         return host
     }
 
-    /// The onboarding view is gone once the status is ready, so a startup failure after that
-    /// becomes the session's failed state instead of an error nobody sees.
-    private func begin(_ client: BuccanetClient) async {
-        do {
-            try await start(client)
-        } catch let BuccanetError.Failed(_, code) where code == Self.deviceUnknown {
-            forget()
-        } catch {
-            status = .failed(ErrorWording.message(for: error))
-        }
-    }
-
-    /// The relay's code for a device it no longer knows, such as one a fresh relay never saw.
-    private static let deviceUnknown = "device_unknown"
-
-    /// Only the relay's device_unknown means the device is gone: its blob moves to an archive in
+    /// Only the relay's device_unknown, which the stream reports, means the device is gone: its blob moves to an archive in
     /// the Keychain, no later save writes it back, and onboarding offers a new device.
     private func forget() {
         close()
         do {
             try Keychain.archive()
-            forgotten = "The relay no longer knows this device. Its keys are set aside in the Keychain, and you can create a new device."
+            forgotten = String(localized: "The relay no longer knows this device. Its keys are set aside in the Keychain, and you can create a new device.")
         } catch {
-            forgotten = "The relay no longer knows this device, and its keys could not be set aside in the Keychain."
+            forgotten = String(localized: "The relay no longer knows this device, and its keys could not be set aside in the Keychain.")
         }
         status = .needsDevice
     }
@@ -132,9 +121,9 @@ final class Session {
         status = .needsDevice
         do {
             try Keychain.eraseAll()
-            notice = "This device is deleted."
+            notice = String(localized: "This device is deleted.")
         } catch {
-            notice = "This device is deleted, and the Keychain kept its keys: \(error.localizedDescription)"
+            notice = String(localized: "This device is deleted, and the Keychain kept its keys: \(error.localizedDescription)")
         }
     }
 
@@ -148,7 +137,8 @@ final class Session {
         photos.reset()
         hiddenJoinCards = []
         rooms = []
-        messages = [:]
+        timelines = [:]
+        live = false
         pending = []
         activity = [:]
         contacts = []
@@ -158,41 +148,32 @@ final class Session {
         selectedRoom = nil
     }
 
-    private func start(_ client: BuccanetClient) async throws {
+    /// Shows what the device saved at once, then follows the relay: the open stream syncs first
+    /// and reconnects by itself, so a relay out of reach leaves the app usable and catching up.
+    private func start(_ client: BuccanetClient) async {
         self.client = client
         me = (client.deviceId(), client.name())
         forgotten = nil
-        status = .ready
         if alerts == nil { alerts = Alerts(session: self) }
         photos.source = { await client.photo(id: $0) }
-        try await client.sync()
         await refreshRooms()
+        activity = Dictionary(uniqueKeysWithValues: rooms.map { ($0.roomId, client.activity(roomId: $0.roomId)) })
+        status = .ready
         await refreshMyPhoto()
-        await loadAll(client)
         await refreshPeople()
         follower = Task.detached { await client.run() }
         if await alerts?.requestPermission() == true { registerForPushes() }
     }
 
-    /// Reads every room's messages and every admin room's waiting requests at once, so a slow
-    /// network costs one round trip instead of one per room.
-    private func loadAll(_ client: BuccanetClient) async {
+    /// Once the stream is open the device caught up: the rooms and each admin room's waiting
+    /// requests are read again, all rooms at once, so a slow network costs one round trip.
+    private func caughtUp() async {
+        guard let client else { return }
+        await refreshRooms()
         // The devices room stays out of the list, and a device waiting there shows in Devices.
         let adminRooms = await client.rooms().filter(\.admin).map(\.roomId)
-        let roomIds = rooms.map(\.roomId)
-        let (history, requests) = await (Self.messages(client, roomIds), Self.requests(client, adminRooms))
-        messages.merge(history) { _, loaded in loaded }
-        pending = requests
-        activity = Dictionary(uniqueKeysWithValues: roomIds.map { ($0, client.activity(roomId: $0)) })
-    }
-
-    private nonisolated static func messages(_ client: BuccanetClient, _ roomIds: [String]) async -> [String: [ChatMessage]] {
-        await withTaskGroup(of: (String, [ChatMessage]).self) { group in
-            for roomId in roomIds {
-                group.addTask { (roomId, (try? await client.messages(roomId: roomId, afterSeq: 0)) ?? []) }
-            }
-            return await group.reduce(into: [:]) { $0[$1.0] = $1.1 }
-        }
+        pending = await Self.requests(client, adminRooms)
+        await refreshPeople()
     }
 
     private nonisolated static func requests(_ client: BuccanetClient, _ roomIds: [String]) async -> [PendingJoin] {
@@ -207,18 +188,7 @@ final class Session {
     func refreshRooms() async {
         guard let client else { return }
         // The person's devices room links its devices; it holds no conversation.
-        rooms = await client.rooms().filter { !$0.devices }.sorted { $0.lastSeq > $1.lastSeq }
-    }
-
-    func refreshMessages(_ roomId: String) async {
-        guard let client else { return }
-        messages[roomId] = (try? await client.messages(roomId: roomId, afterSeq: 0)) ?? []
-    }
-
-    func send(_ text: String, to roomId: String) async throws {
-        guard let client else { return }
-        _ = try await client.sendText(roomId: roomId, text: text)
-        await refreshMessages(roomId)
+        rooms = await client.rooms().filter { !$0.devices }
     }
 
     func createRoom(title: String, approval: Bool, maxMembers: UInt32) async throws -> RoomInfo? {
@@ -239,7 +209,7 @@ final class Session {
     func join(link: String) async throws {
         guard let client else { return }
         _ = try await client.join(link: link)
-        notice = "Join requested. The room appears once an admin lets you in."
+        notice = String(localized: "Join requested. The room appears once an admin lets you in.")
     }
 
     func decide(_ request: PendingJoin, approve: Bool) async throws {
@@ -262,14 +232,14 @@ final class Session {
     /// The Keychain refused the device's state; its reason stays in the log.
     fileprivate func saveFailed(_ error: Error) {
         Logger(subsystem: "chat.buccanet", category: "keychain").error("saving state failed: \(error.localizedDescription)")
-        notice = "This device could not save its latest changes, so they may be lost when the app restarts."
+        notice = String(localized: "This device could not save its latest changes, so they may be lost when the app restarts.")
     }
 
     fileprivate func apply(_ event: ClientEvent) async {
         await alert(for: event)
         switch event {
-        case let .message(message):
-            await receive(message)
+        case .message, .outgoing, .delivery:
+            await applyMessages(event)
         case let .joinRequested(request):
             pending.removeAll { $0.requestId == request.requestId }
             pending.append(request)
@@ -280,14 +250,15 @@ final class Session {
         case .joinedRoom, .leftRoom:
             await refreshRooms()
         case let .historyImported(roomId, count, sharedBy):
-            await refreshMessages(roomId)
-            notice = "\(sharedBy) shared \(count) earlier \(count == 1 ? "message" : "messages")."
+            await reloadTimeline(roomId)
+            notice = String(localized: "\(sharedBy) shared \(count) earlier messages.")
         case .joinRejected:
-            notice = "Your request to join was declined."
+            notice = String(localized: "Your request to join was declined.")
         case let .joinClosed(_, requestId):
             closeJoin(requestId)
         case let .connection(isLive):
             live = isLive
+            if isLive { await caughtUp() }
         case .deviceUnknown:
             forget()
         case .contactsUpdated, .devicesUpdated, .invited:
@@ -298,15 +269,6 @@ final class Session {
             // The run loop reports a lost connection here; the live state already shows it.
             break
         }
-    }
-
-    private func receive(_ message: ChatMessage) async {
-        var list = messages[message.roomId] ?? []
-        if !list.contains(where: { $0.seq == message.seq }) {
-            list.append(message)
-            messages[message.roomId] = list.sorted { $0.seq < $1.seq }
-        }
-        await refreshRooms()
     }
 }
 

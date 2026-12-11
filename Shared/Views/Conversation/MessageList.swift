@@ -1,109 +1,124 @@
 import SwiftUI
 
-/// The conversation, newest at the bottom: the messages in runs under their day, then the texts
-/// still on their way, then the agents at work and the people typing.
+/// The conversation, newest at the bottom: the messages in runs under their day, the outbox after
+/// them. It opens at the first unread message when there is one and at the newest otherwise, reads
+/// older pages as the person nears the top, follows new messages only while the newest is in view,
+/// and offers a jump back down with a count of what came meanwhile.
 struct MessageList: View {
     @Environment(Session.self) private var session
     @Environment(\.theme) private var theme
     let room: RoomInfo
-    let outgoing: [Outgoing]
-    /// Opens the report of a message, which its context menu offers.
-    let report: (ReportTarget) -> Void
+    let timeline: Timeline
+    let actions: MessageActions
+    @State private var viewport: CGFloat = 0
 
-    private var messages: [ChatMessage] { session.messages[room.roomId] ?? [] }
+    private static let bottom = "bottom"
+    /// How close to the newest message still counts as reading it.
+    private static let bottomSlack: CGFloat = 80
 
     var body: some View {
-        let rows = ConversationModel.rows(messages)
-        let mine = session.myDevices(in: room)
-        let activity = session.activity[room.roomId] ?? []
-        let readUpTo = ConversationModel.readByOthers(activity, mine: mine)
-        let live = ConversationModel.liveMembers(room, activity, mine: mine)
-        if rows.isEmpty && outgoing.isEmpty && live.isEmpty {
+        let rows = ConversationModel.rows(timeline.messages, unreadFrom: timeline.unreadFrom)
+        if rows.isEmpty {
             EmptyConversation()
         } else {
             ScrollViewReader { proxy in
                 ScrollView {
-                    LazyVStack(spacing: 0) {
-                        ForEach(rows) { row in message(row, readUpTo: readUpTo).id(row.id) }
-                        ForEach(outgoing) { sending($0).id($0.id) }
-                        ForEach(live) { member in
-                            if theme.terminal { TerminalLiveLine(member: member) } else { EverydayLiveLine(member: member) }
+                    VStack(spacing: 0) {
+                        olderEdge
+                        LazyVStack(spacing: 0) {
+                            ForEach(rows) { line($0).id($0.id) }
                         }
-                        Color.clear.frame(height: 1).id(Self.bottom)
+                        newestEdge.id(Self.bottom)
                     }
-                    .padding(.horizontal, 12)
-                    .padding(.top, 4)
-                    .padding(.bottom, 10)
+                    .padding(.horizontal, Space.md)
+                    .padding(.bottom, Space.md)
                 }
                 .defaultScrollAnchor(.bottom)
-                .modifier(StaysAtBottom())
+                .modifier(KeepsReadingPoint(bottom: timeline.atBottom || timeline.nearOldest))
                 .scrollDismissesKeyboard(.interactively)
-                .task(id: room.roomId) {
-                    // Rows of a lazy stack take their height once drawn, so the jump waits one turn.
-                    await Task.yield()
-                    proxy.scrollTo(Self.bottom, anchor: .bottom)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { viewport = $0 }
+                .overlay(alignment: .bottomTrailing) {
+                    JumpToLatest(count: timeline.newWhileAway, visible: !timeline.atBottom) { scrollDown(proxy) }
                 }
-                .onChange(of: messages.last?.seq) { scrollDown(proxy) }
-                .onChange(of: outgoing.count) { scrollDown(proxy) }
-                .onChange(of: live.map(\.id)) { scrollDown(proxy) }
+                .task { await openAtUnread(proxy) }
+                // A page that leaves the oldest message within reach reads the one before it too.
+                .task(id: timeline.entries.oldestSeq) { if timeline.nearOldest { await timeline.loadOlder() } }
+                .onChange(of: rows.last?.id) { if timeline.atBottom { scrollDown(proxy) } }
+                .onChange(of: timeline.sentCount) { scrollDown(proxy) }
+                // A light tap confirms a send on the iPhone; the Mac has no such feedback.
+                .sensoryFeedback(.impact(weight: .light), trigger: timeline.sentCount)
             }
         }
     }
 
-    private static let bottom = "bottom"
+    /// Above the oldest message held: a spinner while the page before loads. Coming within a
+    /// screen of it reads that page.
+    private var olderEdge: some View {
+        let reach = viewport
+        return Group {
+            if timeline.moreBefore {
+                ProgressView().controlSize(.small).padding(Space.md)
+            }
+        }
+        .frame(maxWidth: .infinity, minHeight: 1)
+        .onGeometryChange(for: Bool.self) { $0.frame(in: .scrollView).minY > -reach } action: { near in
+            timeline.nearOldest = near
+            if near { Task { await timeline.loadOlder() } }
+        }
+    }
+
+    /// Under the newest message: whether it is in view decides whether new messages pull the
+    /// conversation down.
+    private var newestEdge: some View {
+        let limit = viewport + Self.bottomSlack
+        return Color.clear
+            .frame(height: 1)
+            .onGeometryChange(for: Bool.self) { $0.frame(in: .scrollView).minY <= limit } action: { inView in
+                if timeline.atBottom != inView { timeline.atBottom = inView }
+            }
+    }
 
     private func scrollDown(_ proxy: ScrollViewProxy) {
-        withAnimation { proxy.scrollTo(Self.bottom, anchor: .bottom) }
+        withAnimation(Motion.context) { proxy.scrollTo(Self.bottom, anchor: .bottom) }
+    }
+
+    /// The list opens at the bottom; with unread messages it moves to the first of them, once the
+    /// lazy rows above it have taken their heights.
+    private func openAtUnread(_ proxy: ScrollViewProxy) async {
+        await Task.yield()
+        if let unread = timeline.unreadFrom { proxy.scrollTo(unread, anchor: .top) }
+        await Task.yield()
+        timeline.settled = true
     }
 
     @ViewBuilder
-    private func message(_ row: MessageRow, readUpTo: UInt64) -> some View {
+    private func line(_ row: MessageRow) -> some View {
         VStack(spacing: 0) {
             if let day = row.day { DaySeparator(label: MessageTime.dayLabel(day)) }
+            if row.unreadStart { UnreadSeparator() }
             Group {
                 if theme.terminal {
-                    TerminalMessage(row: row, readUpTo: readUpTo, myName: session.me?.name ?? "me")
+                    TerminalMessage(row: row, myName: session.me?.name ?? "me", actions: actions)
                 } else {
-                    EverydayMessage(row: row, readUpTo: readUpTo, face: session.face(of: row.message, in: room))
+                    EverydayMessage(row: row, face: session.face(of: row.message, in: room), actions: actions)
                 }
             }
-            .modifier(ReportMenu(target: Reporting.target(row.message, in: room), report: report))
-        }
-    }
-
-    @ViewBuilder
-    private func sending(_ text: Outgoing) -> some View {
-        if theme.terminal {
-            TerminalSending(text: text.text, myName: session.me?.name ?? "me")
-        } else {
-            OwnBubble(text: text.text, time: "", delivery: .sending, lastInRun: true).padding(.top, 2)
+            .modifier(MessageMenu(message: row.message, report: Reporting.target(row.message, in: room), actions: actions))
         }
     }
 }
 
-/// Report message in the context menu of a message someone else wrote, as a long press on the
-/// iPhone or a secondary click on the Mac opens it.
-private struct ReportMenu: ViewModifier {
-    let target: ReportTarget?
-    let report: (ReportTarget) -> Void
+/// Where the list holds still when its content or viewport changes size. At the newest message it
+/// holds the bottom, so new messages, the keyboard or a join card keep the newest line in view.
+/// Near the oldest message it holds the bottom too, so an older page coming in above leaves the
+/// rows on screen where they are. Elsewhere in the history it holds the top, so a message arriving
+/// below moves nothing.
+private struct KeepsReadingPoint: ViewModifier {
+    let bottom: Bool
 
-    func body(content: Content) -> some View {
-        if let target {
-            content.contextMenu {
-                Button("Report message", systemImage: "exclamationmark.bubble") { report(target) }
-                    .accessibilityIdentifier("report-message-action")
-            }
-        } else {
-            content
-        }
-    }
-}
-
-/// Keeps the newest line in view while the viewport changes size, as when a join card comes or goes.
-private struct StaysAtBottom: ViewModifier {
     func body(content: Content) -> some View {
         if #available(iOS 18, macOS 15, *) {
-            content.defaultScrollAnchor(.bottom, for: .sizeChanges)
+            content.defaultScrollAnchor(bottom ? .bottom : .top, for: .sizeChanges)
         } else {
             content
         }
@@ -115,17 +130,34 @@ private struct DaySeparator: View {
     let label: String
 
     var body: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: Space.md) {
             Rectangle().fill(theme.palette.separator).frame(height: 1)
             Text(theme.terminal ? label.lowercased() : label)
-                .font(theme.font(.footnote, .semibold))
+                .font(theme.level(.meta, .semibold))
                 .foregroundStyle(theme.palette.muted)
                 .fixedSize()
                 .accessibilityAddTraits(.isHeader)
             Rectangle().fill(theme.palette.separator).frame(height: 1)
         }
-        .padding(.top, 18)
-        .padding(.bottom, 2)
+        .padding(.top, Space.lg)
+        .padding(.bottom, Space.xs)
+    }
+}
+
+/// Where the messages the person had not read start, as the room opened.
+private struct UnreadSeparator: View {
+    @Environment(\.theme) private var theme
+
+    var body: some View {
+        Text(theme.terminal ? String(localized: "unread messages") : String(localized: "Unread messages"))
+            .font(theme.level(.meta, .semibold))
+            .foregroundStyle(theme.palette.tint)
+            .padding(.vertical, Space.xs)
+            .frame(maxWidth: .infinity)
+            .background(theme.palette.quietFill, in: RoundedRectangle(cornerRadius: theme.terminal ? Radius.terminal : Radius.tail))
+            .padding(.top, Space.md)
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityIdentifier("unread-separator")
     }
 }
 
@@ -133,14 +165,14 @@ private struct EmptyConversation: View {
     @Environment(\.theme) private var theme
 
     var body: some View {
-        VStack(spacing: 8) {
-            Text("No messages yet").font(theme.font(.headline)).foregroundStyle(theme.palette.ink)
+        VStack(spacing: Space.sm) {
+            Text("No messages yet").font(theme.level(.heading)).foregroundStyle(theme.palette.ink)
             Text("Write the first one below. The + button makes an invite link for people and agents.")
-                .font(theme.font(.subheadline))
+                .font(theme.level(.secondary))
                 .foregroundStyle(theme.palette.muted)
         }
         .multilineTextAlignment(.center)
-        .padding(32)
+        .padding(Space.xxl)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }

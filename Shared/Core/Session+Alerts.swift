@@ -37,18 +37,18 @@ extension Session {
     }
 
     private func joinTitle(_ request: PendingJoin) -> String {
-        request.code == nil ? "\(request.name) asks to join" : "A device asks to join your devices"
+        request.code == nil ? String(localized: "\(request.name) asks to join") : String(localized: "A device asks to join your devices")
     }
 
     private func joinBody(_ request: PendingJoin) -> String {
-        if let code = request.code { return "\(request.name) shows the code \(code). Open Devices to let it in." }
-        let room = rooms.first { $0.roomId == request.roomId }.flatMap(displayName) ?? "your room"
-        return "Open \(room) to let them in or decline."
+        if let code = request.code { return String(localized: "\(request.name) shows the code \(code). Open Devices to let it in.") }
+        let room = rooms.first { $0.roomId == request.roomId }.flatMap(displayName) ?? String(localized: "your room")
+        return String(localized: "Open \(room) to let them in or decline.")
     }
 
     /// A direct chat is titled by the author alone; a room by its name and the author.
     private func roomTitle(_ roomId: String, author: String) -> String {
         guard let room = rooms.first(where: { $0.roomId == roomId }), room.peer == nil, let name = displayName(room) else { return author }
-        return "\(author) in \(name)"
+        return String(localized: "\(author) in \(name)")
     }
 }

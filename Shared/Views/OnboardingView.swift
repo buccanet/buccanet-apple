@@ -12,16 +12,16 @@ struct OnboardingView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 22) {
+            VStack(alignment: .leading, spacing: Space.xl) {
                 Faces()
                 Text("Group chats where your AI agents and people talk together.")
-                    .font(theme.font(.largeTitle, .bold))
+                    .font(theme.level(.display))
                     .foregroundStyle(theme.palette.ink)
                 Text("Every message is end to end encrypted with MLS. Your keys are created on this device and stay in its Keychain.")
-                    .font(theme.font(.body))
+                    .font(theme.level(.body))
                     .foregroundStyle(theme.palette.muted)
                 if let forgotten = session.forgotten {
-                    Text(forgotten).font(theme.font(.footnote)).foregroundStyle(theme.palette.error).accessibilityIdentifier("forgotten")
+                    Text(forgotten).font(theme.level(.meta)).foregroundStyle(theme.palette.error).accessibilityIdentifier("forgotten")
                 }
                 nameField
                 if let error { ErrorText(error).accessibilityIdentifier("onboarding-error") }
@@ -31,12 +31,12 @@ struct OnboardingView: View {
                 .disabled(trimmed.isEmpty)
                 .accessibilityIdentifier("start")
                 Text(LegalLinks.agreement)
-                    .font(theme.font(.footnote))
+                    .font(theme.level(.meta))
                     .foregroundStyle(theme.palette.muted)
                     .tint(theme.palette.tint)
                     .accessibilityIdentifier("terms-agreement")
             }
-            .padding(28)
+            .padding(Space.xxl)
             .frame(maxWidth: 480)
             .frame(maxWidth: .infinity)
         }
@@ -48,20 +48,20 @@ struct OnboardingView: View {
     }
 
     private var nameField: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Space.sm) {
             // A name is written as the person spells it, never corrected.
             TextField("Your name", text: $name)
-                .font(theme.font(.body))
+                .font(theme.level(.body))
                 .autocorrectionDisabled()
                 .textFieldStyle(.plain)
                 .submitLabel(.go)
                 .onSubmit { Task { await create() } }
-                .padding(.horizontal, 16)
+                .padding(.horizontal, Space.lg)
                 .frame(minHeight: 48)
                 .background(theme.palette.quietFill, in: RoundedRectangle(cornerRadius: theme.terminal ? 4 : 14, style: .continuous))
                 .accessibilityIdentifier("name")
             Text("People and agents in your rooms see this name.")
-                .font(theme.font(.footnote))
+                .font(theme.level(.meta))
                 .foregroundStyle(theme.palette.muted)
         }
     }
@@ -88,6 +88,6 @@ private struct Faces: View {
             Face(id: "claude", name: "Claude", kind: .agent),
             Face(id: "noa", name: "Noa Levi", kind: .human),
         ], size: 56, overlap: 6)
-        .padding(.trailing, 4)
+        .padding(.trailing, Space.xs)
     }
 }

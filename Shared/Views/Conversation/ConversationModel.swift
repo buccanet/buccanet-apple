@@ -1,21 +1,24 @@
 import Foundation
 
 /// One message as the conversation lays it out. A run is the messages one sender wrote in a row on
-/// one day; `day` is set on the message that opens a day.
+/// one day; `day` is set on the message that opens a day, `unreadStart` on the first one the
+/// person had not read when the room opened. Either starts a new run.
 struct MessageRow: Identifiable {
     let message: ChatMessage
     let firstInRun: Bool
     let lastInRun: Bool
     let day: Date?
+    var unreadStart = false
 
-    var id: UInt64 { message.seq }
+    var id: String { message.id }
 }
 
 enum ConversationModel {
-    static func rows(_ messages: [ChatMessage], calendar: Calendar = .current) -> [MessageRow] {
+    static func rows(_ messages: [ChatMessage], unreadFrom: String? = nil, calendar: Calendar = .current) -> [MessageRow] {
         let days = messages.map { MessageTime.day($0.at, calendar: calendar) }
+        let unread = unreadFrom.flatMap { id in messages.firstIndex { $0.id == id } }
         func sameRun(_ a: Int, _ b: Int) -> Bool {
-            days[a] == days[b] && messages[a].senderDeviceId == messages[b].senderDeviceId
+            days[a] == days[b] && b != unread && Self.author(messages[a]) == Self.author(messages[b])
         }
         return messages.indices.map { index in
             let opensDay = index == 0 || days[index] != days[index - 1]
@@ -23,14 +26,15 @@ enum ConversationModel {
                 message: messages[index],
                 firstInRun: index == 0 || !sameRun(index - 1, index),
                 lastInRun: index == messages.count - 1 || !sameRun(index, index + 1),
-                day: opensDay ? days[index] : nil
+                day: opensDay ? days[index] : nil,
+                unreadStart: index == unread
             )
         }
     }
 
-    /// The furthest message someone else read; my texts up to it show as read.
-    static func readByOthers(_ activity: [Activity], mine: Set<String>) -> UInt64 {
-        activity.filter { !mine.contains($0.deviceId) }.compactMap(\.readSeq).max() ?? 0
+    /// Who a run belongs to: the person for every one of its own devices, else the sending device.
+    private static func author(_ message: ChatMessage) -> String {
+        message.own ? "own" : message.senderDeviceId
     }
 
     /// The members busy right now: agents at work, people typing.
@@ -49,8 +53,8 @@ enum ConversationModel {
         let names = others.map { member in
             terminal ? handle(member.name) + (member.kind == .agent ? " [ai]" : "") : member.name
         }
-        if names.isEmpty { return terminal ? "only you" : "Only you" }
-        return (names + ["you"]).joined(separator: ", ")
+        if names.isEmpty { return terminal ? String(localized: "only you") : String(localized: "Only you") }
+        return (names + [String(localized: "you")]).formatted(.list(type: .and))
     }
 
     /// One face per person or agent, as the header stacks them.
@@ -83,28 +87,22 @@ struct LiveMember: Identifiable {
 
     /// The Everyday line: `Claude · Drafting release notes`, or what the member does without a step.
     var status: String {
-        guard working else { return "\(name) is typing" }
-        guard let step else { return "\(name) is working on it" }
+        guard working else { return String(localized: "\(name) is typing…") }
+        guard let step else { return String(localized: "\(name) is working on it") }
         return "\(name) · \(step)"
     }
 
     /// What VoiceOver reads for the line in both presets.
     var spoken: String {
         guard working, let step else { return status }
-        return "\(name) is working: \(step)"
+        return String(localized: "\(name) is working: \(step)")
     }
 
     /// The Terminal command after ▶: `drafting release notes…`, `working on it…` or `typing…`.
     var command: String {
-        guard working else { return "typing…" }
-        guard let step else { return "working on it…" }
+        guard working else { return String(localized: "typing…") }
+        guard let step else { return String(localized: "working on it…") }
         let trimmed = step.trimmingCharacters(in: CharacterSet(charactersIn: ".…").union(.whitespaces))
         return trimmed.lowercased() + "…"
     }
-}
-
-/// A text on its way to the relay, shown at the end of the conversation until the relay takes it.
-struct Outgoing: Identifiable {
-    let id = UUID()
-    let text: String
 }

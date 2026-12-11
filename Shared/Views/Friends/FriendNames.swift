@@ -36,6 +36,6 @@ enum FriendNames {
 
     /// The line the share sheet sends with the name, telling the friend what to do with it.
     static func shareText(_ name: String) -> String {
-        "Add me on Buccanet with the name \(name) within 10 minutes."
+        String(localized: "Add me on Buccanet with the name \(name) within 10 minutes.")
     }
 }

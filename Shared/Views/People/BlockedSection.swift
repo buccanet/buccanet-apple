@@ -35,18 +35,18 @@ private struct BlockedRow: View {
     let unblock: () -> Void
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Space.md) {
             Avatar(face: Face(person), size: 40)
-            HStack(spacing: 6) {
-                Text(person.name).font(theme.font(.body, .semibold)).foregroundStyle(theme.palette.ink).lineLimit(1)
+            HStack(spacing: Space.sm) {
+                Text(person.name).font(theme.level(.body, .semibold)).foregroundStyle(theme.palette.ink).lineLimit(1)
                 if person.kind == .agent { AiLabel() }
             }
-            Spacer(minLength: 8)
+            Spacer(minLength: Space.sm)
             Button(action: unblock) { RowLabel("Unblock") }
                 .sharedRowButton()
                 .accessibilityIdentifier("unblock-contact")
         }
-        .padding(.vertical, 2)
+        .padding(.vertical, Space.xs / 2)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("blocked-contact")
     }

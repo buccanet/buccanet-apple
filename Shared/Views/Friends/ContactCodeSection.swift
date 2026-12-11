@@ -17,7 +17,7 @@ struct ContactCodeSection: View {
 
     var body: some View {
         Section {
-            CodeTile(state: code).frame(maxWidth: .infinity).padding(.vertical, 8)
+            CodeTile(state: code).frame(maxWidth: .infinity).padding(.vertical, Space.sm)
             if case let .ready(link, _) = code {
                 Button { copy(link) } label: { RowLabel(copied ? "Copied" : "Copy my link", systemImage: "doc.on.doc") }
                     .rowButton()
@@ -26,10 +26,10 @@ struct ContactCodeSection: View {
         } header: {
             SectionTitle("My code")
         } footer: {
-            SectionFooter(
-                "A friend scans this code with Scan a code in their Buccanet app. The code and your contact link are "
-                    + "the most private way to add you, since the card they carry doesn't pass through the relay."
-            )
+            SectionFooter("""
+                A friend scans this code with Scan a code in their Buccanet app. The code and your contact link are \
+                the most private way to add you, since the card they carry doesn't pass through the relay.
+                """)
         }
         .themedRows()
         .task { await load() }
@@ -51,7 +51,7 @@ struct ContactCodeSection: View {
     private func copy(_ link: String) {
         Clipboard.copy(link)
         copied = true
-        session.notice = "Contact link copied. Whoever opens it can add you and message you."
+        session.notice = String(localized: "Contact link copied. Whoever opens it can add you and message you.")
     }
 
     /// The square that holds the code: a spinner while the link is made, the failure, or the code.
@@ -64,7 +64,7 @@ struct ContactCodeSection: View {
             Group {
                 switch state {
                 case .loading: ProgressView()
-                case let .failed(reason): ErrorText(reason).padding(16)
+                case let .failed(reason): ErrorText(reason).padding(Space.lg)
                 case let .ready(_, matrix): QRCodeView(matrix: matrix)
                 }
             }

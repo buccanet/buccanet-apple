@@ -7,10 +7,10 @@ struct RoomNotificationsSection: View {
     @State private var error: String?
 
     private static let levels: [(NotificationLevel, String)] = [
-        (.every, "Every message"),
-        (.tenMinutes, "At most one every 10 minutes"),
-        (.hourly, "At most one an hour"),
-        (.off, "Off"),
+        (.every, String(localized: "Every message")),
+        (.tenMinutes, String(localized: "At most one every 10 minutes")),
+        (.hourly, String(localized: "At most one an hour")),
+        (.off, String(localized: "Off")),
     ]
 
     var body: some View {
@@ -46,14 +46,14 @@ private struct LevelRow: View {
 
     var body: some View {
         Button(action: choose) {
-            HStack(spacing: 14) {
+            HStack(spacing: Space.md) {
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                    .font(theme.font(.title3))
+                    .font(theme.level(.title, .regular))
                     .foregroundStyle(selected ? theme.palette.tint : theme.palette.outline)
-                Text(label).font(theme.font(.body)).foregroundStyle(theme.palette.ink)
-                Spacer(minLength: 8)
+                Text(label).font(theme.level(.body)).foregroundStyle(theme.palette.ink)
+                Spacer(minLength: Space.sm)
             }
-            .padding(.vertical, 4)
+            .padding(.vertical, Space.xs)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

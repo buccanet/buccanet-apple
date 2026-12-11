@@ -8,14 +8,14 @@ struct JoinRequestRow: View {
     var roomName: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 12) {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            HStack(spacing: Space.md) {
                 Avatar(face: Face(request), size: 40)
                 JoinContext(request: request, roomName: roomName, emphasis: false)
             }
             JoinAnswers(request: request).padding(.leading, 52)
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, Space.xs)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("join-request")
     }
@@ -31,12 +31,13 @@ struct JoinContext: View {
     let emphasis: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(roomName.map { "\(request.name) would like to join \($0)" } ?? "\(request.name) would like to join")
-                .font(theme.font(emphasis ? .headline : .body, emphasis ? nil : .semibold))
+        VStack(alignment: .leading, spacing: Space.xs / 2) {
+            Text(verbatim: roomName.map { String(localized: "\(request.name) would like to join \($0)") }
+                ?? String(localized: "\(request.name) would like to join"))
+                .font(emphasis ? theme.level(.heading) : theme.level(.body, .semibold))
                 .foregroundStyle(theme.palette.ink)
             Text(session.waitingLine(request))
-                .font(theme.font(.subheadline))
+                .font(theme.level(.secondary))
                 .foregroundStyle(theme.palette.muted)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -52,8 +53,8 @@ struct JoinAnswers: View {
     @State private var error: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 8) {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            HStack(spacing: Space.sm) {
                 if busy {
                     ProgressView().controlSize(.small).frame(minHeight: 44)
                 } else {

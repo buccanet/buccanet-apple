@@ -10,12 +10,12 @@ struct InvitationsSection: View {
         if !session.invitations.isEmpty {
             Section {
                 ForEach(session.invitations, id: \.letterId) { invitation in
-                    VStack(alignment: .leading, spacing: 10) {
-                        HStack(spacing: 12) {
+                    VStack(alignment: .leading, spacing: Space.sm) {
+                        HStack(spacing: Space.md) {
                             Avatar(face: Face(invitation), size: 40)
-                            Text(Self.describe(invitation)).font(theme.font(.body)).foregroundStyle(theme.palette.ink)
+                            Text(Self.describe(invitation)).font(theme.level(.body)).foregroundStyle(theme.palette.ink)
                         }
-                        HStack(spacing: 8) {
+                        HStack(spacing: Space.sm) {
                             QuietButton(title: "Decline") { answer(invitation, accept: false) }
                                 .accessibilityIdentifier("decline-invitation")
                             ActionButton(title: "Accept") { answer(invitation, accept: true) }
@@ -23,7 +23,7 @@ struct InvitationsSection: View {
                         }
                         .padding(.leading, 52)
                     }
-                    .padding(.vertical, 4)
+                    .padding(.vertical, Space.xs)
                     .accessibilityElement(children: .contain)
                     .accessibilityIdentifier("invitation")
                 }
@@ -36,8 +36,9 @@ struct InvitationsSection: View {
     }
 
     static func describe(_ invitation: Invitation) -> String {
-        if invitation.direct { return "\(invitation.name) invites you to a direct chat" }
-        return "\(invitation.name) invites you to \(invitation.title ?? "a room")"
+        if invitation.direct { return String(localized: "\(invitation.name) invites you to a direct chat") }
+        let room = invitation.title ?? String(localized: "a room")
+        return String(localized: "\(invitation.name) invites you to \(room)")
     }
 
     private func answer(_ invitation: Invitation, accept: Bool) {

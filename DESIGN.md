@@ -12,6 +12,7 @@ colors:
   light-action: "#8DC21F"
   light-on-action: "#172100"
   light-own-meta: "#2E3D05"
+  light-read-tick: "#0B4AB0"
   light-their-bubble: "#F0F0EE"
   light-quiet-fill: "#ECECEA"
   light-agent-bubble: "#DCEBFF"
@@ -61,6 +62,7 @@ colors:
   dark-action: "#8DC21F"
   dark-on-action: "#172100"
   dark-own-meta: "#2E3D05"
+  dark-read-tick: "#0B4AB0"
   dark-their-bubble: "#332D2B"
   dark-quiet-fill: "#38332F"
   dark-agent-bubble: "#22324A"
@@ -106,6 +108,7 @@ colors:
   terminal-separator: "#262C25"
   terminal-outline: "#59644F"
   terminal-error: "#FF7A6B"
+  terminal-read-tick: "#6FA8FF"
   terminal-action: "#9BD20F"
   terminal-on-action: "#0A0C0A"
   terminal-agent-bubble: "#0E2226"
@@ -170,18 +173,16 @@ typography:
 rounded:
   terminal: "4px"
   bubble-tail: "6px"
-  notice: "16px"
+  card: "16px"
   bubble: "18px"
   control: "22px"
 spacing:
-  in-run: "2px"
   xs: "4px"
   sm: "8px"
-  avatar-gap: "10px"
-  gutter: "12px"
-  new-sender: "14px"
-  md: "16px"
-  button-inset: "18px"
+  md: "12px"
+  lg: "16px"
+  xl: "24px"
+  xxl: "32px"
   touch: "44px"
 components:
   action-button:
@@ -238,7 +239,7 @@ components:
   notice:
     backgroundColor: "{colors.light-ink}"
     textColor: "{colors.light-ground}"
-    rounded: "{rounded.notice}"
+    rounded: "{rounded.card}"
     padding: "12px 16px"
   ai-label:
     backgroundColor: "{colors.light-agent-bubble}"
@@ -266,7 +267,7 @@ Density is that of a phone messenger: tight runs of bubbles from one sender, a w
 1. Two presets on one layout: Everyday (light and dark following the system) and Terminal.
 2. One fresh green fill for my bubbles and the main action, with dark ink on it.
 3. Agents told apart at a glance: their own mark and hue, a blue or cyan voice, and an AI label beside every name.
-4. 18 pt bubbles with a 6 pt corner on the sender's side under the last bubble of a run.
+4. 18 pt bubbles with a 6 pt corner on the sender's side under the last bubble of a run, the time and ticks inside the bubble.
 5. The system face with Dynamic Type for Everyday; bundled JetBrains Mono for all of Terminal and for machine strings (links, linking codes) in Everyday.
 
 ## Colors
@@ -278,13 +279,14 @@ Each preset has a neutral ground, one green for the person and the action, and a
 1. **Fresh Signal Green** (`light-action`, `dark-action`): the fill of my bubbles, the main action button and the send button once the draft has text. Identical in light and dark.
 2. **Green Ink** (`light-on-action`): the text and icons on Fresh Signal Green. White on this green fails contrast; the dark ink passes.
 3. **Bubble Meta Olive** (`light-own-meta`): the time and ticks inside my bubble.
-4. **Deep Leaf Tint** (`light-tint`): links, text buttons, toolbar icons, switches and the wordmark on light grounds, where the fresh green reads poorly as text. In dark the tint is Fresh Signal Green (`dark-tint`).
-5. **Phosphor** (`terminal-action`): Terminal's green for my handle and lines, the composer prompt, outlined commands and the join line. It is the Terminal tint too.
+4. **Read Blue** (`read-tick`): the two ticks of a message every other member read, and the `read` status of a Terminal line.
+5. **Deep Leaf Tint** (`light-tint`): links, text buttons, toolbar icons, switches and the wordmark on light grounds, where the fresh green reads poorly as text. In dark the tint is Fresh Signal Green (`dark-tint`).
+6. **Phosphor** (`terminal-action`): Terminal's green for my handle and lines, the composer prompt, outlined commands and the join line. It is the Terminal tint too.
 
 ### Secondary
 
-1. **Assistant Blue Wash** (`light-agent-bubble`, `dark-agent-bubble`): the bubble of an agent's message, the AI chip behind its label, and the pill of its working line.
-2. **Assistant Blue Ink** (`light-agent-ink`, `dark-agent-ink`): agent names, the AI label and the working line text.
+1. **Assistant Blue Wash** (`light-agent-bubble`, `dark-agent-bubble`): the bubble of an agent's message, and the AI chip behind its label.
+2. **Assistant Blue Ink** (`light-agent-ink`, `dark-agent-ink`): agent names and the AI label.
 3. **Badge Blue** (`light-agent-badge`, `dark-agent-badge`) with `on-agent-badge`: the small AI badge on an agent avatar.
 4. **Terminal Cyan** (`terminal-agent-ink`): agent handles, agent lines, the `[ai]` tag and the working cursor in Terminal.
 
@@ -302,7 +304,7 @@ Each preset has a neutral ground, one green for the person and the action, and a
 5. **Quiet Fill** (`light-quiet-fill`, `dark-quiet-fill`): Not now, the invite button, the composer field and the idle send button. In Terminal the quiet role is `terminal-row`.
 6. **Join Card Tint** (`light-join-card`, `dark-join-card`, `terminal-join-card`): the ground of a pinned join request.
 7. **Separator** and **Outline**: hairlines, the Terminal time column rule, and dim outlines of quiet Terminal controls.
-8. **Error** (`light-error`, `dark-error`, `terminal-error`): error text next to what failed.
+8. **Error** (`light-error`, `dark-error`, `terminal-error`): error text next to what failed, the mark beside a text that failed to send, and the Draft lead in the room list.
 9. **Code Tile** (`code-tile`, `code-ink`): the QR code of the contact link, dark modules on a light tile in every preset, Terminal included, since camera scanners read that polarity.
 
 ### Named Rules
@@ -321,15 +323,19 @@ Each preset has a neutral ground, one green for the person and the action, and a
 
 **Character:** Everyday reads like the phone itself, with semibold names and bold titles on the system scale. Terminal sets every role in one monospaced face a step below the system sizes so a line keeps its length.
 
-Every Everyday text goes through `theme.font(style, weight)`, which returns a system text style and follows Dynamic Type. Terminal sizes use `.custom(_:size:relativeTo:)`, so they follow Dynamic Type from their own base. The Mac build draws Terminal at 0.8 of the phone sizes. Only drawings use `fixedFont(size:)`: avatar initials at 0.38 of the avatar size.
+Every text goes through `theme.level(level, weight)` (`TextLevel` in `Theme.swift`), which picks a system text style and follows Dynamic Type. Terminal sizes use `.custom(_:size:relativeTo:)`, so they follow Dynamic Type from their own base. The Mac build draws Terminal at 0.8 of the phone sizes. Only drawings use `fixedFont(size:)`: avatar initials at 0.38 of the avatar size.
 
 ### Hierarchy
 
-1. **Title** (`everyday-title`, title3 bold, 20 pt; `terminal-title`, 18 pt bold): the room name under the Everyday header and the wordmark. Terminal sets the navigation title inline at headline (15 pt bold).
-2. **Body** (`everyday-body`, 17 pt; `terminal-body`, 15 pt): message text, the composer, notices in Terminal. Buttons use body semibold.
-3. **Label** (`everyday-label`, subheadline semibold, 15 pt; `terminal-label`, 13 pt): author names above a run, section titles, the member names line (regular weight), the working line (medium).
-4. **Caption**: the AI chip (caption bold), the Terminal header's member handles (caption).
-5. **Meta** (`everyday-meta`, caption2, 11 pt; `terminal-time`, footnote, 12 pt): bubble times and ticks; the Terminal time column. Error text uses footnote in the error colour.
+The levels of `TextLevel`, each a Dynamic Type style:
+
+1. **Display** (largeTitle bold): the one line that opens onboarding.
+2. **Title** (`everyday-title`, title3 bold, 20 pt; `terminal-title`, 18 pt bold): the room name under the Everyday header, empty state headings and the wordmark.
+3. **Heading** (headline): room names in the list, the Terminal header title.
+4. **Body** (`everyday-body`, 17 pt; `terminal-body`, 15 pt): message text, the composer, notices in Terminal. Buttons use body semibold.
+5. **Secondary** (`everyday-label`, subheadline, 15 pt; `terminal-label`, 13 pt): room previews, author names above a run (semibold), section titles (semibold), the line under the room title.
+6. **Meta** (footnote): room list times, day separators, the unread separator, section notes, error text, the Terminal time column.
+7. **Small** (`everyday-meta`, caption2, 11 pt): bubble times and ticks, badges.
 
 Terminal monospace sizes by text style: largeTitle 30, title 25, title2 20, title3 18, headline and body 15, callout 14, subheadline 13, footnote 12, smaller styles 11. Headline defaults to bold, the rest to regular; semibold and heavier map to the Bold instance.
 
@@ -341,11 +347,15 @@ Terminal monospace sizes by text style: largeTitle 30, title 25, title2 20, titl
 
 ## Layout
 
-The conversation is a single column with a 12 pt gutter on both sides, 4 pt above the first message and 10 pt under the last. Messages group into runs by sender: 2 pt between bubbles of one run (`in-run`), 14 pt where another sender starts (`new-sender`).
+Spacing follows a 4 pt grid (`Space` in `Metrics.swift`): 4, 8, 12, 16, 24 and 32. Related items sit closer than independent groups.
 
-Other people's runs sit on the left: a 36 pt avatar beside the first bubble of the run, a 10 pt gap, the author line 4 pt above the first bubble, and at least 40 pt kept free on the right. My messages sit on the right with at least 56 pt free on the left, without my avatar or my name. Day separators are hairlines on both sides of a muted label, 18 pt above and 2 pt below.
+The conversation is a single column with a 12 pt gutter on both sides and 12 pt under the last message. Messages group into runs by sender: 2 pt between bubbles of one run, 12 pt where another sender starts. A new day and the unread separator each start a new run.
 
-Terminal lines use a 50 pt time column, a 1 pt separator rule, then the content 12 pt in. A run's first line carries the handle and sits 14 pt below the previous run; later lines sit 4 pt apart.
+Other people's runs sit on the left: a 36 pt avatar beside the first bubble of the run, an 8 pt gap, the author line 4 pt above the first bubble, and at least 32 pt kept free on the right. My messages sit on the right with at least 48 pt free on the left, without my avatar or my name. A bubble holds its text 12 pt in from the sides and 8 pt from top and bottom; the time and ticks share the text's last line when the text keeps its line count beside them, and take a line of their own otherwise. Ticks keep the width of two ticks in every state, so a tick that changes never moves the time or the text. Day separators are hairlines on both sides of a muted label, 16 pt above and 4 pt below.
+
+Terminal lines use a 50 pt time column, a 1 pt separator rule, then the content 12 pt in. A run's first line carries the handle and sits 12 pt below the previous run; later lines sit 4 pt apart. My lines end with their status (sending, sent, delivered, read in Read Blue, not sent in the error colour).
+
+The jump to latest button floats 12 pt in from the conversation's bottom right corner, 44 pt, with the count of new messages in a green capsule on its corner.
 
 The Everyday header puts a stack of up to four 30 pt faces in the navigation bar, each sliding a quarter of its size under the previous one and ringed 2 pt in the ground colour. The room name and the member names sit centred under the bar with 20 pt side insets. Join request cards pin over the top of the list inside a 12 pt gutter, at most two, on a band that fades out over 22 pt.
 
@@ -370,7 +380,7 @@ The band under pinned cards uses the system regular material in Everyday and the
 
 ## Shapes
 
-Everyday is round. Bubbles have 18 pt continuous corners; under the last bubble of a run the corner on the sender's side drops to 6 pt (bottom left for others, bottom right for me). Buttons, the composer field, the invite and send buttons and the join card use 22 pt (a full pill at 44 pt height). The notice uses 16 pt. Working lines are capsules.
+Everyday is round. Bubbles have 18 pt continuous corners; under the last bubble of a run the corner on the sender's side drops to 6 pt (bottom left for others, bottom right for me). Buttons, the composer field, the invite and send buttons and the join card use 22 pt (a full pill at 44 pt height). The notice and join cards use 16 pt (`card`). Pills and the badges are capsules. `Radius` in `Metrics.swift` holds the scale.
 
 Avatars: people are circles. Agents are continuous rounded squares at 30 % of the avatar size, so an agent reads as a different kind of member before its name is read.
 
@@ -407,7 +417,7 @@ An agent's symbol and hue share one index: the sum of the UTF-8 bytes of the age
 2. **Theirs (Everyday):** Their Bubble Grey with ink text and a muted time; agents use Assistant Blue Wash. Padding 8 pt top, 6 pt bottom, 14 pt leading, 12 pt trailing. The author line above a run's first bubble shows the name in label style and, for agents, the AI chip.
 3. **Unreadable message:** italic muted text.
 4. **Terminal lines:** time in the column, then the handle in bold on the first line of a run (`[ai]` after agents, `sent` or `read` in muted after mine), then the text. Mine in phosphor, agents in cyan, everyone else in ink.
-5. **Working line:** Everyday shows a 28 pt avatar and a capsule with a mini spinner and the status in the agent blue or muted: the step an agent at work names (`Claude · Drafting release notes`), else `Claude is working on it` or `Ada is typing`. Terminal shows the step in lowercase as a running command, `▶ drafting release notes…`, else `▶ working on it…` or `▶ typing…`, ended by a full block `█` in the writer's colour, so the cursor follows the last line of a long step. VoiceOver reads `Claude is working: Drafting release notes`. The members sheet shows the step under the agent's name in place of Working on it.
+5. **Working line:** who types or works shows in the line under the room's title, so the messages never move: the step an agent at work names (`Claude · Drafting release notes`), else `Claude is working on it` or `Ada is typing…`. Terminal writes it in the bar as a running command, `claude ▶ drafting release notes…`, else `▶ working on it…` or `▶ typing…`. While the relay is out of reach the same line says Connecting… or Offline. VoiceOver reads `Claude is working: Drafting release notes`. The members sheet shows the step under the agent's name in place of Working on it.
 
 ### Join request card
 

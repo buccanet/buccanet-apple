@@ -2,8 +2,8 @@ import PhotosUI
 import SwiftUI
 
 /// The person's own face, the photo every room and contact sees, on the iPhone the look of the
-/// app (the Mac keeps it in its Settings window), the Terms of Use and the Privacy Policy, and
-/// Delete this device.
+/// app (the Mac keeps it in its Settings window), what the device shares with the rooms, the Terms
+/// of Use and the Privacy Policy, and Delete this device.
 struct ProfileView: View {
     @Environment(Session.self) private var session
     @Environment(\.dismiss) private var dismiss
@@ -32,6 +32,7 @@ struct ProfileView: View {
                 #if os(iOS)
                 PresetSection(title: "Appearance")
                 #endif
+                PrivacySection()
                 legal
                 DeleteDeviceSection()
             }
@@ -67,7 +68,7 @@ struct ProfileView: View {
             #if os(macOS)
             .rowButton()
             #else
-            .font(theme.font(.body))
+            .font(theme.level(.body))
             .foregroundStyle(theme.palette.error)
             #endif
             .disabled(busy)
@@ -75,17 +76,17 @@ struct ProfileView: View {
     }
 
     private var header: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: Space.sm) {
             ZStack {
                 if let face = session.myFace { Avatar(face: face, size: 112) }
                 if busy { ProgressView().controlSize(.large) }
             }
-            Text(session.me?.name ?? "")
-                .font(theme.font(.title2, .bold))
+            Text(verbatim: session.me?.name ?? "")
+                .font(theme.level(.title, .bold))
                 .foregroundStyle(theme.palette.ink)
                 .accessibilityAddTraits(.isHeader)
         }
-        .padding(.vertical, 8)
+        .padding(.vertical, Space.sm)
         .accessibilityIdentifier("profile-face")
     }
 
@@ -109,7 +110,7 @@ struct ProfileView: View {
     }
 
     private static func wording(_ error: Error) -> String {
-        if error is ProfilePhoto.Failure { return "This image could not be used as a photo. Pick another one." }
+        if error is ProfilePhoto.Failure { return String(localized: "This image could not be used as a photo. Pick another one.") }
         return ErrorWording.message(for: error)
     }
 }

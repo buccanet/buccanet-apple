@@ -23,7 +23,9 @@ final class FriendsTests: XCTestCase {
         XCTAssertEqual(PeoplePicking.matching([ivy, jo], " chen ").map(\.personId), ["p1"])
         XCTAssertEqual(PeoplePicking.matching([ivy, jo], "").count, 2)
         XCTAssertEqual(PeoplePicking.sentNotice(["Ivy"], room: "Crew"), "Invitation sent to Ivy. Ivy joins Crew after accepting.")
-        XCTAssertEqual(PeoplePicking.sentNotice(["Ivy", "Jo", "Al"], room: "Crew"), "Invitations sent to Ivy, Jo and Al. Each joins Crew after accepting.")
+        // The names join as the locale lists them.
+        let listed = ["Ivy", "Jo", "Al"].formatted(.list(type: .and))
+        XCTAssertEqual(PeoplePicking.sentNotice(["Ivy", "Jo", "Al"], room: "Crew"), "Invitations sent to \(listed). Each joins Crew after accepting.")
     }
 
     func testAgentStepReadsInBothPresets() {
@@ -32,7 +34,7 @@ final class FriendsTests: XCTestCase {
         XCTAssertEqual(drafting.status, "Claude · Drafting release notes.")
         XCTAssertEqual(drafting.command, "drafting release notes…")
         XCTAssertEqual(LiveMember(face: face, working: true).command, "working on it…")
-        XCTAssertEqual(LiveMember(face: face, working: false).status, "Claude is typing")
+        XCTAssertEqual(LiveMember(face: face, working: false).status, "Claude is typing…")
     }
 
     /// The code reads the right way up: finder patterns at three corners, none at the bottom right.

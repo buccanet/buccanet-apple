@@ -132,9 +132,9 @@ private struct AiBadge: View {
 
     var body: some View {
         Text("AI")
-            .font(.system(size: 11, weight: .bold))
+            .font(theme.fixedFont(size: 11, .bold))
             .foregroundStyle(theme.palette.onAgentBadge)
-            .padding(.horizontal, 5)
+            .padding(.horizontal, Space.xs)
             .padding(.vertical, 1)
             .background(theme.palette.agentBadge, in: Capsule())
             .overlay { Capsule().stroke(theme.palette.ground, lineWidth: 1.5) }
@@ -147,13 +147,13 @@ struct AiLabel: View {
 
     var body: some View {
         if theme.terminal {
-            Text("[ai]").font(theme.font(.subheadline, .bold)).foregroundStyle(theme.palette.agentInk)
+            Text("[ai]").font(theme.level(.secondary, .bold)).foregroundStyle(theme.palette.agentInk)
                 .accessibilityLabel("AI agent")
         } else {
             Text("AI")
-                .font(theme.font(.caption, .bold))
+                .font(theme.level(.small, .bold))
                 .foregroundStyle(theme.palette.agentInk)
-                .padding(.horizontal, 7)
+                .padding(.horizontal, Space.sm)
                 .padding(.vertical, 1)
                 .background(theme.palette.agentBubble, in: Capsule())
                 .accessibilityLabel("AI agent")

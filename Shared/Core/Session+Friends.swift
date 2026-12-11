@@ -29,7 +29,7 @@ extension Session {
         guard let client else { return }
         contacts = try await client.block(personId: personId)
         blocked = await client.blocked()
-        notice = "\(name) is blocked. Your devices delete \(name)'s invitations on arrival."
+        notice = String(localized: "\(name) is blocked. Your devices delete \(name)'s invitations on arrival.")
     }
 
     /// Lifts a block; a person that was a contact when blocked is one again.
@@ -38,7 +38,7 @@ extension Session {
         contacts = try await client.unblock(personId: person.personId)
         blocked = await client.blocked()
         let again = contacts.contains { $0.personId == person.personId }
-        notice = again ? "\(person.name) is unblocked and one of your contacts again." : "\(person.name) is unblocked."
+        notice = again ? String(localized: "\(person.name) is unblocked and one of your contacts again.") : String(localized: "\(person.name) is unblocked.")
     }
 
     /// Reports a person to the relay's operator with the messages quoted, then blocks the person
@@ -57,7 +57,7 @@ extension Session {
             blocked = await client.blocked()
             notice = Reporting.sentNotice(name: target.name, blocked: true)
         } catch {
-            notice = "Report sent. Blocking \(target.name) didn't work: \(ErrorWording.message(for: error))"
+            notice = String(localized: "Report sent. Blocking \(target.name) didn't work: \(ErrorWording.message(for: error))")
         }
         return id
     }

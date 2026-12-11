@@ -57,20 +57,20 @@ struct AddedFriend: View {
     static let anchor = "friend-added"
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Space.md) {
             Avatar(face: Face(contact), size: 44)
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 6) {
-                    Text(contact.name).font(theme.font(.body, .semibold)).foregroundStyle(theme.palette.ink).lineLimit(1)
+            VStack(alignment: .leading, spacing: Space.xs / 2) {
+                HStack(spacing: Space.sm) {
+                    Text(contact.name).font(theme.level(.body, .semibold)).foregroundStyle(theme.palette.ink).lineLimit(1)
                     if contact.kind == .agent { AiLabel() }
                 }
-                Text("is now one of your contacts").font(theme.font(.subheadline)).foregroundStyle(theme.palette.muted)
+                Text("is now one of your contacts").font(theme.level(.secondary)).foregroundStyle(theme.palette.muted)
             }
-            Spacer(minLength: 8)
+            Spacer(minLength: Space.sm)
             ActionButton(title: "Message", action: message)
                 .accessibilityIdentifier("message-friend")
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, Space.xs)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("friend-added")
     }

@@ -9,7 +9,7 @@ struct PersonMenu<Items: View>: View {
     var body: some View {
         Menu { items } label: {
             Image(systemName: "ellipsis.circle")
-                .font(theme.font(.body))
+                .font(theme.level(.body))
                 .foregroundStyle(theme.palette.tint)
                 #if os(iOS)
                 .frame(minWidth: 44, minHeight: 44)

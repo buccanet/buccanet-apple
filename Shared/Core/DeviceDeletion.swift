@@ -4,11 +4,10 @@ import Foundation
 enum DeviceDeletion {
     static func explanation(otherDevices: Int) -> String {
         let person = switch otherDevices {
-        case 0: "It is your only device, so your contacts, your mailbox and your friend names go with it."
-        case 1: "Your other device keeps working and holds your contacts."
-        default: "Your \(otherDevices) other devices keep working and hold your contacts."
+        case 0: String(localized: "It is your only device, so your contacts, your mailbox and your friend names go with it.")
+        case 1: String(localized: "Your other device keeps working and holds your contacts.")
+        default: String(localized: "Your \(otherDevices) other devices keep working and hold your contacts.")
         }
-        return "This device leaves every room. The relay deletes what it holds for it. "
-            + "The keys and messages on this device are erased. \(person) This cannot be undone."
+        return String(localized: "This device leaves every room. The relay deletes what it holds for it. The keys and messages on this device are erased. \(person) This cannot be undone.")
     }
 }

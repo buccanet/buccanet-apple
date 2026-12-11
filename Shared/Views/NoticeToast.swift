@@ -27,9 +27,9 @@ struct NoticeToast: View {
             if let notice = session.notice, !covered {
                 Button { session.notice = nil } label: { NoticeLabel(text: notice) }
                     .buttonStyle(.plain)
-                    .padding(.horizontal, 16)
+                    .padding(.horizontal, Space.lg)
                     .padding(.top, top)
-                    .padding(.bottom, 10)
+                    .padding(.bottom, Space.sm)
                     .accessibilityHint("Dismisses the note")
                     .accessibilityIdentifier("notice")
                     .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
@@ -63,17 +63,17 @@ private struct NoticeLabel: View {
     var body: some View {
         let palette = theme.palette
         let shape = RoundedRectangle(cornerRadius: theme.terminal ? 4 : 16, style: .continuous)
-        Text(theme.terminal ? "> \(text)" : text)
-            .font(theme.font(.subheadline, .medium))
+        Text(verbatim: theme.terminal ? "> \(text)" : text)
+            .font(theme.level(.secondary, .medium))
             .foregroundStyle(theme.terminal ? palette.ink : palette.ground)
             .multilineTextAlignment(.leading)
             .frame(maxWidth: 520, alignment: .leading)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
+            .padding(.horizontal, Space.lg)
+            .padding(.vertical, Space.md)
             .background(theme.terminal ? palette.ground : palette.ink, in: shape)
             .overlay {
                 if theme.terminal { shape.strokeBorder(palette.action, lineWidth: 1) }
             }
-            .shadow(color: .black.opacity(theme.terminal ? 0 : 0.18), radius: 12, y: 4)
+            .elevation(.floating, terminal: theme.terminal)
     }
 }

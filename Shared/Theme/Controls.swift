@@ -2,21 +2,34 @@ import SwiftUI
 
 /// How tall a filled button stands: the iPhone's 44 point touch target, the Mac's control height.
 #if os(iOS)
-private let buttonHeight: CGFloat = 44
+private let buttonHeight: CGFloat = Size.touch
 #else
 private let buttonHeight: CGFloat = 30
 #endif
 
 /// The screen's main action: fresh green with dark ink in Everyday, a phosphor outline written as
-/// a bracketed command in Terminal. While busy it shows a spinner and takes no tap.
+/// a bracketed command in Terminal. While busy it shows a spinner and takes no tap. Its titles
+/// come from the string catalogue.
 struct ActionButton: View {
     let title: String
     /// The Terminal wording, when it is shorter than the title.
-    var command: String?
-    var systemImage: String?
-    var busy = false
-    var wide = false
+    let command: String?
+    let systemImage: String?
+    let busy: Bool
+    let wide: Bool
     let action: () -> Void
+
+    init(
+        title: LocalizedStringResource, command: LocalizedStringResource? = nil, systemImage: String? = nil,
+        busy: Bool = false, wide: Bool = false, action: @escaping () -> Void
+    ) {
+        self.title = String(localized: title)
+        self.command = command.map { String(localized: $0) }
+        self.systemImage = systemImage
+        self.busy = busy
+        self.wide = wide
+        self.action = action
+    }
 
     var body: some View {
         Button(action: action) {
@@ -31,8 +44,14 @@ struct ActionButton: View {
 /// The quiet companion of an action, such as Not now: a soft grey pill in Everyday, a dim outline in Terminal.
 struct QuietButton: View {
     let title: String
-    var wide = false
+    let wide: Bool
     let action: () -> Void
+
+    init(title: LocalizedStringResource, wide: Bool = false, action: @escaping () -> Void) {
+        self.title = String(localized: title)
+        self.wide = wide
+        self.action = action
+    }
 
     var body: some View {
         Button(action: action) {
@@ -53,18 +72,18 @@ struct ThemedLabel: View {
     var wide = false
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Space.sm) {
             if busy {
                 ProgressView().controlSize(.small)
             } else if let systemImage, !theme.terminal {
                 Image(systemName: systemImage)
             }
-            Text(theme.terminal ? "[ \(command ?? title.lowercased()) ]" : title)
+            Text(verbatim: theme.terminal ? "[ \(command ?? title.lowercased()) ]" : title)
         }
-        .font(theme.font(.body, .semibold))
+        .font(theme.level(.body, .semibold))
         .lineLimit(1)
         .frame(maxWidth: wide ? .infinity : nil, minHeight: buttonHeight)
-        .padding(.horizontal, 18)
+        .padding(.horizontal, Space.lg)
     }
 }
 
@@ -85,7 +104,7 @@ private struct FilledBody: View {
 
     var body: some View {
         let palette = theme.palette
-        let shape = RoundedRectangle(cornerRadius: theme.terminal ? 4 : buttonHeight / 2)
+        let shape = RoundedRectangle(cornerRadius: theme.terminal ? Radius.terminal : buttonHeight / 2)
         configuration.label
             .foregroundStyle(ink)
             .background(theme.terminal ? Color.clear : fill, in: shape)
@@ -119,8 +138,8 @@ struct RowLabel: View {
     let busy: Bool
 
     /// Nonisolated, so a label closure that runs off the main actor, as PhotosPicker's does, can make one.
-    nonisolated init(_ title: String, systemImage: String? = nil, busy: Bool = false) {
-        self.title = title
+    nonisolated init(_ title: LocalizedStringResource, systemImage: String? = nil, busy: Bool = false) {
+        self.title = String(localized: title)
         self.systemImage = systemImage
         self.busy = busy
     }
@@ -129,9 +148,13 @@ struct RowLabel: View {
         #if os(macOS)
         ThemedLabel(title: title, systemImage: systemImage, busy: busy)
         #else
-        HStack(spacing: 8) {
+        HStack(spacing: Space.sm) {
             if busy { ProgressView().controlSize(.small) }
-            if let systemImage, !busy { Label(title, systemImage: systemImage) } else { Text(title) }
+            if let systemImage, !busy {
+                Label { Text(verbatim: title) } icon: { Image(systemName: systemImage) }
+            } else {
+                Text(verbatim: title)
+            }
         }
         #endif
     }
@@ -151,9 +174,9 @@ private struct RowButton: ViewModifier {
         // Tinted in both presets, as an iOS list draws an action, and muted while it can't act.
         let ink = enabled ? theme.palette.tint : theme.palette.muted
         if shared {
-            content.buttonStyle(.borderless).font(theme.font(.body, .semibold)).foregroundStyle(ink)
+            content.buttonStyle(.borderless).font(theme.level(.body, .semibold)).foregroundStyle(ink)
         } else {
-            content.font(theme.font(.body, .semibold)).foregroundStyle(ink)
+            content.font(theme.level(.body, .semibold)).foregroundStyle(ink)
         }
         #endif
     }
@@ -172,13 +195,13 @@ struct SectionTitle: View {
     @Environment(\.theme) private var theme
     let text: String
 
-    init(_ text: String) {
-        self.text = text
+    init(_ text: LocalizedStringResource) {
+        self.text = String(localized: text)
     }
 
     var body: some View {
-        Text(theme.terminal ? "# \(text.lowercased())" : text)
-            .font(theme.font(.subheadline, .semibold))
+        Text(verbatim: theme.terminal ? "# \(text.lowercased())" : text)
+            .font(theme.level(.secondary, .semibold))
             .foregroundStyle(theme.palette.muted)
             .textCase(nil)
             .accessibilityAddTraits(.isHeader)
@@ -191,13 +214,18 @@ struct SectionFooter: View {
     @Environment(\.theme) private var theme
     let text: String
 
-    init(_ text: String) {
+    init(_ text: LocalizedStringResource) {
+        self.text = String(localized: text)
+    }
+
+    /// A note the app already worded, such as one that depends on the device.
+    init(verbatim text: String) {
         self.text = text
     }
 
     var body: some View {
-        Text(text)
-            .font(theme.font(.footnote))
+        Text(verbatim: text)
+            .font(theme.level(.meta))
             .foregroundStyle(theme.palette.muted)
             #if os(macOS)
             .fixedSize(horizontal: false, vertical: true)
@@ -211,8 +239,8 @@ struct Wordmark: View {
     @Environment(\.theme) private var theme
 
     var body: some View {
-        Text("buccanet")
-            .font(theme.font(.title3, .bold))
+        Text(verbatim: "buccanet")
+            .font(theme.level(.title))
             .foregroundStyle(theme.palette.tint)
             .accessibilityLabel("Buccanet")
     }
@@ -223,12 +251,13 @@ struct ErrorText: View {
     @Environment(\.theme) private var theme
     let text: String
 
+    /// A failure the app already words, such as one from `ErrorWording`.
     init(_ text: String) {
         self.text = text
     }
 
     var body: some View {
-        Text(text).font(theme.font(.footnote)).foregroundStyle(theme.palette.error)
+        Text(verbatim: text).font(theme.level(.meta)).foregroundStyle(theme.palette.error)
     }
 }
 
@@ -240,12 +269,12 @@ struct SelectionMark: View {
 
     var body: some View {
         if theme.terminal {
-            Text(picked ? "[x]" : "[ ]")
-                .font(theme.font(.body, .bold))
+            Text(verbatim: picked ? "[x]" : "[ ]")
+                .font(theme.level(.body, .bold))
                 .foregroundStyle(picked ? theme.palette.action : theme.palette.outline)
         } else {
             Image(systemName: picked ? "checkmark.circle.fill" : "circle")
-                .font(theme.font(.title3))
+                .font(theme.level(.title, .regular))
                 .foregroundStyle(picked ? theme.palette.tint : theme.palette.outline)
         }
     }

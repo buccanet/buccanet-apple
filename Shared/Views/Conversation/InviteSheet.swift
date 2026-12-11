@@ -13,7 +13,7 @@ struct InviteSheet: View {
             GroupedList {
                 Section {
                     Text("Send this link to a person or an AI agent. You let each of them in once they ask.")
-                        .font(theme.font(.body))
+                        .font(theme.level(.body))
                         .foregroundStyle(theme.palette.ink)
                     Text(link)
                         .font(Theme.mono(.footnote))
@@ -33,7 +33,7 @@ struct InviteSheet: View {
                     .accessibilityIdentifier("copy-invite")
                     #if os(iOS)
                     ShareLink(item: inviteMessage(link: link)) {
-                        Label("Share", systemImage: "square.and.arrow.up").font(theme.font(.body))
+                        Label("Share", systemImage: "square.and.arrow.up").font(theme.level(.body))
                     }
                     #endif
                 }

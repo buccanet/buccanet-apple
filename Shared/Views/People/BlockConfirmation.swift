@@ -14,7 +14,7 @@ private struct BlockConfirmation: ViewModifier {
 
     func body(content: Content) -> some View {
         content.alert(
-            target.map { "Block \($0.name)?" } ?? "",
+            target.map { String(localized: "Block \($0.name)?") } ?? "",
             isPresented: Binding(get: { target != nil }, set: { if !$0 { target = nil } }),
             presenting: target
         ) { person in
@@ -28,9 +28,11 @@ private struct BlockConfirmation: ViewModifier {
     /// What blocking does, as the core does it: the person leaves the contacts and its invitations
     /// are deleted on arrival, while shared rooms stay.
     static func explanation(_ name: String) -> String {
-        "\(name) leaves your contacts, and your devices delete the invitations \(name) sends you on arrival. "
-            + "\(name) gets no notice. The rooms you share stay as they are, with \(name)'s messages in them. "
-            + "You can unblock \(name) from Contacts."
+        String(localized: """
+            \(name) leaves your contacts, and your devices delete the invitations \(name) sends you on arrival. \
+            \(name) gets no notice. The rooms you share stay as they are, with \(name)'s messages in them. \
+            You can unblock \(name) from Contacts.
+            """)
     }
 }
 

@@ -75,7 +75,7 @@ extension Session {
         guard let client else { return }
         if accept {
             try await client.acceptInvitation(letterId: invitation.letterId)
-            notice = "Invitation accepted. The room opens once \(invitation.name) lets you in."
+            notice = String(localized: "Invitation accepted. The room opens once \(invitation.name) lets you in.")
         } else {
             try await client.declineInvitation(letterId: invitation.letterId)
         }
@@ -103,10 +103,10 @@ extension Session {
 
     /// Who can answer a join request: this person, and the room's other admins when it has some.
     func waitingLine(_ request: PendingJoin) -> String {
-        guard let room = rooms.first(where: { $0.roomId == request.roomId }) else { return "Waiting for you" }
+        guard let room = rooms.first(where: { $0.roomId == request.roomId }) else { return String(localized: "Waiting for you") }
         let mine = myDevices(in: room)
         let otherAdmins = room.members.contains { $0.admin && !mine.contains($0.deviceId) }
-        return otherAdmins ? "Waiting for you or another admin" : "Waiting for you"
+        return otherAdmins ? String(localized: "Waiting for you or another admin") : String(localized: "Waiting for you")
     }
 
     /// Devices waiting in the person's devices room, each with the code its screen shows.

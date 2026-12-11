@@ -11,15 +11,18 @@ final class SessionTests: XCTestCase {
         XCTAssertEqual(session.status, .ready)
         let created = try await session.createRoom(title: "Mac room", approval: true, maxMembers: 8)
         let room = try XCTUnwrap(created)
-        try await session.send("Hello from the Mac", to: room.roomId)
-        XCTAssertEqual(session.messages[room.roomId]?.last?.text, "Hello from the Mac")
+        let queued = await session.send("Hello from the Mac", to: room.roomId)
+        XCTAssertTrue(queued)
+        // The outbox shows the text at once; the open stream sends it and the core marks it sent.
+        XCTAssertEqual(lastMessage(session, room.roomId)?.text, "Hello from the Mac")
+        try await waitUntil { lastMessage(session, room.roomId)?.delivery == .sent }
 
         let restored = Session()
         await restored.boot()
         XCTAssertEqual(restored.status, .ready)
         XCTAssertEqual(restored.me?.deviceId, session.me?.deviceId)
         XCTAssertTrue(restored.rooms.contains { $0.roomId == room.roomId })
-        XCTAssertEqual(restored.messages[room.roomId]?.last?.text, "Hello from the Mac")
+        XCTAssertEqual(lastMessage(restored, room.roomId)?.text, "Hello from the Mac")
     }
 
     /// A request decided outside the session leaves its list through the core's joinClosed, and a
@@ -44,6 +47,10 @@ final class SessionTests: XCTestCase {
         } catch {
             XCTAssertEqual(ErrorWording.message(for: error), ErrorWording.alreadyMember)
         }
+    }
+
+    private func lastMessage(_ session: Session, _ roomId: String) -> ChatMessage? {
+        session.rooms.first { $0.roomId == roomId }?.lastMessage
     }
 
     /// Waits up to 30 seconds for `condition`, which the session's events make true.

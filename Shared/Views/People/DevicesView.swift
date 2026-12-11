@@ -56,7 +56,7 @@ struct DevicesView: View {
             .navigationDestination(isPresented: $joining) { JoinAsDeviceView(close: { dismiss() }) }
         #else
         NavigationLink { JoinAsDeviceView(close: { dismiss() }) } label: {
-            Text("Join as a device").font(theme.font(.body)).foregroundStyle(theme.palette.ink)
+            Text("Join as a device").font(theme.level(.body)).foregroundStyle(theme.palette.ink)
         }
         .accessibilityIdentifier("join-as-device")
         #endif
@@ -88,17 +88,17 @@ private struct DeviceRow: View {
     let unlink: () -> Void
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Space.md) {
             face
-            VStack(alignment: .leading, spacing: 2) {
-                Text(device.name).font(theme.font(.body, .semibold)).foregroundStyle(theme.palette.ink)
-                if device.thisDevice { Text("This device").font(theme.font(.subheadline)).foregroundStyle(theme.palette.muted) }
+            VStack(alignment: .leading, spacing: Space.xs / 2) {
+                Text(device.name).font(theme.level(.body, .semibold)).foregroundStyle(theme.palette.ink)
+                if device.thisDevice { Text("This device").font(theme.level(.secondary)).foregroundStyle(theme.palette.muted) }
             }
-            Spacer(minLength: 8)
+            Spacer(minLength: Space.sm)
             if !device.thisDevice {
                 Button("Unlink", role: .destructive, action: unlink)
                     .buttonStyle(.borderless)
-                    .font(theme.font(.body))
+                    .font(theme.level(.body))
                     .accessibilityIdentifier("unlink-device")
             }
         }
@@ -114,7 +114,7 @@ private struct DeviceRow: View {
         } else {
             Image(systemName: "laptopcomputer.and.iphone")
                 .symbolRenderingMode(.monochrome)
-                .font(theme.font(.body))
+                .font(theme.level(.body))
                 .foregroundStyle(theme.palette.tint)
                 .frame(width: 40, height: 40)
                 .background(theme.palette.quietFill, in: RoundedRectangle(cornerRadius: theme.terminal ? 4 : 12, style: .continuous))
@@ -130,8 +130,8 @@ private struct WaitingDeviceCard: View {
     var body: some View {
         Section {
             Text("\(request.name) asks to be one of your devices. Its screen shows this code:")
-                .font(theme.font(.body)).foregroundStyle(theme.palette.ink)
-            Text(request.code ?? "")
+                .font(theme.level(.body)).foregroundStyle(theme.palette.ink)
+            Text(verbatim: request.code ?? "")
                 .font(Theme.mono(.largeTitle, .bold))
                 .foregroundStyle(theme.palette.ink)
                 .accessibilityIdentifier("waiting-code")

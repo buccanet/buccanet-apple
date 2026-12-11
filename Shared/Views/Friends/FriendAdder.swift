@@ -20,7 +20,7 @@ final class FriendAdder {
             if let contact = try await session.addFriend(target) {
                 added = contact
             } else {
-                session.notice = "This person is already one of your contacts."
+                session.notice = String(localized: "This person is already one of your contacts.")
             }
             return true
         } catch {
@@ -32,7 +32,7 @@ final class FriendAdder {
     /// What a scanned code holds: a contact link adds its person, anything else is refused.
     func scanned(_ text: String, session: Session) async {
         guard case let .link(link) = FriendTarget(text) else {
-            error = "This code holds no Buccanet contact link."
+            error = String(localized: "This code holds no Buccanet contact link.")
             return
         }
         await add(.link(link), session: session)

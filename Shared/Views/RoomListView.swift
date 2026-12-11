@@ -1,9 +1,13 @@
 import SwiftUI
 
+/// The rooms, most recently active first, beside or before the open conversation. The list
+/// keeps its scroll position while a room is open, and its times follow the days at midnight.
 struct RoomListView: View {
     @Environment(Session.self) private var session
     @Environment(\.theme) private var theme
     @State private var sheet: Sheet?
+    /// The moment the rows' times count from, moved on at each midnight.
+    @State private var now = Date.now
 
     private enum Sheet: String, Identifiable {
         /// Each raw value is the accessibility identifier of the bar button that opens it.
@@ -18,16 +22,21 @@ struct RoomListView: View {
                 sections
             }
             .themedList()
+            #if os(iOS)
+            .safeAreaInset(edge: .top, spacing: 0) { ConnectionLine() }
+            #endif
+            .animation(Motion.context, value: session.rooms.map(\.roomId))
             .overlay { if isEmpty { NoRooms() } }
             // With a room open, the conversation shows the note above its composer.
             .overlay(alignment: .bottom) { if session.selectedRoom == nil { NoticeToast() } }
-            .themedTitle("Buccanet", large: true)
+            .themedTitle(LocalizedStringResource("Buccanet", comment: "The app's name, the same in every language."), large: true)
             // Wide enough for the room names and the four toolbar actions, which macOS otherwise folds into a menu.
             .navigationSplitViewColumnWidth(min: 340, ideal: 360, max: 440)
             .toolbar { toolbar }
         } detail: {
             if let selection = session.selectedRoom, let room = session.rooms.first(where: { $0.roomId == selection }) {
-                ConversationView(room: room)
+                // One view per room, so a draft or a scroll position never follows into the next room.
+                ConversationView(room: room).id(room.roomId)
             } else {
                 ContentUnavailableView("Pick a room", systemImage: "bubble.left.and.text.bubble.right")
                     .foregroundStyle(theme.palette.muted)
@@ -42,6 +51,10 @@ struct RoomListView: View {
             if let request = session.request { sheet = Self.sheet(for: request) }
             session.request = nil
         }
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in now = .now }
+        #if os(macOS)
+        .navigationSubtitle(session.connection.label ?? "")
+        #endif
     }
 
     @ViewBuilder
@@ -90,7 +103,7 @@ struct RoomListView: View {
         let others = !joins.isEmpty || !session.invitations.isEmpty || !session.waitingDevices.isEmpty
         Section {
             ForEach(session.rooms, id: \.roomId) { room in
-                NavigationLink(value: room.roomId) { RoomRow(room: room) }
+                NavigationLink(value: room.roomId) { RoomRow(room: room, now: now) }
             }
         } header: {
             if others && !session.rooms.isEmpty { SectionTitle("Chats") }
@@ -118,7 +131,7 @@ struct RoomListView: View {
     }
 
     /// A bar button drawn as an outline: the bar would otherwise fill the screens of the devices symbol.
-    private func barButton(_ title: String, _ symbol: String, _ opens: Sheet) -> some View {
+    private func barButton(_ title: LocalizedStringKey, _ symbol: String, _ opens: Sheet) -> some View {
         Button { sheet = opens } label: {
             Label { Text(title) } icon: { OutlineSymbol(name: symbol) }
         }
@@ -126,7 +139,7 @@ struct RoomListView: View {
     }
 
     private func roomName(_ roomId: String) -> String {
-        session.rooms.first { $0.roomId == roomId }.flatMap(session.displayName) ?? "your room"
+        session.rooms.first { $0.roomId == roomId }.flatMap(session.displayName) ?? String(localized: "your room")
     }
 }
 
@@ -134,14 +147,14 @@ private struct NoRooms: View {
     @Environment(\.theme) private var theme
 
     var body: some View {
-        VStack(spacing: 10) {
-            Text("No chats yet").font(theme.font(.title3, .semibold)).foregroundStyle(theme.palette.ink)
+        VStack(spacing: Space.sm) {
+            Text("No chats yet").font(theme.level(.title)).foregroundStyle(theme.palette.ink)
             Text("Create a room with New room, or join one with an invite link.")
-                .font(theme.font(.body))
+                .font(theme.level(.body))
                 .foregroundStyle(theme.palette.muted)
         }
         .multilineTextAlignment(.center)
-        .padding(32)
+        .padding(Space.xxl)
     }
 }
 
@@ -152,7 +165,7 @@ private struct ProfileButton: View {
 
     var body: some View {
         Button(action: open) {
-            if let face = session.myFace { Avatar(face: face, size: 30) }
+            if let face = session.myFace { Avatar(face: face, size: Size.avatarBar) }
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Profile")

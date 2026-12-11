@@ -1,12 +1,13 @@
 import SwiftUI
 
 /// The room at a glance. Everyday: a small stack of member faces in the navigation bar, the room's
-/// name centred under it with a line of member names. Terminal: the name and the handles in the
-/// bar, without faces.
+/// name centred under it with a line under the name. Terminal: the name and that line in the bar,
+/// without faces. The line names the members, or says who types or works, or that the relay is out
+/// of reach.
 struct ConversationHeader: ToolbarContent {
     let room: RoomInfo
     let title: String
-    let names: String
+    let subtitle: String
     let theme: Theme
     let showPeople: () -> Void
     let invite: () -> Void
@@ -27,18 +28,18 @@ struct ConversationHeader: ToolbarContent {
     private var header: some ToolbarContent {
         ToolbarItem(placement: .principal) {
             if theme.terminal {
-                VStack(spacing: 1) {
-                    Text(title).font(theme.font(.headline)).foregroundStyle(theme.palette.ink).accessibilityAddTraits(.isHeader)
-                    Text(names).font(theme.font(.caption)).foregroundStyle(theme.palette.muted)
+                VStack(spacing: 0) {
+                    Text(title).font(theme.level(.heading)).foregroundStyle(theme.palette.ink).accessibilityAddTraits(.isHeader)
+                    Text(subtitle).font(theme.level(.small)).foregroundStyle(theme.palette.muted).accessibilityIdentifier("conversation-subtitle")
                 }
                 .lineLimit(1)
                 #if os(macOS)
                 .fixedSize()
                 #endif
             } else {
-                Button(action: showPeople) { FaceStack(faces: ConversationModel.faces(room), size: 30) }
+                Button(action: showPeople) { FaceStack(faces: ConversationModel.faces(room), size: Size.avatarBar) }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Members of \(title)")
+                    .accessibilityLabel(String(localized: "Members of \(title)"))
             }
         }
     }
@@ -48,7 +49,8 @@ struct ConversationHeader: ToolbarContent {
         ToolbarItem(placement: .primaryAction) {
             Button(action: showPeople) {
                 if theme.terminal {
-                    Label("\(ConversationModel.faces(room).count)", systemImage: "person.2").labelStyle(.titleAndIcon)
+                    Label { Text(verbatim: "\(ConversationModel.faces(room).count)") } icon: { Image(systemName: "person.2") }
+                        .labelStyle(.titleAndIcon)
                 } else {
                     Label("People", systemImage: "info.circle")
                 }
@@ -73,26 +75,30 @@ struct ConversationHeader: ToolbarContent {
     }
 }
 
-/// Under the Everyday bar: the room's name and who is in it.
+/// Under the Everyday bar: the room's name and the line under it. The line keeps its height
+/// whatever it says, so the conversation never moves when someone starts typing.
 struct ConversationTitle: View {
     @Environment(\.theme) private var theme
     let title: String
-    let names: String
+    let subtitle: String
 
     var body: some View {
-        VStack(spacing: 2) {
+        VStack(spacing: Space.xs / 2) {
             Text(title)
-                .font(theme.font(.title3, .bold))
+                .font(theme.level(.title))
                 .foregroundStyle(theme.palette.ink)
                 .accessibilityAddTraits(.isHeader)
-            Text(names)
-                .font(theme.font(.subheadline))
+            Text(subtitle)
+                .font(theme.level(.secondary))
                 .foregroundStyle(theme.palette.muted)
+                .contentTransition(.opacity)
+                .animation(Motion.micro, value: subtitle)
+                .accessibilityIdentifier("conversation-subtitle")
         }
         .lineLimit(1)
         .multilineTextAlignment(.center)
-        .padding(.horizontal, 20)
-        .padding(.bottom, 8)
+        .padding(.horizontal, Space.lg)
+        .padding(.bottom, Space.sm)
         .frame(maxWidth: .infinity)
     }
 }

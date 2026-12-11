@@ -17,9 +17,9 @@ enum PeoplePicking {
     /// What the notice says once the invitations left: `Invitation sent to Ivy. Ivy joins Crew after accepting.`
     static func sentNotice(_ names: [String], room: String) -> String {
         guard let last = names.last else { return "" }
-        if names.count == 1 { return "Invitation sent to \(last). \(last) joins \(room) after accepting." }
-        let listed = names.dropLast().joined(separator: ", ") + " and " + last
-        return "Invitations sent to \(listed). Each joins \(room) after accepting."
+        if names.count == 1 { return String(localized: "Invitation sent to \(last). \(last) joins \(room) after accepting.") }
+        let listed = names.formatted(.list(type: .and))
+        return String(localized: "Invitations sent to \(listed). Each joins \(room) after accepting.")
     }
 }
 
@@ -60,7 +60,7 @@ struct AddPeopleView: View {
     @ViewBuilder
     private var picker: some View {
         Section {
-            HStack(spacing: 8) {
+            HStack(spacing: Space.sm) {
                 Image(systemName: "magnifyingglass").foregroundStyle(theme.palette.muted).accessibilityHidden(true)
                 TextField("Search contacts", text: $query, prompt: Text("Search contacts"))
                     .labelsHidden()
@@ -71,7 +71,7 @@ struct AddPeopleView: View {
         .themedRows()
         Section {
             let shown = PeoplePicking.matching(candidates, query)
-            if shown.isEmpty { note("No contact matches this search.") }
+            if shown.isEmpty { note(String(localized: "No contact matches this search.")) }
             ForEach(shown, id: \.personId) { contact in
                 PickRow(contact: contact, picked: picked.contains(contact.personId)) { toggle(contact.personId) }
             }
@@ -90,7 +90,7 @@ struct AddPeopleView: View {
             if busy {
                 ProgressView().controlSize(.small)
             } else {
-                Button(chosen.count > 1 ? "Invite \(chosen.count)" : "Invite", action: invite)
+                Button(chosen.count > 1 ? String(localized: "Invite \(chosen.count)") : String(localized: "Invite"), action: invite)
                     .disabled(chosen.isEmpty)
                     .accessibilityIdentifier("invite-picked")
             }
@@ -98,11 +98,13 @@ struct AddPeopleView: View {
     }
 
     private var emptyNote: String {
-        session.contacts.isEmpty ? "No contacts yet. Add a friend from Contacts first." : "Every contact is in this room."
+        session.contacts.isEmpty
+            ? String(localized: "No contacts yet. Add a friend from Contacts first.")
+            : String(localized: "Every contact is in this room.")
     }
 
     private func note(_ text: String) -> some View {
-        Text(text).font(theme.font(.body)).foregroundStyle(theme.palette.muted)
+        Text(verbatim: text).font(theme.level(.body)).foregroundStyle(theme.palette.muted)
     }
 
     private func toggle(_ personId: String) {
@@ -134,14 +136,14 @@ private struct PickRow: View {
 
     var body: some View {
         Button(action: toggle) {
-            HStack(spacing: 12) {
+            HStack(spacing: Space.md) {
                 Avatar(face: Face(contact), size: 40)
-                Text(contact.name).font(theme.font(.body, .semibold)).foregroundStyle(theme.palette.ink).lineLimit(1)
+                Text(contact.name).font(theme.level(.body, .semibold)).foregroundStyle(theme.palette.ink).lineLimit(1)
                 if contact.kind == .agent { AiLabel() }
-                Spacer(minLength: 8)
+                Spacer(minLength: Space.sm)
                 SelectionMark(picked: picked)
             }
-            .padding(.vertical, 2)
+            .padding(.vertical, Space.xs / 2)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

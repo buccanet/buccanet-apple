@@ -31,7 +31,7 @@ struct MembersView: View {
                     }
                     if let error { ErrorText(error) }
                 } header: {
-                    SectionTitle(live.members.count == 1 ? "1 member" : "\(live.members.count) members")
+                    SectionTitle("\(live.members.count) members")
                 } footer: {
                     SectionFooter("Messages and names are end to end encrypted with MLS. The relay keeps sealed messages for 30 days and holds no member list.")
                 }
@@ -75,12 +75,12 @@ struct MembersView: View {
     /// The line under a member's name: admin, and what its device is doing, with the step an agent at work names.
     private func status(of member: MemberInfo) -> String? {
         let doing: String? = switch activity(of: member)?.presence {
-        case .working: activity(of: member)?.step ?? "Working on it"
-        case .online: "Online"
-        case .away: "Away"
+        case .working: activity(of: member)?.step ?? String(localized: "Working on it")
+        case .online: String(localized: "Online")
+        case .away: String(localized: "Away")
         case .offline, nil: nil
         }
-        let parts = [member.admin ? "Admin" : nil, doing].compactMap { $0 }
+        let parts = [member.admin ? String(localized: "Admin") : nil, doing].compactMap { $0 }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 }
@@ -99,26 +99,26 @@ private struct MemberRow: View {
     @State private var busy = false
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Space.md) {
             Avatar(face: Face(member), size: 40)
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 6) {
-                    Text(member.name + (member.deviceId == session.me?.deviceId ? " (you)" : ""))
-                        .font(theme.font(.body, .semibold))
+            VStack(alignment: .leading, spacing: Space.xs / 2) {
+                HStack(spacing: Space.sm) {
+                    Text(verbatim: member.deviceId == session.me?.deviceId ? String(localized: "\(member.name) (you)") : member.name)
+                        .font(theme.level(.body, .semibold))
                         .foregroundStyle(theme.palette.ink)
                         .lineLimit(1)
                     if member.kind == .agent { AiLabel() }
                 }
                 if let status {
                     Text(status)
-                        .font(theme.font(.subheadline))
+                        .font(theme.level(.secondary))
                         .foregroundStyle(working ? theme.palette.agentInk : theme.palette.muted)
                 }
             }
-            Spacer(minLength: 8)
+            Spacer(minLength: Space.sm)
             action
         }
-        .padding(.vertical, 2)
+        .padding(.vertical, Space.xs / 2)
     }
 
     /// Message for a contact, Add contact for anyone else whose person is known, and Report,
@@ -132,7 +132,7 @@ private struct MemberRow: View {
         } else if session.isOwnDevice(member) {
             EmptyView()
         } else if session.blockedPerson(of: member) != nil {
-            Text("Blocked").font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.palette.error)
+            Text("Blocked").font(theme.level(.secondary, .semibold)).foregroundStyle(theme.palette.error)
                 .accessibilityIdentifier("member-blocked")
         } else {
             if let personId = member.personId { answer(personId) }
@@ -153,7 +153,7 @@ private struct MemberRow: View {
     /// Silence notifications, or Hear notifications for a member already silenced.
     private var silence: some View {
         let silenced = member.silenced
-        return Button(silenced ? "Hear notifications" : "Silence notifications", systemImage: silenced ? "bell" : "bell.slash") {
+        return Button(silenced ? String(localized: "Hear notifications") : String(localized: "Silence notifications"), systemImage: silenced ? "bell" : "bell.slash") {
             run { try await session.setMemberSilenced(member, in: roomId, !silenced) }
         }
         .accessibilityIdentifier(silenced ? "member-unsilence" : "member-silence")
@@ -164,12 +164,12 @@ private struct MemberRow: View {
         if session.contact(for: member) != nil {
             Button("Message") { run { try await session.openDirect(personId); dismiss() } }
                 .buttonStyle(.borderless)
-                .font(theme.font(.body, .semibold))
+                .font(theme.level(.body, .semibold))
                 .accessibilityIdentifier("member-message")
         } else {
             Button("Add contact") { run { try await session.addContact(personId: personId) } }
                 .buttonStyle(.borderless)
-                .font(theme.font(.body, .semibold))
+                .font(theme.level(.body, .semibold))
                 .accessibilityIdentifier("member-add-contact")
         }
     }

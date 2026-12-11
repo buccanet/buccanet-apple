@@ -43,7 +43,7 @@ struct ScanCodeSection: View {
                 error = nil
                 scanning = true
             } else {
-                error = "Buccanet can't use the camera. Allow it in Settings, or paste the link below."
+                error = String(localized: "Buccanet can't use the camera. Allow it in Settings, or paste the link below.")
             }
         }
     }

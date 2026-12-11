@@ -57,9 +57,9 @@ struct ReportSheet: View {
     private var quoted: some View {
         Section {
             ForEach(target.messages, id: \.seq) { message in
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(message.authorName).font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.palette.ink)
-                    Text(message.text).font(theme.font(.body)).foregroundStyle(theme.palette.ink)
+                VStack(alignment: .leading, spacing: Space.xs / 2) {
+                    Text(message.authorName).font(theme.level(.secondary, .semibold)).foregroundStyle(theme.palette.ink)
+                    Text(message.text).font(theme.level(.body)).foregroundStyle(theme.palette.ink)
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("report-message")
@@ -118,9 +118,9 @@ private struct ReasonRow: View {
 
     var body: some View {
         Button(action: pick) {
-            HStack(spacing: 12) {
-                Text(title).font(theme.font(.body)).foregroundStyle(theme.palette.ink)
-                Spacer(minLength: 8)
+            HStack(spacing: Space.md) {
+                Text(title).font(theme.level(.body)).foregroundStyle(theme.palette.ink)
+                Spacer(minLength: Space.sm)
                 SelectionMark(picked: picked)
             }
             .frame(minHeight: 32)

@@ -11,15 +11,15 @@ enum Preset: String, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .everyday: "Everyday"
-        case .terminal: "Terminal"
+        case .everyday: String(localized: "Everyday")
+        case .terminal: String(localized: "Terminal")
         }
     }
 
     var summary: String {
         switch self {
-        case .everyday: "Light or dark like the rest of your device. Your messages are green and AI agents are blue."
-        case .terminal: "One monospace font on a dark screen. Messages read as timed lines with handles."
+        case .everyday: String(localized: "Light or dark like the rest of your device. Your messages are green and AI agents are blue.")
+        case .terminal: String(localized: "One monospace font on a dark screen. Messages read as timed lines with handles.")
         }
     }
 }
@@ -39,11 +39,25 @@ struct Theme {
         }
     }
 
+    /// A level of the type scale in the preset's face, with its usual weight or an emphasis.
+    func level(_ level: TextLevel, _ weight: Font.Weight? = nil) -> Font {
+        font(level.style, weight ?? level.weight)
+    }
+
     /// A text style in the preset's face: the system face in Everyday, JetBrains Mono in Terminal.
     /// Both follow Dynamic Type.
     func font(_ style: Font.TextStyle, _ weight: Font.Weight? = nil) -> Font {
         terminal ? Self.mono(style, weight) : Self.system(style, weight)
     }
+
+    #if os(macOS)
+    /// A level of the type scale for an AppKit text view, such as the Mac composer.
+    func nsFont(_ level: TextLevel) -> NSFont {
+        guard terminal else { return .preferredFont(forTextStyle: level.nsStyle) }
+        return NSFont(name: Mono.name(level.weight ?? Mono.defaultWeight(level.style)), size: Mono.size(level.style))
+            ?? .monospacedSystemFont(ofSize: Mono.size(level.style), weight: .regular)
+    }
+    #endif
 
     /// A size tied to a drawing rather than to reading, such as the initials on an avatar.
     func fixedFont(size: CGFloat, _ weight: Font.Weight) -> Font {
@@ -59,6 +73,55 @@ struct Theme {
         guard let weight else { return .system(style) }
         return .system(style).weight(weight)
     }
+}
+
+/// The type scale: what a text is decides its size and weight. Each level is a Dynamic Type
+/// style, so every level follows the person's text size.
+enum TextLevel {
+    /// The one large line that opens onboarding.
+    case display
+    /// A screen or conversation title, an empty state's heading.
+    case title
+    /// A room's name, a message author's name.
+    case heading
+    /// Messages and the composer.
+    case body
+    /// A room's preview, member names, explanations under a heading.
+    case secondary
+    /// Times in the room list, day separators, status lines.
+    case meta
+    /// The time and ticks inside a bubble, badges.
+    case small
+
+    var style: Font.TextStyle {
+        switch self {
+        case .display: .largeTitle
+        case .title: .title3
+        case .heading: .headline
+        case .body: .body
+        case .secondary: .subheadline
+        case .meta: .footnote
+        case .small: .caption2
+        }
+    }
+
+    var weight: Font.Weight? {
+        self == .title || self == .display ? .bold : nil
+    }
+
+    #if os(macOS)
+    var nsStyle: NSFont.TextStyle {
+        switch self {
+        case .display: .largeTitle
+        case .title: .title3
+        case .heading: .headline
+        case .body: .body
+        case .secondary: .subheadline
+        case .meta: .footnote
+        case .small: .caption2
+        }
+    }
+    #endif
 }
 
 /// JetBrains Mono, bundled under the SIL Open Font License (Shared/Fonts). The variable file
@@ -135,7 +198,7 @@ private struct ThemedTitle: ViewModifier {
             .toolbar {
                 if theme.terminal {
                     ToolbarItem(placement: .principal) {
-                        Text(title).font(theme.font(.headline)).foregroundStyle(theme.palette.ink).accessibilityAddTraits(.isHeader)
+                        Text(verbatim: title).font(theme.level(.heading)).foregroundStyle(theme.palette.ink).accessibilityAddTraits(.isHeader)
                     }
                 }
             }
@@ -203,8 +266,8 @@ private struct ThemedRows: ViewModifier {
 extension View {
     func themed() -> some View { modifier(Themed()) }
 
-    func themedTitle(_ title: String, large: Bool = false) -> some View {
-        modifier(ThemedTitle(title: title, large: large))
+    func themedTitle(_ title: LocalizedStringResource, large: Bool = false) -> some View {
+        modifier(ThemedTitle(title: String(localized: title), large: large))
     }
 
     func themedList() -> some View { modifier(ThemedList()) }

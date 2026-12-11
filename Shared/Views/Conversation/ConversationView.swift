@@ -1,17 +1,30 @@
 import SwiftUI
 
-/// One room: the header, the people asking to join, the conversation and the composer. The room
-/// is marked read up to its newest message while it is on screen.
+/// One room: the header, the people asking to join, the conversation and the composer. Each room
+/// keeps its own draft: the view is made again for every room, restores what the person started
+/// writing there, and hands each change to the core at a measured pace. The room is marked read up
+/// to its newest message while that message is in view.
 struct ConversationView: View {
     @Environment(Session.self) private var session
     @Environment(\.theme) private var theme
     @Environment(\.noticeCovered) private var covered
     let room: RoomInfo
-    @State private var draft = ""
+    @State private var draft: String
+    @State private var timeline: Timeline?
     @State private var sheet: Sheet?
     @State private var inviting = false
-    /// Texts on their way to the relay, shown at the end of the conversation until it accepts them.
-    @State private var outgoing: [Outgoing] = []
+    /// The pending hand over of the draft to the core, put off while the person types.
+    @State private var draftSaver: Task<Void, Never>?
+    /// The last send, which the next one waits for, so rapid sends keep their order.
+    @State private var sending: Task<Void, Never>?
+
+    /// How long the draft waits after the last keystroke before the core keeps it.
+    private static let draftPause = Duration.milliseconds(400)
+
+    init(room: RoomInfo) {
+        self.room = room
+        _draft = State(initialValue: room.draft ?? "")
+    }
 
     private enum Sheet: Identifiable {
         case people
@@ -31,22 +44,18 @@ struct ConversationView: View {
         }
     }
 
-    private var title: String { session.displayName(room) ?? "Untitled room" }
+    private var title: String { session.displayName(room) ?? String(localized: "Untitled room") }
     private var waiting: [PendingJoin] { session.pending.filter { $0.roomId == room.roomId } }
 
     var body: some View {
-        let names = ConversationModel.memberNames(room, mine: session.myDevices(in: room), terminal: theme.terminal)
+        let subtitle = self.subtitle
         VStack(spacing: 0) {
             if theme.terminal {
                 Rectangle().fill(theme.palette.separator).frame(height: 1)
             } else {
-                ConversationTitle(title: title, names: names)
+                ConversationTitle(title: title, subtitle: subtitle)
             }
-            MessageList(room: room, outgoing: outgoing) { sheet = .report($0) }
-                // The cards stay pinned while the messages scroll on under them, and the inset lets
-                // the oldest message come fully into view below them.
-                .safeAreaInset(edge: .top, spacing: 0) { JoinRequestCards(waiting: waiting) { sheet = .people } }
-                .overlay(alignment: .bottom) { NoticeToast() }
+            conversation
             Composer(draft: $draft, prompt: prompt, inviting: inviting, invite: createInvite, send: send)
         }
         .background(theme.palette.ground)
@@ -57,7 +66,7 @@ struct ConversationView: View {
         #endif
         .toolbar {
             ConversationHeader(
-                room: room, title: title, names: names, theme: theme,
+                room: room, title: title, subtitle: subtitle, theme: theme,
                 showPeople: { sheet = .people }, invite: createInvite,
                 addPeople: room.peer == nil ? { sheet = .addPeople } : nil, showAppearance: { sheet = .appearance }
             )
@@ -65,8 +74,43 @@ struct ConversationView: View {
         // The notice shows on the sheet over the conversation, so it shows once.
         .environment(\.noticeCovered, covered || sheet != nil)
         .sheet(item: $sheet) { sheetView($0).themed() }
-        .task { await session.refreshMessages(room.roomId) }
-        .task(id: session.messages[room.roomId]?.last?.seq) { await session.markRead(room.roomId) }
+        .task { timeline = await session.openTimeline(room) }
+        .task(id: ReadPoint(timeline)) { await markRead() }
+        .onChange(of: draft) { draftChanged() }
+        .onDisappear(perform: leave)
+    }
+
+    private var conversation: some View {
+        Group {
+            if let timeline {
+                MessageList(room: room, timeline: timeline, actions: actions)
+            } else {
+                Color.clear.frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
+        // The cards stay pinned while the messages scroll on under them, and the inset lets the
+        // oldest message come fully into view below them.
+        .safeAreaInset(edge: .top, spacing: 0) { JoinRequestCards(waiting: waiting) { sheet = .people } }
+        .overlay(alignment: .bottom) { NoticeToast() }
+    }
+
+    /// Under the title: the link to the relay while it is down, then who types or works, then the members.
+    private var subtitle: String {
+        if let state = session.connection.label { return state }
+        let mine = session.myDevices(in: room)
+        let live = ConversationModel.liveMembers(room, session.activity[room.roomId] ?? [], mine: mine)
+        if let first = live.first {
+            return theme.terminal ? "\(ConversationModel.handle(first.name)) ▶ \(first.command)" : first.status
+        }
+        return ConversationModel.memberNames(room, mine: mine, terminal: theme.terminal)
+    }
+
+    private var actions: MessageActions {
+        MessageActions(
+            report: { sheet = .report($0) },
+            retry: { message in Task { await session.retry(message) } },
+            discard: { message in Task { await session.discard(message) } }
+        )
     }
 
     @ViewBuilder
@@ -93,20 +137,60 @@ struct ConversationView: View {
         }
     }
 
-    private func send() {
-        let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty else { return }
-        draft = ""
-        let pending = Outgoing(text: text)
-        outgoing.append(pending)
-        Task {
-            do {
-                try await session.send(text, to: room.roomId)
-            } catch {
-                session.notice = ErrorWording.message(for: error)
-                draft = text
-            }
-            outgoing.removeAll { $0.id == pending.id }
+    /// The room hears that the person types, and the core keeps the draft once typing pauses.
+    private func draftChanged() {
+        let text = draft
+        let roomId = room.roomId
+        session.setTyping(!Composer.isBlank(text), in: roomId)
+        draftSaver?.cancel()
+        draftSaver = Task {
+            try? await Task.sleep(for: Self.draftPause)
+            guard !Task.isCancelled else { return }
+            await session.setDraft(text, in: roomId)
         }
+    }
+
+    /// The field empties at once and the text joins the outbox after the sends before it. A text
+    /// the core could not queue comes back to an empty field.
+    private func send() {
+        let text = draft
+        guard !Composer.isBlank(text) else { return }
+        draftSaver?.cancel()
+        draft = ""
+        let previous = sending
+        let roomId = room.roomId
+        sending = Task {
+            await previous?.value
+            if await !session.send(text, to: roomId), draft.isEmpty { draft = text }
+        }
+    }
+
+    /// Leaving the room keeps a draft still waiting for its pause, and stops typing.
+    private func leave() {
+        if draftSaver != nil {
+            draftSaver?.cancel()
+            let (text, roomId) = (draft, room.roomId)
+            Task { await session.setDraft(text, in: roomId) }
+        }
+        session.setTyping(false, in: room.roomId)
+        if let timeline { session.closeTimeline(timeline) }
+    }
+
+    private func markRead() async {
+        guard let timeline, timeline.settled, timeline.atBottom, let newest = timeline.entries.newestSeq else { return }
+        await session.markRead(room.roomId, upTo: newest)
+    }
+}
+
+/// What marking read depends on: whether the list settled with the newest message in view, and
+/// which message that is.
+private struct ReadPoint: Equatable {
+    let atBottom: Bool
+    let newest: UInt64?
+
+    @MainActor
+    init(_ timeline: Timeline?) {
+        atBottom = timeline.map { $0.settled && $0.atBottom } ?? false
+        newest = timeline?.entries.newestSeq
     }
 }

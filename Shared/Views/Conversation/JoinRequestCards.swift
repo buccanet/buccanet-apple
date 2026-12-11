@@ -14,18 +14,18 @@ struct JoinRequestCards: View {
     var body: some View {
         let cards = waiting.filter { !session.hiddenJoinCards.contains($0.requestId) }
         if !cards.isEmpty {
-            VStack(spacing: 8) {
+            VStack(spacing: Space.sm) {
                 ForEach(cards.prefix(shown), id: \.requestId) { request in
                     if theme.terminal { TerminalJoinLine(request: request) } else { JoinCard(request: request) }
                 }
                 if cards.count > shown {
                     Button("\(cards.count - shown) more waiting to join", action: showPeople)
-                        .font(theme.font(.subheadline, .semibold))
+                        .font(theme.level(.secondary, .semibold))
                         .accessibilityIdentifier("join-waiting")
                 }
             }
-            .padding(.horizontal, 12)
-            .padding(.top, 6)
+            .padding(.horizontal, Space.md)
+            .padding(.top, Space.sm)
             .padding(.bottom, PinnedBand.fade)
             .background { PinnedBand() }
         }
@@ -57,19 +57,19 @@ private struct JoinCard: View {
     let request: PendingJoin
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .top, spacing: 12) {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            HStack(alignment: .top, spacing: Space.md) {
                 Avatar(face: Face(request), size: 44)
                 JoinContext(request: request, emphasis: true)
                 HideCardButton(request: request)
             }
             JoinAnswers(request: request).frame(maxWidth: .infinity, alignment: .trailing)
         }
-        .padding(.leading, 14)
-        .padding(.trailing, 6)
-        .padding(.vertical, 12)
-        .background(theme.palette.joinCard, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .shadow(color: .black.opacity(0.1), radius: 10, y: 3)
+        .padding(.leading, Space.md)
+        .padding(.trailing, Space.sm)
+        .padding(.vertical, Space.md)
+        .background(theme.palette.joinCard, in: RoundedRectangle(cornerRadius: Size.touch / 2, style: .continuous))
+        .elevation(.pinned, terminal: theme.terminal)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("join-request")
     }
@@ -82,22 +82,22 @@ private struct TerminalJoinLine: View {
 
     var body: some View {
         let palette = theme.palette
-        let shape = RoundedRectangle(cornerRadius: 4)
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
+        let shape = RoundedRectangle(cornerRadius: Radius.terminal)
+        VStack(alignment: .leading, spacing: Space.sm) {
+            HStack(alignment: .firstTextBaseline, spacing: Space.sm) {
                 Image(systemName: "person.badge.plus").foregroundStyle(palette.action)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(line).font(theme.font(.body)).foregroundStyle(palette.ink)
-                    Text("# " + session.waitingLine(request).lowercased()).font(theme.font(.subheadline)).foregroundStyle(palette.muted)
+                VStack(alignment: .leading, spacing: Space.xs / 2) {
+                    Text(line).font(theme.level(.body)).foregroundStyle(palette.ink)
+                    Text("# " + session.waitingLine(request).lowercased()).font(theme.level(.secondary)).foregroundStyle(palette.muted)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 HideCardButton(request: request)
             }
-            JoinAnswers(request: request).padding(.leading, 30)
+            JoinAnswers(request: request).padding(.leading, Space.xxl)
         }
-        .padding(.leading, 12)
-        .padding(.trailing, 4)
-        .padding(.vertical, 12)
+        .padding(.leading, Space.md)
+        .padding(.trailing, Space.xs)
+        .padding(.vertical, Space.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(palette.joinCard, in: shape)
         .overlay { shape.strokeBorder(palette.action.opacity(0.5), lineWidth: 1) }
@@ -108,8 +108,8 @@ private struct TerminalJoinLine: View {
     private var line: AttributedString {
         var handle = AttributedString(ConversationModel.handle(request.name))
         handle.foregroundColor = theme.palette.action
-        handle.font = theme.font(.body, .bold)
-        return handle + AttributedString(" wants to join")
+        handle.font = theme.level(.body, .bold)
+        return handle + AttributedString(" " + String(localized: "wants to join"))
     }
 }
 
@@ -124,7 +124,7 @@ private struct HideCardButton: View {
             withAnimation(.easeOut(duration: 0.2)) { session.hideJoinCard(request) }
         } label: {
             Image(systemName: "xmark")
-                .font(theme.font(.footnote, .semibold))
+                .font(theme.level(.meta, .semibold))
                 .foregroundStyle(theme.palette.muted)
                 .frame(width: 44, height: 44)
                 .contentShape(Rectangle())

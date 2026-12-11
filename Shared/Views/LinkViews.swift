@@ -3,14 +3,14 @@ import SwiftUI
 /// A field for a pasted link, with the iOS paste button and the Mac clipboard read on appear.
 /// Links are typed as they are, never corrected.
 struct LinkField: View {
-    let title: String
+    let title: LocalizedStringResource
     @Binding var text: String
     let identifier: String
     /// True for the links this field takes, so the clipboard fills in only those.
     let accepts: (String) -> Bool
 
     var body: some View {
-        TextField(title, text: $text)
+        TextField(String(localized: title), text: $text)
             .autocorrectionDisabled()
             #if os(iOS)
             .textInputAutocapitalization(.never)
@@ -32,19 +32,21 @@ struct LinkCard: View {
     @Environment(\.theme) private var theme
     let link: String
     let identifier: String
-    let note: String
+    let note: LocalizedStringResource
     @State private var copied = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Space.sm) {
             Text(link)
                 .font(Theme.mono(.footnote))
                 .foregroundStyle(theme.palette.ink)
                 .lineLimit(3)
                 .textSelection(.enabled)
                 .accessibilityIdentifier(identifier)
-            Text(copied ? "Copied. \(note)" : note).font(theme.font(.footnote)).foregroundStyle(theme.palette.muted)
-            HStack(spacing: 20) {
+            Text(verbatim: copied ? String(localized: "Copied. \(String(localized: note))") : String(localized: note))
+                .font(theme.level(.meta))
+                .foregroundStyle(theme.palette.muted)
+            HStack(spacing: Space.xl) {
                 Button("Copy", systemImage: "doc.on.doc") {
                     Clipboard.copy(link)
                     copied = true
@@ -55,7 +57,7 @@ struct LinkCard: View {
                     .buttonStyle(.borderless)
                 #endif
             }
-            .font(theme.font(.body, .semibold))
+            .font(theme.level(.body, .semibold))
         }
         .onAppear {
             Clipboard.copy(link)

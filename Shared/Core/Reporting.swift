@@ -18,12 +18,12 @@ struct ReportTarget: Identifiable {
 enum Reporting {
     /// The reasons in the order the sheet lists them, with their titles.
     static let reasons: [(reason: ReportReason, title: String)] = [
-        (.spam, "Spam"),
-        (.harassment, "Harassment or bullying"),
-        (.sexualContent, "Sexual content"),
-        (.violence, "Violence or threats"),
-        (.illegalContent, "Illegal content"),
-        (.other, "Something else"),
+        (.spam, String(localized: "Spam")),
+        (.harassment, String(localized: "Harassment or bullying")),
+        (.sexualContent, String(localized: "Sexual content")),
+        (.violence, String(localized: "Violence or threats")),
+        (.illegalContent, String(localized: "Illegal content")),
+        (.other, String(localized: "Something else")),
     ]
 
     /// The core keeps 2,000 characters of the reporter's words.
@@ -62,7 +62,8 @@ enum Reporting {
 
     /// The notice once the report left, and the block after it when the person asked for one.
     static func sentNotice(name: String, blocked: Bool) -> String {
-        let review = "The Buccanet maintainers review it within 24 hours."
-        return blocked ? "Report sent. \(name) is blocked. \(review)" : "Report sent. \(review)"
+        blocked
+            ? String(localized: "Report sent. \(name) is blocked. The Buccanet maintainers review it within 24 hours.")
+            : String(localized: "Report sent. The Buccanet maintainers review it within 24 hours.")
     }
 }

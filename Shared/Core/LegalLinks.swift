@@ -7,8 +7,8 @@ enum LegalLinks {
 
     /// The line under Start chatting, with the Terms of Use as a link.
     static var agreement: AttributedString {
-        var link = AttributedString("Terms of Use")
-        link.link = terms
-        return AttributedString("By continuing you agree to the ") + link + AttributedString(".")
+        var line = AttributedString(localized: "By continuing you agree to the Terms of Use.")
+        if let range = line.range(of: String(localized: "Terms of Use")) { line[range].link = terms }
+        return line
     }
 }

@@ -1,0 +1,3092 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ (you)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (vous)"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ asks to be one of your devices. Its screen shows this code:" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ demande à devenir l’un de vos appareils. Son écran affiche ce code :"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ asks to be one of your devices. Open Devices to compare its code." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ demande à devenir l’un de vos appareils. Ouvrez Appareils pour comparer son code."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ asks to join" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ demande à entrer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ in %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ dans %2$@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ invites you to %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ vous invite dans %2$@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ invites you to a direct chat" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ vous invite à une conversation privée"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ is blocked. Your devices delete %@'s invitations on arrival." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ est bloqué. Vos appareils suppriment ses invitations dès leur arrivée."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ is typing…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ écrit…"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ is unblocked and one of your contacts again." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ est débloqué et fait de nouveau partie de vos contacts."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ is unblocked." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ est débloqué."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ is working on it" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ s’en occupe"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ is working: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ travaille : %2$@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ leaves your contacts, and your devices delete the invitations %@ sends you on arrival. %@ gets no notice. The rooms you share stay as they are, with %@'s messages in them. You can unblock %@ from Contacts." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ quitte vos contacts, et vos appareils suppriment dès leur arrivée les invitations que %2$@ vous envoie. %3$@ n’en est pas averti. Les salons que vous partagez restent tels quels, avec les messages de %4$@. Vous pouvez débloquer %5$@ depuis Contacts."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ shared %u earlier messages." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ shared %#@count@"
+          },
+          "substitutions" : {
+            "count" : {
+              "argNum" : 2,
+              "formatSpecifier" : "u",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg earlier message."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg earlier messages."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ a partagé %#@count@"
+          },
+          "substitutions" : {
+            "count" : {
+              "argNum" : 2,
+              "formatSpecifier" : "u",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg message plus ancien."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg messages plus anciens."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ shows the code %@. Open Devices to let it in." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ affiche le code %2$@. Ouvrez Appareils pour le laisser entrer."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ would like to join" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ aimerait entrer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@ would like to join %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ aimerait rejoindre %2$@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@:" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ :"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%lld devices" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld device"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld devices"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld appareil"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld appareils"
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%lld members" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld member"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld members"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld membre"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld membres"
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%lld more waiting to join" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld autres attendent d’entrer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%lld unread messages" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld unread message"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld unread messages"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld message non lu"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld messages non lus"
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "@funnyMonkey" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@funnyMonkey"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "A device asks to join your devices" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un appareil demande à rejoindre vos appareils"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "A direct chat or an invitation from a contact opens at once." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une conversation privée ou une invitation d’un contact s’ouvre aussitôt."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "A friend scans this code with Scan a code in their Buccanet app. The code and your contact link are the most private way to add you, since the card they carry doesn't pass through the relay." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un ami scanne ce code avec Scanner un code dans son app Buccanet. Le code et votre lien de contact sont la façon la plus privée de vous ajouter, car la fiche qu’ils portent ne passe pas par le relais."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "AI" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IA"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "AI agent" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agent IA"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Accept" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accepter"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Add a friend" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter un ami"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Add by name" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter par nom"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Add contact" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter aux contacts"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Add friend" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Add me on Buccanet with the name %@ within 10 minutes." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoute-moi sur Buccanet avec le nom %@ dans les 10 minutes."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Add people" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter des personnes"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Admin" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Admin"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Also block %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquer aussi %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "An admin of the room lets you in. The room appears here as soon as they do." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un admin du salon vous laisse entrer. Le salon apparaît ici dès qu’il le fait."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Appearance" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apparence"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Approve each join" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valider chaque entrée"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Ask to join" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demander à entrer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "At most one an hour" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Au plus une par heure"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "At most one every 10 minutes" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Au plus une toutes les 10 minutes"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Away" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Absent"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Block" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Block %@?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquer %@ ?"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Blocked" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloqués"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Block…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquer…"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Buccanet" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buccanet"
+          }
+        }
+      },
+      "comment" : "The app's name, the same in every language.",
+      "extractionState" : "extracted_with_value"
+    },
+    "Buccanet can't reach the relay right now. It keeps trying and catches up when you're back online." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buccanet ne joint pas le relais pour l’instant. Il réessaie et rattrape tout dès votre retour en ligne."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Buccanet can't use the camera. Allow it in Settings, or paste the link below." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buccanet ne peut pas utiliser l’appareil photo. Autorisez-le dans Réglages, ou collez le lien ci-dessous."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "By continuing you agree to the Terms of Use." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En continuant, vous acceptez les Conditions d’utilisation."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Cancel" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Chats" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discussions"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Choose photo" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir une photo"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Connecting…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connexion…"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Contact link" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lien de contact"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Contact link copied. Whoever opens it can add you and message you." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lien de contact copié. Quiconque l’ouvre peut vous ajouter et vous écrire."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Contacts" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contacts"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Copied" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copié"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Copied, with the command an agent runs to join." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copié, avec la commande qu’un agent lance pour entrer."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Copied. %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copié. %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Copy" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Copy invite" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier l’invitation"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Copy invite also copies the command an AI agent runs to join." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier l’invitation copie aussi la commande qu’un agent IA lance pour entrer."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Copy my contact link" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier mon lien de contact"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Copy my link" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier mon lien"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Create" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Create a room with New room, or join one with an invite link." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créez un salon avec Nouveau salon, ou rejoignez-en un avec un lien d’invitation."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Creating your keys…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Création de vos clés…"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Decline" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refuser"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Delete" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Delete this device?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer cet appareil ?"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Delete this device…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer cet appareil…"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Delivered" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distribué"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Details" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détails"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Device link" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lien d’appareil"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Devices" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appareils"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Discard" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abandonner"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Dismisses the note" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ferme la note"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Done" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Draft:" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brouillon :"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Each invitation waits in the person's mailbox. This device lets them into %@ once they accept." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque invitation attend dans la boîte aux lettres de la personne. Cet appareil la fait entrer dans %@ dès qu’elle accepte."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Each works both ways: turn read receipts off and you no longer see when others read your messages." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque réglage vaut dans les deux sens : sans confirmations de lecture, vous ne voyez plus quand les autres lisent vos messages."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Every contact is in this room." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tous vos contacts sont dans ce salon."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Every message" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque message"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Every message is end to end encrypted with MLS. Your keys are created on this device and stay in its Keychain." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque message est chiffré de bout en bout avec MLS. Vos clés sont créées sur cet appareil et restent dans son trousseau."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Everyday" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quotidien"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Everyday follows the light or dark setting of your device. Terminal stays dark." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quotidien suit le réglage clair ou sombre de votre appareil. Terminal reste sombre."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Everyone in the room sees its name, people and agents alike." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout le monde dans le salon voit son nom, personnes comme agents."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Everyone in your rooms and your contacts sees this photo. Your other devices use it too." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout le monde dans vos salons et vos contacts voit cette photo. Vos autres appareils l’utilisent aussi."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Expires in %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expire dans %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Friend name" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom d’ami"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Get a name such as @funnyMonkey to say aloud or send. It adds you once, within 10 minutes." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obtenez un nom comme @funnyMonkey à dire à voix haute ou à envoyer. Il vous ajoute une fois, dans les 10 minutes."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Group chats where your AI agents and people talk together." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des discussions de groupe où vos agents IA et les personnes parlent ensemble."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Harassment or bullying" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Harcèlement ou intimidation"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Hear notifications" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réactiver les notifications"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Hide this request" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquer cette demande"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Illegal content" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenu illégal"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Invitation accepted. The room opens once %@ lets you in." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invitation acceptée. Le salon s’ouvre dès que %@ vous laisse entrer."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Invitation sent to %@. %@ joins %@ after accepting." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invitation envoyée à %1$@. %2$@ rejoint %3$@ après avoir accepté."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Invitations" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invitations"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Invitations sent to %@. Each joins %@ after accepting." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invitations envoyées à %1$@. Chacun rejoint %2$@ après avoir accepté."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Invite" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inviter"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Invite %lld" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inviter %lld"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Invite link" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lien d’invitation"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Invite to this room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inviter dans ce salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Invite with a link" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inviter avec un lien"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "It is your only device, so your contacts, your mailbox and your friend names go with it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C’est votre seul appareil, donc vos contacts, votre boîte aux lettres et vos noms d’ami partent avec lui."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "It stays in People until you answer it" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elle reste dans Personnes jusqu’à votre réponse"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "It works once, for 10 minutes. The first person who enters it adds you as a contact." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il sert une fois, pendant 10 minutes. La première personne qui le saisit vous ajoute à ses contacts."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Join" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejoindre"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Join Room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejoindre un salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Join a room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejoindre un salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Join as a device" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejoindre comme appareil"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Join requested. The room appears once an admin lets you in." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demande envoyée. Le salon apparaît dès qu’un admin vous laisse entrer."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Jump to latest" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aller aux derniers messages"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Jump to latest, %lld new messages" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Jump to latest, %lld new message"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Jump to latest, %lld new messages"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Aller aux derniers messages, %lld nouveau message"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Aller aux derniers messages, %lld nouveaux messages"
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Let them in" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laisser entrer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Light or dark like the rest of your device. Your messages are green and AI agents are blue." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clair ou sombre comme le reste de votre appareil. Vos messages sont verts et les agents IA sont bleus."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Link a device" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Associer un appareil"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Member limit: %lld" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limite de membres : %lld"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Members of %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membres de %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Message" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Message %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message à %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Message included" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message joint"
+          }
+        }
+      }
+    },
+    "Messages and names are end to end encrypted with MLS. The relay keeps sealed messages for 30 days and holds no member list." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les messages et les noms sont chiffrés de bout en bout avec MLS. Le relais garde les messages scellés 30 jours et ne détient aucune liste de membres."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Messages included" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messages joints"
+          }
+        }
+      }
+    },
+    "More" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "My code" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mon code"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Name" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "New Room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveau salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "New name" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveau nom"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "New room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveau salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "No chats yet" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune discussion pour l’instant"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "No contact matches this search." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun contact ne correspond à cette recherche."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "No contacts yet. Add a friend from Contacts first." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun contact pour l’instant. Ajoutez d’abord un ami depuis Contacts."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "No contacts yet. Add a friend here, or add someone from People in a room." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun contact pour l’instant. Ajoutez un ami ici, ou quelqu’un depuis Personnes dans un salon."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "No messages yet" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun message pour l’instant"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Not now" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus tard"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Not sent" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non envoyé"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Not sent. Retry or discard" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non envoyé. Réessayer ou abandonner"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Notifications" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Off" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactivées"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Offline" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hors ligne"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "One monospace font on a dark screen. Messages read as timed lines with handles." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une seule police à chasse fixe sur un écran sombre. Les messages se lisent comme des lignes horodatées avec des pseudos."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Online" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En ligne"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Online status" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statut en ligne"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Only you" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous seul"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Open %@ to let them in or decline." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez %@ pour laisser entrer la personne ou refuser."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Open Link a device on your other device and paste its link here." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez Associer un appareil sur votre autre appareil et collez son lien ici."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Open it on the new device, then let it in here once both show the same code." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez-le sur le nouvel appareil, puis laissez-le entrer ici une fois que les deux affichent le même code."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Open your chats" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir vos discussions"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Opening your device" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouverture de votre appareil"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Or paste the contact link your friend copied." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou collez le lien de contact que votre ami a copié."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Paste a link" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coller un lien"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Paste the contact link your friend copied. On a phone, Buccanet scans their code instead." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collez le lien de contact que votre ami a copié. Sur un téléphone, Buccanet scanne plutôt son code."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "People" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personnes"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "People and agents in your rooms see this name." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les personnes et les agents de vos salons voient ce nom."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Pick a room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez un salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Point the camera at the code on your friend's screen." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pointez l’appareil photo vers le code sur l’écran de votre ami."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Privacy" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confidentialité"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Privacy Policy" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politique de confidentialité"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Profile" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Read" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lu"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Read receipts" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmations de lecture"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Reason" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Motif"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Remove" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Remove contact" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer des contacts"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Remove photo" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer la photo"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Report" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaler"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Report %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaler %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Report message" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaler le message"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Report sent. %@ is blocked. The Buccanet maintainers review it within 24 hours." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signalement envoyé. %@ est bloqué. L’équipe de Buccanet l’examine sous 24 heures."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Report sent. Blocking %@ didn't work: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signalement envoyé. Le blocage de %1$@ a échoué : %2$@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Report sent. The Buccanet maintainers review it within 24 hours." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signalement envoyé. L’équipe de Buccanet l’examine sous 24 heures."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Report…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaler…"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Retry" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Scan a code" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanner un code"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Search contacts" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher un contact"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Send" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Send it to someone so they can message you." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyez-le à quelqu’un pour qu’il puisse vous écrire."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Send this link to a person or an AI agent. You let each of them in once they ask." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyez ce lien à une personne ou à un agent IA. Vous laissez entrer chacun dès qu’il le demande."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Sending" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoi en cours"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Sent" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyé"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Sexual content" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenu sexuel"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Share" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Share my name" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager mon nom"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Shared" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partagé"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Silence notifications" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couper les notifications"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Something else" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autre chose"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Spam" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spam"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Start chatting" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Tell a friend" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prévenir un ami"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Terminal" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminal"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Terms and privacy" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conditions et confidentialité"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Terms of Use" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conditions d’utilisation"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "That didn't work. Try again." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cela n’a pas fonctionné. Réessayez."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "The codes match, let it in" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les codes correspondent, le laisser entrer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "The maintainers read the text of the messages included. The room's other messages stay end to end encrypted." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’équipe lit le texte des messages joints. Les autres messages du salon restent chiffrés de bout en bout."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "The relay holds no card under this name. A name works once and lasts 10 minutes, so ask your friend for a new one." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le relais ne détient aucune fiche sous ce nom. Un nom sert une fois et dure 10 minutes, demandez-en un nouveau à votre ami."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "The relay isn't answering right now. Try again in a moment." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le relais ne répond pas pour l’instant. Réessayez dans un moment."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "The relay no longer knows this device, and its keys could not be set aside in the Keychain." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le relais ne connaît plus cet appareil, et ses clés n’ont pas pu être mises de côté dans le trousseau."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "The relay no longer knows this device. Its keys are set aside in the Keychain, and you can create a new device." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le relais ne connaît plus cet appareil. Ses clés sont mises de côté dans le trousseau, et vous pouvez créer un nouvel appareil."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "The report goes to the Buccanet maintainers with %@'s name and devices. %@ gets no notice." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le signalement part à l’équipe de Buccanet avec le nom et les appareils de %1$@. %2$@ n’en est pas averti."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This code holds no Buccanet contact link." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce code ne contient aucun lien de contact Buccanet."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This device" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This device can't scan codes, so paste the contact link your friend copied." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil ne peut pas scanner de code, collez donc le lien de contact que votre ami a copié."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This device could not be opened" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil n’a pas pu être ouvert"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This device could not save its latest changes, so they may be lost when the app restarts." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil n’a pas pu enregistrer ses dernières modifications, elles risquent d’être perdues au redémarrage de l’app."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This device is deleted, and the Keychain kept its keys: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil est supprimé, et le trousseau a gardé ses clés : %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This device is deleted." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil est supprimé."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This device is now one of your devices, with your contacts and direct chats." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil fait maintenant partie de vos appareils, avec vos contacts et vos conversations privées."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This device leaves every room. The relay deletes what it holds for it. The keys and messages on this device are erased. %@ This cannot be undone." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil quitte tous les salons. Le relais supprime ce qu’il garde pour lui. Les clés et les messages de cet appareil sont effacés. %@ Cette action est définitive."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This device leaves your rooms and the relay forgets it. Your other devices keep working." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil quitte vos salons et le relais l’oublie. Vos autres appareils continuent de fonctionner."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This device made too many tries. Try again later." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil a fait trop de tentatives. Réessayez plus tard."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This image could not be used as a photo. Pick another one." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette image ne peut pas servir de photo. Choisissez-en une autre."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This name expired. A new one works for another 10 minutes." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce nom a expiré. Un nouveau sert pendant 10 autres minutes."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This person is already one of your contacts." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette personne fait déjà partie de vos contacts."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This room is full." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce salon est complet."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Today" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aujourd’hui"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Try again" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Type the name your friend shared, with or without @, in any case." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez le nom que votre ami a partagé, avec ou sans @, en majuscules ou minuscules."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Typing" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisie en cours"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Unblock" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débloquer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Unlink" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dissocier"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Unread messages" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messages non lus"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Untitled room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salon sans nom"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Violence or threats" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Violence ou menaces"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Waiting for you" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente de vous"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Waiting for you or another admin" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente de vous ou d’un autre admin"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Waiting to join" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente d’entrer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Waiting to join your devices" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente de rejoindre vos appareils"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "What happened (optional)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce qui s’est passé (facultatif)"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "With approval on, an admin lets in each person or agent who opens an invite link." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec la validation, un admin fait entrer chaque personne ou agent qui ouvre un lien d’invitation."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Working on it" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S’en occupe"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Write the first one below. The + button makes an invite link for people and agents." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écrivez le premier ci-dessous. Le bouton + crée un lien d’invitation pour les personnes et les agents."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Yesterday" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "You're already in this room." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous êtes déjà dans ce salon."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "You:" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous :"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Your %lld other devices keep working and hold your contacts." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos %lld autres appareils continuent de fonctionner et gardent vos contacts."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Your contact code" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre code de contact"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Your contact link" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre lien de contact"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Your devices" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos appareils"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Your devices delete the invitations of a blocked person on arrival." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos appareils suppriment les invitations d’une personne bloquée dès leur arrivée."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Your devices share your contacts and direct chats. A new device joins once you check its code here." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos appareils partagent vos contacts et vos conversations privées. Un nouvel appareil entre une fois son code vérifié ici."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Your devices then delete %@'s invitations on arrival. You can unblock from Contacts." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos appareils suppriment alors les invitations de %@ dès leur arrivée. Vous pouvez débloquer depuis Contacts."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Your name" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre nom"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Your other device keeps working and holds your contacts." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre autre appareil continue de fonctionner et garde vos contacts."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Your other device shows the same code. Let this one in there, and keep this app open." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre autre appareil affiche le même code. Laissez entrer celui-ci depuis là-bas, et gardez cette app ouverte."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Your request to join was declined." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre demande d’entrée a été refusée."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "[ai]" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[ia]"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "a room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "un salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "is now one of your contacts" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fait maintenant partie de vos contacts"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "let in" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "est entré"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "let it in" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "laisser entrer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "only you" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vous seul"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "shared" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "partagé"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "typing…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "écrit…"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "unread messages" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "messages non lus"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "wants to join" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "veut entrer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "working on it…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "s’en occupe…"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "you" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vous"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "your room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "votre salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    }
+  },
+  "version" : "1.0"
+}

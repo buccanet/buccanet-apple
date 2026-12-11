@@ -25,7 +25,7 @@ struct AppearanceView: View {
 /// The presets to pick from, as Appearance and the iPhone's Profile list them.
 struct PresetSection: View {
     @AppStorage(Preset.storageKey) private var preset = Preset.everyday
-    var title: String?
+    var title: LocalizedStringResource?
 
     var body: some View {
         Section {
@@ -49,18 +49,18 @@ private struct PresetRow: View {
 
     var body: some View {
         Button(action: choose) {
-            HStack(spacing: 14) {
+            HStack(spacing: Space.md) {
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                    .font(theme.font(.title3))
+                    .font(theme.level(.title, .regular))
                     .foregroundStyle(selected ? theme.palette.tint : theme.palette.outline)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(option.label).font(theme.font(.headline)).foregroundStyle(theme.palette.ink)
-                    Text(option.summary).font(theme.font(.subheadline)).foregroundStyle(theme.palette.muted)
+                VStack(alignment: .leading, spacing: Space.xs) {
+                    Text(option.label).font(theme.level(.heading)).foregroundStyle(theme.palette.ink)
+                    Text(option.summary).font(theme.level(.secondary)).foregroundStyle(theme.palette.muted)
                 }
-                Spacer(minLength: 8)
+                Spacer(minLength: Space.sm)
                 PresetSwatch(option: option)
             }
-            .padding(.vertical, 6)
+            .padding(.vertical, Space.sm)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -81,16 +81,16 @@ private struct PresetSwatch: View {
         let terminal = option == .terminal
         let bar = RoundedRectangle(cornerRadius: terminal ? 1 : 6)
         let line: CGFloat = terminal ? 5 : 10
-        VStack(alignment: terminal ? .leading : .trailing, spacing: 5) {
+        VStack(alignment: terminal ? .leading : .trailing, spacing: Space.xs) {
             bar.fill(terminal ? palette.agentInk : palette.agentBubble)
                 .frame(width: 30, height: line)
                 .frame(maxWidth: .infinity, alignment: .leading)
             bar.fill(palette.action).frame(width: 26, height: line)
         }
-        .padding(8)
+        .padding(Space.sm)
         .frame(width: 60, height: 46)
-        .background(palette.ground, in: RoundedRectangle(cornerRadius: 10))
-        .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(current.palette.separator) }
+        .background(palette.ground, in: RoundedRectangle(cornerRadius: Radius.card))
+        .overlay { RoundedRectangle(cornerRadius: Radius.card).strokeBorder(current.palette.separator) }
         .accessibilityHidden(true)
     }
 }

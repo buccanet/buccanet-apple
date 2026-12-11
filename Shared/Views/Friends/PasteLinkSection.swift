@@ -20,18 +20,18 @@ struct PasteLinkSection: View {
         } header: {
             SectionTitle("Paste a link")
         } footer: {
-            SectionFooter(footer)
+            SectionFooter(verbatim: footer)
         }
         .themedRows()
     }
 
     private var footer: String {
         #if os(macOS)
-        "Paste the contact link your friend copied. On a phone, Buccanet scans their code instead."
+        String(localized: "Paste the contact link your friend copied. On a phone, Buccanet scans their code instead.")
         #else
         cannotScan
-            ? "This device can't scan codes, so paste the contact link your friend copied."
-            : "Or paste the contact link your friend copied."
+            ? String(localized: "This device can't scan codes, so paste the contact link your friend copied.")
+            : String(localized: "Or paste the contact link your friend copied.")
         #endif
     }
 

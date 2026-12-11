@@ -21,7 +21,7 @@ struct DeleteDeviceSection: View {
                 #if os(macOS)
                 .rowButton()
                 #else
-                .font(theme.font(.body))
+                .font(theme.level(.body))
                 .foregroundStyle(theme.palette.error)
                 #endif
                 .disabled(busy)
