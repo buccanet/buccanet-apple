@@ -34,11 +34,6 @@ struct MediaViewer: View {
             selection = start.id
         }
         .task(id: selection) { await prepareFile() }
-        #if os(macOS)
-        .onKeyPress(.leftArrow) { step(-1) }
-        .onKeyPress(.rightArrow) { step(1) }
-        .onKeyPress(.escape) { dismiss(); return .handled }
-        #endif
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("media-viewer")
     }
@@ -65,6 +60,7 @@ struct MediaViewer: View {
     private var bar: some View {
         HStack(spacing: Space.md) {
             ViewerButton(symbol: "xmark", label: "Close") { dismiss() }
+                .keyboardShortcut(.cancelAction)
                 .accessibilityIdentifier("viewer-close")
             if let current {
                 VStack(alignment: .leading, spacing: 0) {
@@ -75,8 +71,12 @@ struct MediaViewer: View {
             }
             Spacer()
             #if os(macOS)
-            ViewerButton(symbol: "chevron.left", label: "Previous") { _ = step(-1) }.disabled(index == 0)
-            ViewerButton(symbol: "chevron.right", label: "Next") { _ = step(1) }.disabled(index == items.count - 1)
+            ViewerButton(symbol: "chevron.left", label: "Previous") { step(-1) }
+                .keyboardShortcut(.leftArrow, modifiers: [])
+                .disabled(index == 0)
+            ViewerButton(symbol: "chevron.right", label: "Next") { step(1) }
+                .keyboardShortcut(.rightArrow, modifiers: [])
+                .disabled(index == items.count - 1)
             #endif
             if let file {
                 ShareLink(item: file) { ViewerSymbol(symbol: "square.and.arrow.up") }
@@ -92,12 +92,10 @@ struct MediaViewer: View {
 
     private var index: Int { items.firstIndex { $0.id == selection } ?? 0 }
 
-    @discardableResult
-    private func step(_ by: Int) -> KeyPress.Result {
+    private func step(_ by: Int) {
         let next = index + by
-        guard items.indices.contains(next) else { return .ignored }
+        guard items.indices.contains(next) else { return }
         selection = items[next].id
-        return .handled
     }
 
     /// Dragging down while the picture is at its normal size pulls it away; far enough closes it,
