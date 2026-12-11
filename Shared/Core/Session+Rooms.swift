@@ -1,0 +1,105 @@
+import Foundation
+
+/// Polls, events, a room's settings and photo, and checking a member by safety number. Messages
+/// show at once in the conversation on screen; the core sends them and reverts a change the relay
+/// refuses.
+extension Session {
+    func queuePoll(_ question: String, options: [String], multiple: Bool, in roomId: String) async -> Bool {
+        await perform { client in
+            self.timelines[roomId]?.show(queued: try await client.queuePoll(roomId: roomId, question: question, options: options, multiple: multiple))
+        }
+    }
+
+    func vote(_ choices: [UInt32], in message: ChatMessage) async {
+        await perform { client in
+            self.timelines[message.roomId]?.update(try await client.vote(roomId: message.roomId, messageId: message.id, choices: choices))
+        }
+    }
+
+    func closePoll(_ message: ChatMessage) async {
+        await perform { client in
+            self.timelines[message.roomId]?.update(try await client.closePoll(roomId: message.roomId, messageId: message.id))
+        }
+    }
+
+    func queueEvent(_ event: EventInfo, in roomId: String) async -> Bool {
+        await perform { client in
+            let message = try await client.queueEvent(roomId: roomId, event: event)
+            self.timelines[roomId]?.show(queued: message)
+            EventReminders.schedule(message)
+        }
+    }
+
+    func updateEvent(_ message: ChatMessage, to event: EventInfo) async -> Bool {
+        await perform { client in
+            let updated = try await client.updateEvent(roomId: message.roomId, messageId: message.id, event: event)
+            self.timelines[message.roomId]?.update(updated)
+            EventReminders.schedule(updated)
+        }
+    }
+
+    func rsvp(_ answer: RsvpAnswer, to message: ChatMessage) async {
+        await perform { client in
+            let updated = try await client.rsvp(roomId: message.roomId, messageId: message.id, answer: answer)
+            self.timelines[message.roomId]?.update(updated)
+            EventReminders.schedule(updated)
+        }
+    }
+
+    func setRoomSettings(_ roomId: String, _ edit: SettingsEdit) async throws {
+        _ = try await client?.setRoomSettings(roomId: roomId, edit: edit)
+        await refreshRooms()
+    }
+
+    func setRoomDescription(_ roomId: String, _ text: String) async throws {
+        _ = try await client?.setRoomDescription(roomId: roomId, description: text)
+        await refreshRooms()
+    }
+
+    func renameRoom(_ roomId: String, _ title: String) async throws {
+        _ = try await client?.renameRoom(roomId: roomId, title: title)
+        await refreshRooms()
+    }
+
+    /// Sets the room's photo from a picked image, cropped to its centre square under 64 KB.
+    func setRoomPhoto(_ roomId: String, from data: Data) async throws {
+        let jpeg = try ProfilePhoto.jpeg(from: data)
+        _ = try await client?.setRoomPhoto(roomId: roomId, bytes: jpeg)
+        await refreshRooms()
+    }
+
+    func roomPhoto(_ roomId: String) async -> Data? {
+        (try? await client?.roomPhoto(roomId: roomId)) ?? nil
+    }
+
+    func safetyNumber(of deviceId: String) async -> String? {
+        try? await client?.safetyNumber(deviceId: deviceId)
+    }
+
+    func setVerified(_ deviceId: String, _ verified: Bool) async throws {
+        try await client?.setVerified(deviceId: deviceId, verified: verified)
+        await refreshRooms()
+    }
+
+    /// The messages this device holds in a room, oldest first, for its shared media, links and files.
+    func heldMessages(in roomId: String) async -> [ChatMessage] {
+        (try? await client?.messages(roomId: roomId, afterSeq: 0)) ?? []
+    }
+
+    /// Leaves a room: its messages stop and its keys are deleted on this device.
+    func leaveRoom(_ roomId: String) async throws {
+        try await client?.leaveRoom(roomId: roomId)
+        if selectedRoom == roomId { selectedRoom = nil }
+        await refreshRooms()
+    }
+
+    func setAdmin(_ member: MemberInfo, in roomId: String, _ admin: Bool) async throws {
+        _ = try await client?.setAdmin(roomId: roomId, deviceId: member.deviceId, admin: admin)
+        await refreshRooms()
+    }
+
+    func removeMember(_ member: MemberInfo, from roomId: String) async throws {
+        try await client?.removeMember(roomId: roomId, deviceId: member.deviceId)
+        await refreshRooms()
+    }
+}

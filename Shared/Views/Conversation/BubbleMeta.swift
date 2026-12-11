@@ -13,18 +13,33 @@ extension Delivery {
     }
 }
 
-/// The time of a message and, for the person's own, its ticks: at the foot of the bubble.
+/// The foot of a bubble: a timer when the message disappears, a star and a pin when it has them,
+/// Edited once its author changed it, the time, and for the person's own the ticks. Each mark has
+/// its own place, so none covers the ticks.
 struct BubbleMeta: View {
     @Environment(\.theme) private var theme
+    let message: ChatMessage
     let time: String
-    let delivery: Delivery?
     let ink: Color
 
     var body: some View {
         HStack(spacing: Space.xs) {
-            if !time.isEmpty { Text(time).font(theme.level(.small)) }
-            if let delivery { DeliveryMark(delivery: delivery) }
+            if message.expiresAtMs != nil {
+                Image(systemName: "timer").accessibilityLabel("Disappears")
+            }
+            if message.starred {
+                Image(systemName: "star.fill").accessibilityLabel("Starred").accessibilityIdentifier("starred-mark")
+            }
+            if message.pinned {
+                Image(systemName: "pin.fill").accessibilityLabel("Pinned")
+            }
+            if message.editedAt != nil && !message.deleted {
+                Text("Edited").accessibilityIdentifier("edited-label")
+            }
+            if !time.isEmpty { Text(time) }
+            if let delivery = message.delivery { DeliveryMark(delivery: delivery) }
         }
+        .font(theme.level(.small))
         .foregroundStyle(ink)
         .accessibilityElement(children: .combine)
     }

@@ -44,7 +44,8 @@ struct MessageList: View {
                 // A page that leaves the oldest message within reach reads the one before it too.
                 .task(id: timeline.entries.oldestSeq) { if timeline.nearOldest { await timeline.loadOlder() } }
                 .onChange(of: rows.last?.id) { if timeline.atBottom { scrollDown(proxy) } }
-                .onChange(of: timeline.sentCount) { scrollDown(proxy) }
+                // The sent text's row lays out first, so the list goes down to it and not above it.
+                .onChange(of: timeline.sentCount) { Task { await Task.yield(); scrollDown(proxy) } }
                 .onChange(of: timeline.returnCount) { scrollDown(proxy) }
                 .onChange(of: timeline.focus) {
                     guard let focus = timeline.focus else { return }

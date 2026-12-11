@@ -50,7 +50,7 @@ struct ScanCodeSection: View {
 }
 
 /// The camera in a sheet, with Cancel. The first QR code it reads closes it.
-private struct ScannerSheet: View {
+struct ScannerSheet: View {
     @Environment(\.dismiss) private var dismiss
     let found: (String) -> Void
 

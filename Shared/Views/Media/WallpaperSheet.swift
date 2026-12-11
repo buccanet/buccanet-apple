@@ -125,7 +125,11 @@ private struct WallpaperPreview: View {
             if own { Spacer(minLength: Space.xxl) }
             HStack(alignment: .lastTextBaseline, spacing: Space.sm) {
                 Text(text).font(theme.level(.body)).foregroundStyle(own ? look.ownInk(palette) : palette.ink)
-                BubbleMeta(time: MessageTime.clock(.now, twentyFour: false), delivery: delivery, ink: own ? look.ownMeta(palette) : palette.muted)
+                HStack(spacing: Space.xs) {
+                    Text(MessageTime.clock(.now, twentyFour: false)).font(theme.level(.small))
+                    if let delivery { DeliveryMark(delivery: delivery) }
+                }
+                .foregroundStyle(own ? look.ownMeta(palette) : palette.muted)
             }
             .padding(.horizontal, Space.md)
             .padding(.vertical, Space.sm)

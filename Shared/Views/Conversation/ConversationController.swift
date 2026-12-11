@@ -1,0 +1,286 @@
+import Foundation
+import Observation
+
+/// What one open conversation is doing besides showing messages: the draft and whether it answers
+/// or edits a message, the message whose actions are open, the messages selected, the sheet on
+/// screen and the deletion that can still be undone. Views read it from the environment and act
+/// through it; it acts on messages through the session.
+@MainActor
+@Observable
+final class ConversationController {
+    let roomId: String
+    /// Set when the conversation appears, from the environment.
+    @ObservationIgnored weak var session: Session?
+    /// The conversation's messages once read, for jumps to a quoted or pinned message.
+    @ObservationIgnored weak var timeline: Timeline?
+
+    var draft: String
+    /// The message the next send answers, shown as a quote card above the composer.
+    var replyTo: ChatMessage?
+    /// The message the composer edits; the draft waits in `keptDraft` meanwhile.
+    private(set) var editing: ChatMessage?
+    @ObservationIgnored private var keptDraft = ""
+    /// The message whose actions are open, with what the person may do to it.
+    var focused: FocusedMessage?
+    /// The messages selected, by id; nil outside selection.
+    private(set) var selection: [String: ChatMessage]?
+    /// What the core allows for each message selected, read as it joins the selection.
+    private(set) var selectionAllowed: [String: MessageActions] = [:]
+    var sheet: ConversationSheet?
+    /// A question asked in the conversation before a change: how long to pin, or how to delete.
+    var question: ConversationQuestion?
+    /// Messages deleted for the person, which Undo brings back for a few seconds.
+    private(set) var undo: UndoDeletion?
+
+    /// How long the draft waits after the last keystroke before the core keeps it.
+    private static let draftPause = Duration.milliseconds(400)
+    /// How long Undo stays after a deletion for the person.
+    static let undoTime = Duration.seconds(5)
+    /// The pending hand over of the draft to the core, put off while the person types.
+    @ObservationIgnored private var draftSaver: Task<Void, Never>?
+    /// The last send, which the next one waits for, so rapid sends keep their order.
+    @ObservationIgnored private var sending: Task<Void, Never>?
+    @ObservationIgnored private var undoTimer: Task<Void, Never>?
+
+    init(room: RoomInfo) {
+        roomId = room.roomId
+        draft = room.draft ?? ""
+    }
+
+    // MARK: Draft and sending
+
+    /// The room hears that the person types, and the core keeps the draft once typing pauses. An
+    /// edit is no draft: it stays out of the room list.
+    func draftChanged() {
+        guard let session else { return }
+        let (text, roomId) = (draft, roomId)
+        session.setTyping(!Composer.isBlank(text), in: roomId)
+        guard editing == nil else { return }
+        draftSaver?.cancel()
+        draftSaver = Task {
+            try? await Task.sleep(for: Self.draftPause)
+            guard !Task.isCancelled else { return }
+            await session.setDraft(text, in: roomId)
+        }
+    }
+
+    /// The field empties at once and the text joins the outbox after the sends before it, as an
+    /// answer when a quote is set, or saves an edit. A text the core refused comes back to an
+    /// empty field.
+    func send() {
+        let text = draft
+        guard !Composer.isBlank(text), let session else { return }
+        if let editing {
+            finishEditing(editing, text: text)
+            return
+        }
+        draftSaver?.cancel()
+        draft = ""
+        let (previous, roomId, quote) = (sending, roomId, replyTo)
+        replyTo = nil
+        sending = Task {
+            await previous?.value
+            let sent = if let quote {
+                await session.reply(text, to: quote.id, in: roomId)
+            } else {
+                await session.send(text, to: roomId)
+            }
+            if !sent, draft.isEmpty {
+                draft = text
+                replyTo = quote
+            }
+        }
+    }
+
+    /// Leaving the room keeps a draft still waiting for its pause, and stops typing.
+    func leave() {
+        guard let session else { return }
+        if draftSaver != nil && editing == nil {
+            draftSaver?.cancel()
+            let (text, roomId) = (draft, roomId)
+            Task { await session.setDraft(text, in: roomId) }
+        }
+        session.setTyping(false, in: roomId)
+    }
+
+    // MARK: Editing
+
+    func startEditing(_ message: ChatMessage) {
+        if editing == nil { keptDraft = draft }
+        replyTo = nil
+        editing = message
+        draft = message.text
+    }
+
+    func cancelEditing() {
+        guard editing != nil else { return }
+        editing = nil
+        draft = keptDraft
+    }
+
+    /// An edit the relay refused comes back into the composer with its text.
+    func restoreRefusedEdit(messageId: String, text: String, message: ChatMessage?) {
+        if editing == nil { keptDraft = draft }
+        if let message { editing = message }
+        draft = text
+    }
+
+    private func finishEditing(_ message: ChatMessage, text: String) {
+        guard let session else { return }
+        editing = nil
+        draft = keptDraft
+        guard text != message.text else { return }
+        Task {
+            if await !session.edit(message.id, in: roomId, to: text) { restoreRefusedEdit(messageId: message.id, text: text, message: message) }
+        }
+    }
+
+    // MARK: Actions
+
+    /// Moves to the message a quote answers; a quote whose message this device no longer holds,
+    /// or which was deleted, says so and leaves the list where it is.
+    func jump(to quote: Quote) {
+        guard quote.available, !quote.deleted else {
+            session?.notice = quote.deleted ? String(localized: "This message was deleted.") : String(localized: "This message is no longer on this device.")
+            return
+        }
+        Task {
+            if await timeline?.jump(to: quote.id) == false {
+                session?.notice = String(localized: "This message is no longer on this device.")
+            }
+        }
+    }
+
+    /// Opens a message's actions with what the core allows for it now.
+    func open(_ message: ChatMessage, at frame: CGRect) {
+        guard selection == nil, message.system == nil else { return }
+        Task {
+            let allowed = await session?.actions(for: message)
+            focused = FocusedMessage(message: message, frame: frame, allowed: allowed)
+        }
+    }
+
+    func compose(_ kind: ComposeKind) {
+        sheet = kind == .poll ? .poll : .event
+    }
+
+    func react(_ emoji: String, to message: ChatMessage) {
+        focused = nil
+        Task { await session?.react(emoji, to: message) }
+    }
+
+    func answer(_ message: ChatMessage) {
+        cancelEditing()
+        focused = nil
+        replyTo = message
+    }
+
+    func copy(_ messages: [ChatMessage]) {
+        Clipboard.copy(MessageCopy.text(of: messages))
+        session?.notice = messages.count == 1 ? String(localized: "Copied") : String(localized: "\(messages.count) messages copied")
+    }
+
+    func star(_ messages: [ChatMessage]) {
+        let starred = !messages.allSatisfy(\.starred)
+        Task { await session?.setStarred(starred, messages) }
+    }
+
+    func pin(_ message: ChatMessage, for duration: Duration) {
+        Task { await session?.pin(message, for: duration) }
+    }
+
+    func forward(_ messages: [ChatMessage], to roomIds: [String]) async -> Bool {
+        await session?.forward(messages, to: roomIds) ?? false
+    }
+
+    func deleteForEveryone(_ messages: [ChatMessage]) {
+        Task {
+            for message in messages { await session?.deleteForEveryone(message) }
+        }
+    }
+
+    /// Hides the messages on the person's devices, with Undo for a few seconds.
+    func deleteForMe(_ messages: [ChatMessage]) {
+        guard let session else { return }
+        Task { await session.deleteForMe(messages) }
+        undo = UndoDeletion(messages: messages)
+        undoTimer?.cancel()
+        undoTimer = Task {
+            try? await Task.sleep(for: Self.undoTime)
+            guard !Task.isCancelled else { return }
+            undo = nil
+        }
+    }
+
+    func undoDeletion() {
+        guard let undo else { return }
+        self.undo = nil
+        undoTimer?.cancel()
+        Task { await session?.undoDeleteForMe(undo.messages) }
+    }
+
+    // MARK: Selection
+
+    func startSelecting(_ message: ChatMessage) {
+        focused = nil
+        selection = [:]
+        selectionAllowed = [:]
+        toggle(message)
+    }
+
+    /// Adds a message to the selection or takes it out; what the core allows for it comes after.
+    func toggle(_ message: ChatMessage) {
+        guard selection != nil, message.system == nil else { return }
+        guard selection?[message.id] == nil else {
+            selection?[message.id] = nil
+            return
+        }
+        selection?[message.id] = message
+        Task {
+            if let allowed = await session?.actions(for: message) { selectionAllowed[message.id] = allowed }
+        }
+    }
+
+    func endSelecting() {
+        selection = nil
+        selectionAllowed = [:]
+    }
+
+    /// The selected messages a change applies to: those the core allows it for.
+    func selected(allowing permitted: (MessageActions) -> Bool) -> [ChatMessage] {
+        selected.filter { message in selectionAllowed[message.id].map(permitted) ?? false }
+    }
+
+    /// The selected messages, oldest first, as a copy or a forward takes them.
+    var selected: [ChatMessage] {
+        (selection?.values.map { $0 } ?? []).sorted(by: MessageCopy.chronological)
+    }
+}
+
+/// A message whose actions are open: where its bubble stands, and what the core allows.
+struct FocusedMessage {
+    let message: ChatMessage
+    let frame: CGRect
+    let allowed: MessageActions?
+}
+
+/// Messages the person deleted for themselves and can still bring back.
+struct UndoDeletion: Equatable {
+    let messages: [ChatMessage]
+    let id = UUID()
+
+    static func == (lhs: UndoDeletion, rhs: UndoDeletion) -> Bool { lhs.id == rhs.id }
+}
+
+/// A question asked before a change to messages.
+enum ConversationQuestion: Identifiable {
+    case pin(ChatMessage)
+    case delete([ChatMessage], everyone: Bool)
+
+    var id: String {
+        switch self {
+        case let .pin(message): "pin:\(message.id)"
+        case let .delete(messages, _): "delete:" + messages.map(\.id).joined(separator: ",")
+        }
+    }
+}

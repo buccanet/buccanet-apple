@@ -11,6 +11,7 @@ struct ProfileView: View {
     @State private var picked: PhotosPickerItem?
     @State private var busy = false
     @State private var error: String?
+    @State private var starred = false
 
     var body: some View {
         NavigationStack {
@@ -29,6 +30,12 @@ struct ProfileView: View {
                 }
                 .themedRows()
                 if let error { ErrorText(error).accessibilityIdentifier("profile-error").themedRows() }
+                Section {
+                    Button { starred = true } label: { RowLabel("Starred messages", systemImage: "star") }
+                        .rowButton()
+                        .accessibilityIdentifier("starred-messages")
+                }
+                .themedRows()
                 #if os(iOS)
                 PresetSection(title: "Appearance")
                 #endif
@@ -42,6 +49,7 @@ struct ProfileView: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.accessibilityIdentifier("profile-done") }
             }
             .onChange(of: picked) { if let picked { choose(picked) } }
+            .sheet(isPresented: $starred) { StarredView { dismiss() }.themed() }
         }
         .macSheet(width: 420, height: 560)
     }

@@ -12,6 +12,7 @@ private func ink(_ palette: Palette, own: Bool, kind: DeviceKind) -> Color {
 /// The person's own lines end their handle with how far the text got; a failed one offers Retry
 /// and Discard beside it.
 struct TerminalMessage: View {
+    @Environment(Session.self) private var session
     @Environment(\.theme) private var theme
     let row: MessageRow
     let myName: String
@@ -26,6 +27,7 @@ struct TerminalMessage: View {
                     HandleLine(name: message.own ? myName : message.authorName, kind: message.authorKind, ink: color, delivery: message.delivery)
                 }
                 if message.forwarded && !message.deleted { ForwardedLabel(ink: theme.palette.muted) }
+                if let quote = message.replyTo, !message.deleted { QuoteInBubble(quote: quote, ink: theme.palette.muted) }
                 if !message.deleted {
                     if !message.attachments.isEmpty { MessageAttachments(message: message) }
                     if let poll = message.poll { PollCard(message: message, poll: poll) }
@@ -37,14 +39,18 @@ struct TerminalMessage: View {
                         .italic(message.unreadable || message.deleted)
                         .foregroundStyle(message.unreadable || message.deleted ? theme.palette.muted : color)
                         .tint(color)
-                        .textSelection(.enabled)
+                        .bubbleTextSelection()
                 }
                 if message.unsupported {
                     Text("Update Buccanet to see this message").font(theme.level(.small).italic()).foregroundStyle(theme.palette.muted)
                 }
+                if message.reactions.contains(where: { $0.count > 0 }) && !message.deleted {
+                    ReactionPills(message: message)
+                }
             }
             if message.delivery == .failed { FailedMarker(message: message, actions: actions) }
         }
+        .bubbleFrame()
         .padding(.top, row.firstInRun ? Space.md : Space.xs)
     }
 
@@ -55,8 +61,11 @@ struct TerminalMessage: View {
         } else if message.unreadable {
             AttributedString(message.text)
         } else {
-            MessageLinks.attributed(message.text)
+            MessageFormatting.attributed(message.text, mentions: session.mentions(in: message), everyone: message.mentionsAll)
         }
+        var marks = AttributedString(TerminalMarks.of(message))
+        marks.foregroundColor = theme.palette.muted
+        text += marks
         if !row.firstInRun, let delivery = message.delivery {
             var tail = AttributedString("  " + delivery.label.lowercased())
             tail.foregroundColor = statusInk(delivery, theme.palette)
@@ -114,5 +123,17 @@ private struct HandleLine: View {
             line += tail
         }
         return Text(line).font(theme.level(.body)).foregroundStyle(ink)
+    }
+}
+
+/// The marks a Terminal line ends with: edited, starred, pinned, disappearing.
+enum TerminalMarks {
+    static func of(_ message: ChatMessage) -> String {
+        var marks: [String] = []
+        if message.editedAt != nil && !message.deleted { marks.append(String(localized: "(edited)")) }
+        if message.starred { marks.append("★") }
+        if message.pinned { marks.append(String(localized: "[pinned]")) }
+        if message.expiresAtMs != nil { marks.append("⏱") }
+        return marks.isEmpty ? "" : "  " + marks.joined(separator: " ")
     }
 }

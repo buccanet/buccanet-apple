@@ -1,91 +1,8 @@
 import SwiftUI
 
-/// The room's members with what each is doing, the people waiting to join, and a word on privacy.
-struct MembersView: View {
-    @Environment(Session.self) private var session
-    @Environment(\.dismiss) private var dismiss
-    let room: RoomInfo
-    @State private var error: String?
-    @State private var blocking: BlockTarget?
-    @State private var reporting: ReportTarget?
-
-    var body: some View {
-        NavigationStack {
-            GroupedList {
-                let pending = session.pending.filter { $0.roomId == room.roomId }
-                if !pending.isEmpty {
-                    Section {
-                        ForEach(pending, id: \.requestId) { JoinRequestRow(request: $0) }
-                    } header: {
-                        SectionTitle("Waiting to join")
-                    }
-                    .themedRows()
-                }
-                Section {
-                    ForEach(live.members, id: \.deviceId) { member in
-                        MemberRow(
-                            member: member, roomId: room.roomId, status: status(of: member), working: working(member),
-                            failed: { error = $0 }, block: { blocking = $0 },
-                            report: { reporting = Reporting.target(member, in: room) }
-                        )
-                    }
-                    if let error { ErrorText(error) }
-                } header: {
-                    SectionTitle("\(live.members.count) members")
-                } footer: {
-                    SectionFooter("Messages and names are end to end encrypted with MLS. The relay keeps sealed messages for 30 days and holds no member list.")
-                }
-                .themedRows()
-                if !room.devices { RoomNotificationsSection(roomId: room.roomId) }
-            }
-            .themedList()
-            .themedTitle("People")
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
-            .blockConfirmation($blocking, block: block)
-            .sheet(item: $reporting) { ReportSheet(target: $0).themed() }
-        }
-        .noticeBar()
-        .macSheet(width: 480, height: 560)
-    }
-
-    /// The room as the session holds it now, so a member silenced or let in shows at once.
-    private var live: RoomInfo {
-        session.rooms.first { $0.roomId == room.roomId } ?? room
-    }
-
-    private func activity(of member: MemberInfo) -> Activity? {
-        session.activity[room.roomId]?.first { $0.deviceId == member.deviceId }
-    }
-
-    private func working(_ member: MemberInfo) -> Bool {
-        activity(of: member)?.presence == .working
-    }
-
-    private func block(_ person: BlockTarget) {
-        Task {
-            do {
-                try await session.block(person.personId, name: person.name)
-                error = nil
-            } catch {
-                self.error = ErrorWording.message(for: error)
-            }
-        }
-    }
-
-    /// The line under a member's name: admin, and what its device is doing, with the step an agent at work names.
-    private func status(of member: MemberInfo) -> String? {
-        let doing: String? = switch activity(of: member)?.presence {
-        case .working: activity(of: member)?.step ?? String(localized: "Working on it")
-        case .online: String(localized: "Online")
-        case .away: String(localized: "Away")
-        case .offline, nil: nil
-        }
-        let parts = [member.admin ? String(localized: "Admin") : nil, doing].compactMap { $0 }
-        return parts.isEmpty ? nil : parts.joined(separator: " · ")
-    }
-}
-
-private struct MemberRow: View {
+/// A member in the room details: face, name, admin badge and verified mark, what its device is
+/// doing, and the quick actions; a tap opens the member.
+struct MemberRow: View {
     @Environment(Session.self) private var session
     @Environment(\.dismiss) private var dismiss
     @Environment(\.theme) private var theme
@@ -96,6 +13,7 @@ private struct MemberRow: View {
     let failed: (String?) -> Void
     let block: (BlockTarget) -> Void
     let report: () -> Void
+    let open: () -> Void
     @State private var busy = false
 
     var body: some View {
@@ -108,6 +26,8 @@ private struct MemberRow: View {
                         .foregroundStyle(theme.palette.ink)
                         .lineLimit(1)
                     if member.kind == .agent { AiLabel() }
+                    if member.admin { AdminBadge() }
+                    if member.verified { VerifiedMark() }
                 }
                 if let status {
                     Text(status)
@@ -119,6 +39,9 @@ private struct MemberRow: View {
             action
         }
         .padding(.vertical, Space.xs / 2)
+        .contentShape(Rectangle())
+        .onTapGesture(perform: open)
+        .accessibilityAction(named: "Open", open)
     }
 
     /// Message for a contact, Add contact for anyone else whose person is known, and Report,

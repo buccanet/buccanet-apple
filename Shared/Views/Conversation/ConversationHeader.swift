@@ -88,13 +88,24 @@ struct ConversationTitle: View {
     @Environment(\.theme) private var theme
     let title: String
     let subtitle: String
+    /// Set while new messages disappear: a timer shows beside the name.
+    var disappearing: UInt32 = 0
 
     var body: some View {
         VStack(spacing: Space.xs / 2) {
-            Text(title)
-                .font(theme.level(.title))
-                .foregroundStyle(theme.palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            HStack(spacing: Space.xs) {
+                Text(title)
+                    .font(theme.level(.title))
+                    .foregroundStyle(theme.palette.ink)
+                    .accessibilityAddTraits(.isHeader)
+                if disappearing > 0 {
+                    Image(systemName: "timer")
+                        .font(theme.level(.secondary))
+                        .foregroundStyle(theme.palette.muted)
+                        .accessibilityLabel(String(localized: "Messages disappear after \(DisappearingTime.label(disappearing))"))
+                        .accessibilityIdentifier("disappearing-timer")
+                }
+            }
             Text(subtitle)
                 .font(theme.level(.secondary))
                 .foregroundStyle(theme.palette.muted)

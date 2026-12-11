@@ -24,6 +24,7 @@ func messageTime(_ message: ChatMessage, twentyFour: Bool) -> String {
 /// A message in the Everyday preset: mine on the right in green, the others on the left beside their avatar.
 struct EverydayMessage: View {
     @Environment(\.theme) private var theme
+    @Environment(ConversationController.self) private var controller
     let row: MessageRow
     /// The author's face, with the photo their member record carries.
     let face: Face
@@ -37,13 +38,15 @@ struct EverydayMessage: View {
         } else {
             HStack(alignment: .top, spacing: Space.sm) {
                 if row.firstInRun {
-                    Avatar(face: face, size: Size.avatarMessage)
+                    Button { controller.sheet = .member(message.senderDeviceId) } label: { Avatar(face: face, size: Size.avatarMessage) }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(String(localized: "About \(message.authorName)"))
                 } else {
                     Color.clear.frame(width: Size.avatarMessage, height: 1)
                 }
                 VStack(alignment: .leading, spacing: Space.xs) {
                     if row.firstInRun { AuthorLine(name: message.authorName, agent: message.authorKind == .agent) }
-                    theirBubble(message)
+                    WithReactions(message: message, alignment: .leading) { theirBubble(message) }
                 }
                 Spacer(minLength: Space.xxl)
             }
@@ -57,6 +60,7 @@ struct EverydayMessage: View {
         .padding(.horizontal, Space.md)
         .padding(.vertical, Space.sm)
         .background(message.authorKind == .agent ? palette.agentBubble : palette.theirBubble, in: bubbleShape(own: false, lastInRun: row.lastInRun))
+        .bubbleFrame()
     }
 }
 
@@ -74,10 +78,13 @@ struct OwnBubble: View {
         HStack(spacing: 0) {
             Spacer(minLength: Space.xxl + Space.lg)
             if message.delivery == .failed { FailedMarker(message: message, actions: actions) }
-            BubbleContent(message: message, ink: look.ownInk(palette), metaInk: look.ownMeta(palette))
-            .padding(.horizontal, Space.md)
-            .padding(.vertical, Space.sm)
-            .background(look.ownFill(palette).opacity(message.delivery == .failed ? 0.55 : 1), in: bubbleShape(own: true, lastInRun: lastInRun))
+            WithReactions(message: message, alignment: .trailing) {
+                BubbleContent(message: message, ink: look.ownInk(palette), metaInk: look.ownMeta(palette))
+                    .padding(.horizontal, Space.md)
+                    .padding(.vertical, Space.sm)
+                    .background(look.ownFill(palette).opacity(message.delivery == .failed ? 0.55 : 1), in: bubbleShape(own: true, lastInRun: lastInRun))
+                    .bubbleFrame()
+            }
         }
     }
 }
@@ -94,6 +101,7 @@ struct BubbleContent: View {
         VStack(alignment: .leading, spacing: Space.xs) {
             if !message.deleted {
                 if message.forwarded { ForwardedLabel(ink: metaInk) }
+                if let quote = message.replyTo { QuoteInBubble(quote: quote, ink: ink) }
                 if !message.attachments.isEmpty { MessageAttachments(message: message) }
                 if let poll = message.poll { PollCard(message: message, poll: poll) }
                 if let event = message.event { EventCard(message: message, event: event) }
@@ -108,10 +116,33 @@ struct BubbleContent: View {
                 }
             }
         }
+        // Media alone hugs its tiles, so the line of the time ends at their edge.
+        .fixedSize(horizontal: mediaAlone, vertical: false)
+    }
+
+    private var mediaAlone: Bool {
+        !message.attachments.isEmpty && message.text.isEmpty && message.poll == nil && message.event == nil && message.replyTo == nil
     }
 
     private var meta: some View {
-        BubbleMeta(time: messageTime(message, twentyFour: false), delivery: message.delivery, ink: metaInk)
+        BubbleMeta(message: message, time: messageTime(message, twentyFour: false), ink: metaInk)
+    }
+}
+
+/// A bubble with its reactions under it, overlapping its lower edge a little. The space they take
+/// is reserved, so they never cover the next message.
+private struct WithReactions<Bubble: View>: View {
+    let message: ChatMessage
+    let alignment: HorizontalAlignment
+    @ViewBuilder let bubble: Bubble
+
+    var body: some View {
+        VStack(alignment: alignment, spacing: -Space.xs) {
+            bubble
+            if message.reactions.contains(where: { $0.count > 0 }) && !message.deleted {
+                ReactionPills(message: message).padding(.horizontal, Space.sm)
+            }
+        }
     }
 }
 
@@ -133,6 +164,7 @@ struct ForwardedLabel: View {
 /// decrypt, or deleted for everyone, reads as a dimmed notice; a kind of message this version
 /// cannot show keeps its fallback text with a note.
 struct BubbleText: View {
+    @Environment(Session.self) private var session
     @Environment(\.theme) private var theme
     let message: ChatMessage
     let ink: Color
@@ -147,7 +179,7 @@ struct BubbleText: View {
                 .foregroundStyle(notice ? (message.own ? ink.opacity(0.8) : theme.palette.muted) : ink)
                 .tint(ink)
                 .multilineTextAlignment(.leading)
-                .textSelection(.enabled)
+                .bubbleTextSelection()
                 .fixedSize(horizontal: false, vertical: true)
             if message.unsupported {
                 Text("Update Buccanet to see this message")
@@ -161,7 +193,9 @@ struct BubbleText: View {
     private var text: AttributedString {
         if message.deleted { return AttributedString(String(localized: "This message was deleted")) }
         if message.unreadable { return AttributedString(message.text) }
-        return MessageLinks.attributed(message.text)
+        return MessageFormatting.attributed(
+            message.text, mentions: session.mentions(in: message), everyone: message.mentionsAll, highlight: ink.opacity(0.14)
+        )
     }
 }
 

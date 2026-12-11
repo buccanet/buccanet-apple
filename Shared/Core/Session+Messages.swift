@@ -113,6 +113,7 @@ extension Session {
             timelines[message.roomId]?.apply(outgoing: message)
         case let .messageUpdated(message):
             timelines[message.roomId]?.update(message)
+            if message.event != nil { EventReminders.schedule(message) }
         case let .delivery(roomId, deliveredSeq, readSeq):
             timelines[roomId]?.apply(deliveredSeq: deliveredSeq, readSeq: readSeq)
         case let .messagesRemoved(roomId, ids):

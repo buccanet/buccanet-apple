@@ -28,7 +28,8 @@ final class Timeline {
     private(set) var newWhileAway = 0
     /// Bumped when the person sends, so the list scrolls down to the text it just showed.
     private(set) var sentCount = 0
-    /// Bumped when the list comes back to the newest messages after a jump far back.
+    /// Bumped when the list goes back down to the newest messages: after a jump far back, or when
+    /// a bar above it took room while the newest message was in view.
     private(set) var returnCount = 0
     /// The message the list moves to, from a quote, a pin, a star or a search; a new value each time.
     private(set) var focus: Focus?
@@ -155,6 +156,12 @@ final class Timeline {
         await load(readSeq: 0, unread: 0)
         newWhileAway = 0
         returnCount += 1
+    }
+
+    /// Keeps the newest message in view when something above the list takes room, as the pinned
+    /// bar does when a message is pinned.
+    func holdNewest() {
+        if atBottom { returnCount += 1 }
     }
 
     func apply(outgoing message: ChatMessage) {
