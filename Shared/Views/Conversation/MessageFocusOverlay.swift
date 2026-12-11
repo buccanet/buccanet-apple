@@ -29,6 +29,14 @@ struct MessageFocusOverlay: View {
                     .accessibilityAddTraits(.isButton)
                     .accessibilityLabel("Close")
                     .accessibilityIdentifier("message-actions-close")
+                ScrollView {
+                    actionList
+                        .fixedSize()
+                        .onGeometryChange(for: CGSize.self) { $0.size } action: { menuSize = $0 }
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .frame(width: menuSize.width, height: place.menuHeight)
+                .position(place.menuCenter)
                 if focused.allowed?.react == true && !focused.message.deleted {
                     ReactionBar(message: focused.message) { controller.react($0, to: focused.message) } more: {
                         controller.focused = nil
@@ -38,10 +46,6 @@ struct MessageFocusOverlay: View {
                     .position(place.barCenter)
                     .transition(.scale(scale: 0.85).combined(with: .opacity))
                 }
-                actionList
-                    .fixedSize()
-                    .onGeometryChange(for: CGSize.self) { $0.size } action: { menuSize = $0 }
-                    .position(place.menuCenter)
             }
         }
         .background {
@@ -101,6 +105,9 @@ struct MessageFocusOverlay: View {
 struct Placement {
     let barCenter: CGPoint
     let menuCenter: CGPoint
+    /// The height the actions get; less than they need only when no side of the bubble holds
+    /// them, and they scroll then.
+    let menuHeight: CGFloat
 
     init(bubble: CGRect, area: CGSize, bar: CGSize, menu: CGSize, margin: CGFloat) {
         func x(_ width: CGFloat) -> CGFloat {
@@ -109,17 +116,19 @@ struct Placement {
         }
         let barAbove = bubble.minY - bar.height - margin >= margin
         let barY = barAbove ? bubble.minY - margin - bar.height / 2 : min(bubble.maxY + margin + bar.height / 2, area.height - margin - bar.height / 2)
-        let below = (barAbove ? bubble.maxY : barY + bar.height / 2) + margin
-        let above = (barAbove ? barY - bar.height / 2 : bubble.minY) - margin - menu.height
-        let menuTop: CGFloat = if below + menu.height <= area.height - margin {
-            below
-        } else if above >= margin {
-            above
-        } else {
-            max(area.height - margin - menu.height, margin)
-        }
         barCenter = CGPoint(x: x(bar.width), y: max(barY, margin + bar.height / 2))
-        menuCenter = CGPoint(x: x(menu.width), y: menuTop + menu.height / 2)
+        // The room under the bubble and the bar, and the room above them.
+        let belowTop = (barAbove ? bubble.maxY : barCenter.y + bar.height / 2) + margin
+        let aboveBottom = (barAbove ? barCenter.y - bar.height / 2 : bubble.minY) - margin
+        let roomBelow = max(area.height - margin - belowTop, 0)
+        let roomAbove = max(aboveBottom - margin, 0)
+        if menu.height <= roomBelow || roomBelow >= roomAbove {
+            menuHeight = min(menu.height, max(roomBelow, Size.touch))
+            menuCenter = CGPoint(x: x(menu.width), y: belowTop + menuHeight / 2)
+        } else {
+            menuHeight = min(menu.height, max(roomAbove, Size.touch))
+            menuCenter = CGPoint(x: x(menu.width), y: aboveBottom - menuHeight / 2)
+        }
     }
 }
 

@@ -120,7 +120,10 @@ enum VoiceSending {
         guard let recording = recorder.stop() else { return }
         Task {
             defer { try? FileManager.default.removeItem(at: recording.file) }
-            guard let bytes = try? Data(contentsOf: recording.file) else { return }
+            let bytes = try? Data(contentsOf: recording.file)
+            // The draft's file is the recording itself, so it goes once its bytes are read.
+            VoiceDrafts.shared.remove(roomId)
+            guard let bytes else { return }
             let ms = UInt64(recording.duration.timeInterval * 1000)
             let draft = AttachmentDraft(
                 kind: .voice, mime: "audio/mp4", name: String(localized: "Voice message") + ".m4a", bytes: bytes,

@@ -2,8 +2,8 @@ import XCTest
 
 #if os(iOS)
 /// The rules of sending media on the iPhone: photos picked together leave as one album under the
-/// one caption written, and a voice message slid to the cancel mark is never sent while one let go
-/// is. The simulator's library needs photos (`xcrun simctl addmedia`) and the app the microphone
+/// one caption written, a voice message slid to the cancel mark is never sent while one let go
+/// is, and a recording left unsent stays as the room's draft until it is sent. The simulator's library needs photos (`xcrun simctl addmedia`) and the app the microphone
 /// (`xcrun simctl privacy <device> grant microphone chat.buccanet`).
 @MainActor
 final class MediaUITests: XCTestCase {
@@ -38,6 +38,28 @@ final class MediaUITests: XCTestCase {
         mic.press(forDuration: 2.5)
         XCTAssertTrue(voices.firstMatch.waitForExistence(timeout: 30), "the recording let go was not sent")
         XCTAssertEqual(voices.count, 1)
+    }
+
+    func testARecordingLeftUnsentStaysAsTheRoomsDraft() throws {
+        let app = launchInNewRoom("Draft")
+        let mic = app.descendants(matching: .any)["composer-mic"]
+        XCTAssertTrue(mic.waitForExistence(timeout: 10))
+        let start = mic.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        // Slid up to the lock, the recording goes on hands free.
+        start.press(forDuration: 1.5, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -160)))
+        XCTAssertTrue(app.buttons["voice-stop"].waitForExistence(timeout: 10), "the recording did not lock")
+        sleep(2)
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        let room = app.descendants(matching: .any).matching(identifier: "room-draft").matching(NSPredicate(format: "label CONTAINS 'Voice message'")).firstMatch
+        XCTAssertTrue(room.waitForExistence(timeout: 10), "the room list shows no voice draft")
+        app.tap(room)
+        XCTAssertTrue(app.buttons["voice-send"].waitForExistence(timeout: 10), "the draft did not come back")
+        app.tap(app.buttons["voice-send"])
+        let voices = app.descendants(matching: .any).matching(identifier: "voice-message")
+        XCTAssertTrue(voices.firstMatch.waitForExistence(timeout: 30), "the draft was not sent")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Voice message 0:'")).firstMatch.waitForExistence(timeout: 5),
+                       "the draft stayed after sending")
     }
 
     private func launchInNewRoom(_ title: String) -> XCUIApplication {

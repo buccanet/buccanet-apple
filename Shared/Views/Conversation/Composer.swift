@@ -54,6 +54,14 @@ struct Composer: View {
             .padding(.vertical, Space.sm)
         }
         .background(theme.palette.ground)
+        // A voice message left unsent stays as the room's draft and comes back on the next open.
+        .onAppear { if let draft = VoiceDrafts.shared.draft(roomId) { voice.restore(draft) } }
+        .onDisappear { keepVoiceDraft() }
+    }
+
+    private func keepVoiceDraft() {
+        guard voice.active, let draft = voice.keepAsDraft() else { return }
+        VoiceDrafts.shared.save(roomId, file: draft.file, duration: draft.duration, levels: draft.levels)
     }
 
     private var placeholder: String {

@@ -58,4 +58,15 @@ final class RoomsTests: XCTestCase {
         XCTAssertEqual(draft.settings.disappearingSecs, 86_400)
         XCTAssertEqual(draft.policy.approval, true)
     }
+
+    func testTheRoomListReadsAVoiceDraftAndWhatHappened() {
+        let joined = ChatMessage.fixture(4, from: "", author: "", text: "", system: .memberJoined(deviceId: "x", name: "Xavier"))
+        XCTAssertEqual(RoomPreview.of(.fixture(last: joined)).text, "Xavier joined")
+        XCTAssertNil(RoomPreview.of(.fixture(last: joined)).lead)
+        let voice = RoomPreview.of(.fixture(last: joined), voiceDraft: .seconds(11))
+        XCTAssertEqual(voice.lead, "Draft:")
+        XCTAssertEqual(voice.text, "Voice message 0:11")
+        XCTAssertTrue(voice.draft)
+        XCTAssertEqual(RoomPreview.of(.fixture(draft: "Hi"), voiceDraft: .seconds(11)).text, "Hi", "a written draft comes first")
+    }
 }

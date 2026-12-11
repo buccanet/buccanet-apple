@@ -60,7 +60,7 @@ struct VoiceRecordingRow: View {
 
     private var lockedControls: some View {
         Group {
-            iconButton("trash", label: "Delete recording", id: "voice-delete") { recorder.cancel() }
+            iconButton("trash", label: "Delete recording", id: "voice-delete") { delete() }
             timer
             liveWave
             if recorder.phase == .paused {
@@ -75,7 +75,7 @@ struct VoiceRecordingRow: View {
 
     private func previewControls(file: URL, duration: Duration) -> some View {
         Group {
-            iconButton("trash", label: "Delete recording", id: "voice-delete") { recorder.cancel() }
+            iconButton("trash", label: "Delete recording", id: "voice-delete") { delete() }
             iconButton(listener.playing ? "pause.fill" : "play.fill", label: "Listen", id: "voice-listen") { listener.toggle(file) }
             WaveformBars(levels: Waveform.bars(Waveform.sample(recorder.levels), count: 36), progress: listener.progress, ink: theme.palette.ink)
                 .frame(height: 24)
@@ -85,6 +85,13 @@ struct VoiceRecordingRow: View {
                 .foregroundStyle(theme.palette.muted)
             sendButton
         }
+    }
+
+    /// Deletes the recording, and the room's voice draft with it.
+    private func delete() {
+        listener.stop()
+        recorder.cancel()
+        VoiceDrafts.shared.remove(roomId)
     }
 
     private var sendButton: some View {

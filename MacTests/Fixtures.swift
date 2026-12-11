@@ -34,7 +34,7 @@ extension MemberInfo {
     static func fixture(_ deviceId: String, name: String, personId: String?, admin: Bool = false) -> MemberInfo {
         MemberInfo(
             deviceId: deviceId, name: name, kind: .human, admin: admin, personId: personId, photo: nil, silenced: false,
-            own: false, verified: false
+            own: false, verified: false, invitable: true
         )
     }
 }

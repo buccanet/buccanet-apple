@@ -122,7 +122,12 @@ struct MessageInfoSheet: View {
             Section {
                 ForEach(members, id: \.deviceId) { receipt in
                     HStack {
-                        Text(verbatim: receipt.name).font(theme.level(.body)).foregroundStyle(theme.palette.ink)
+                        VStack(alignment: .leading, spacing: Space.xs / 2) {
+                            Text(verbatim: receipt.name).font(theme.level(.body)).foregroundStyle(theme.palette.ink)
+                            if let when = ReceiptTime.line(receipt, mark) {
+                                Text(verbatim: when).font(theme.level(.meta)).foregroundStyle(theme.palette.muted)
+                            }
+                        }
                         Spacer()
                         DeliveryMark(delivery: mark).foregroundStyle(theme.palette.muted)
                     }
@@ -133,6 +138,16 @@ struct MessageInfoSheet: View {
             }
             .themedRows()
         }
+    }
+}
+
+/// When a member received or read one of the person's messages, as the info lists it.
+enum ReceiptTime {
+    static func line(_ receipt: Receipt, _ mark: Delivery) -> String? {
+        let ms = mark == .read ? receipt.readAtMs : receipt.receivedAtMs
+        guard let ms else { return nil }
+        let when = Date(timeIntervalSince1970: TimeInterval(ms) / 1000).formatted(date: .abbreviated, time: .shortened)
+        return mark == .read ? String(localized: "Read \(when)") : String(localized: "Delivered \(when)")
     }
 }
 

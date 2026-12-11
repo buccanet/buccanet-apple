@@ -74,6 +74,7 @@ struct AddPeopleView: View {
             if shown.isEmpty { note(String(localized: "No contact matches this search.")) }
             ForEach(shown, id: \.personId) { contact in
                 PickRow(contact: contact, picked: picked.contains(contact.personId)) { toggle(contact.personId) }
+                    .disabled(!contact.invitable)
             }
         } header: {
             SectionTitle("Contacts")
@@ -128,6 +129,7 @@ struct AddPeopleView: View {
 }
 
 /// A contact to pick: the whole row toggles, and a check shows the state. Terminal writes it `[x]`.
+/// A person whose mailbox this device does not know yet is greyed out as not reachable yet.
 struct PickRow: View {
     @Environment(\.theme) private var theme
     let contact: Contact
@@ -138,12 +140,18 @@ struct PickRow: View {
         Button(action: toggle) {
             HStack(spacing: Space.md) {
                 Avatar(face: Face(contact), size: 40)
-                Text(contact.name).font(theme.level(.body, .semibold)).foregroundStyle(theme.palette.ink).lineLimit(1)
+                VStack(alignment: .leading, spacing: Space.xs / 2) {
+                    Text(contact.name).font(theme.level(.body, .semibold)).foregroundStyle(theme.palette.ink).lineLimit(1)
+                    if !contact.invitable {
+                        Text("Not reachable yet").font(theme.level(.meta)).foregroundStyle(theme.palette.muted)
+                    }
+                }
                 if contact.kind == .agent { AiLabel() }
                 Spacer(minLength: Space.sm)
                 SelectionMark(picked: picked)
             }
             .padding(.vertical, Space.xs / 2)
+            .opacity(contact.invitable ? 1 : 0.5)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

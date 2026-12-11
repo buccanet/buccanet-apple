@@ -18,8 +18,8 @@ final class FriendsTests: XCTestCase {
     }
 
     func testPickingMatchesAnyCaseAndWordsTheNotice() {
-        let ivy = Contact(personId: "p1", name: "Ivy Chen", kind: .human, devices: ["d1"], blocked: false, photo: nil)
-        let jo = Contact(personId: "p2", name: "Jo", kind: .agent, devices: ["d2"], blocked: false, photo: nil)
+        let ivy = Contact(personId: "p1", name: "Ivy Chen", kind: .human, devices: ["d1"], blocked: false, photo: nil, invitable: true)
+        let jo = Contact(personId: "p2", name: "Jo", kind: .agent, devices: ["d2"], blocked: false, photo: nil, invitable: true)
         XCTAssertEqual(PeoplePicking.matching([ivy, jo], " chen ").map(\.personId), ["p1"])
         XCTAssertEqual(PeoplePicking.matching([ivy, jo], "").count, 2)
         XCTAssertEqual(PeoplePicking.sentNotice(["Ivy"], room: "Crew"), "Invitation sent to Ivy. Ivy joins Crew after accepting.")

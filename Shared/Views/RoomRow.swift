@@ -29,7 +29,7 @@ struct RoomRow: View {
                     }
                 }
                 HStack(alignment: .top, spacing: Space.sm) {
-                    PreviewLine(preview: RoomPreview.of(room))
+                    PreviewLine(preview: RoomPreview.of(room, voiceDraft: VoiceDrafts.shared.durations[room.roomId]))
                         .frame(maxWidth: .infinity, alignment: .leading)
                     RoomMarks(room: room)
                     if room.unreadMentions > 0 { MentionBadge() }

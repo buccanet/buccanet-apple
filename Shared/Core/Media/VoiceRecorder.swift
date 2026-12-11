@@ -120,6 +120,27 @@ final class VoiceRecorder {
         return (file, elapsed, Waveform.sample(levels))
     }
 
+    /// A room's voice draft comes back as a preview, ready to listen to, send or delete.
+    func restore(_ draft: VoiceDrafts.Draft) {
+        guard phase == .idle else { return }
+        levels = draft.levels
+        elapsed = draft.duration
+        phase = .preview(draft.file, draft.duration)
+    }
+
+    /// Stops what is recorded or waiting and hands it over as a draft, keeping its file; nil when
+    /// nothing worth keeping was recorded.
+    func keepAsDraft() -> VoiceDrafts.Draft? {
+        let file: URL? = if case let .preview(kept, _) = phase { kept } else { finish() }
+        let draft = file.map { VoiceDrafts.Draft(file: $0, duration: elapsed, levels: levels) }
+        reset()
+        guard let draft, draft.duration >= .milliseconds(500) else {
+            draft.map { try? FileManager.default.removeItem(at: $0.file) }
+            return nil
+        }
+        return draft
+    }
+
     /// Drops the recording and its file.
     func cancel() {
         let file: URL? = if case let .preview(kept, _) = phase { kept } else { finish() }

@@ -33,6 +33,7 @@ struct GroupPeopleStep: View {
                 }
                 ForEach(shown, id: \.personId) { contact in
                     PickRow(contact: contact, picked: form.picked.contains(contact.personId)) { form.toggle(contact.personId) }
+                        .disabled(!contact.invitable)
                 }
             } header: {
                 SectionTitle("Contacts")

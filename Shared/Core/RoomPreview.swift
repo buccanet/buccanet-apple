@@ -9,16 +9,23 @@ struct RoomPreview: Equatable {
     /// True for a draft, which never reads as a message already sent.
     let draft: Bool
 
-    static func of(_ room: RoomInfo) -> RoomPreview {
+    /// `voiceDraft` is the length of a voice message the person recorded there and left unsent.
+    static func of(_ room: RoomInfo, voiceDraft: Duration? = nil) -> RoomPreview {
         // A locked room shows nothing of what it holds until it is opened.
         if room.locked { return RoomPreview(lead: nil, text: String(localized: "Locked"), draft: false) }
         if let draft = room.draft, !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             return RoomPreview(lead: String(localized: "Draft:"), text: oneLine(draft), draft: true)
         }
+        if let voiceDraft {
+            let length = MediaFormat.duration(voiceDraft.timeInterval)
+            return RoomPreview(lead: String(localized: "Draft:"), text: String(localized: "Voice message \(length)"), draft: true)
+        }
         guard let last = room.lastMessage else {
             let count = room.members.count
             return RoomPreview(lead: nil, text: String(localized: "\(count) members"), draft: false)
         }
+        // What happened to the room reads as its sentence, with no author.
+        if let event = last.system { return RoomPreview(lead: nil, text: SystemLine.sentence(event), draft: false) }
         return RoomPreview(lead: lead(last, direct: room.peer != nil), text: oneLine(MediaWording.line(last)), draft: false)
     }
 

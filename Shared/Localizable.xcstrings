@@ -2073,6 +2073,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Delivered %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distribué le %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Delivered to" : {
       "localizations" : {
         "fr" : {
@@ -3940,6 +3951,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Not reachable yet" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore joignable"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Not sent" : {
       "localizations" : {
         "fr" : {
@@ -4647,6 +4669,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lue"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Read %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lu le %@"
           }
         }
       },
@@ -5617,6 +5650,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Stopped. Tap to resume" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêté. Touchez pour reprendre"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Take back admin role" : {
       "localizations" : {
         "fr" : {
@@ -6492,6 +6536,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Message vocal"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Voice message %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message vocal %@"
           }
         }
       },

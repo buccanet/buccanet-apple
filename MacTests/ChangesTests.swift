@@ -65,6 +65,12 @@ final class ChangesTests: XCTestCase {
         XCTAssertLessThan(low.barCenter.y, 700, "the bar sits above a bubble near the bottom")
         XCTAssertLessThanOrEqual(low.menuCenter.y + menu.height / 2, 792, "the actions stay above the bottom edge")
         XCTAssertLessThanOrEqual(low.barCenter.x + bar.width / 2, 392, "the bar stays inside the right edge")
+        // Above the keyboard there is room for neither side: the actions scroll and leave the bar clear.
+        let cramped = Placement(bubble: CGRect(x: 180, y: 250, width: 200, height: 40), area: CGSize(width: 400, height: 330), bar: bar, menu: CGSize(width: 240, height: 440), margin: 8)
+        XCTAssertLessThan(cramped.menuHeight, 440)
+        let menuTop = cramped.menuCenter.y - cramped.menuHeight / 2, menuBottom = cramped.menuCenter.y + cramped.menuHeight / 2
+        let barTop = cramped.barCenter.y - bar.height / 2, barBottom = cramped.barCenter.y + bar.height / 2
+        XCTAssertTrue(menuBottom <= barTop || menuTop >= barBottom, "the actions cover the reaction bar")
     }
 
     func testTheQuickReactionsComeFirstAndEveryEmojiCanBeFound() {

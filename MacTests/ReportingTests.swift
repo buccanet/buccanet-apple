@@ -44,7 +44,7 @@ final class ReportingTests: XCTestCase {
     }
 
     func testDetailsAreTrimmedCappedAndLeftOutWhenEmpty() {
-        let contact = Contact(personId: "p1", name: "Ivy", kind: .human, devices: ["d1"], blocked: false, photo: nil)
+        let contact = Contact(personId: "p1", name: "Ivy", kind: .human, devices: ["d1"], blocked: false, photo: nil, invitable: true)
         let target = Reporting.target(contact)
         XCTAssertNil(Reporting.report(target, reason: .spam, details: "  \n ").details)
         XCTAssertEqual(Reporting.report(target, reason: .spam, details: String(repeating: "a", count: 2500)).details?.count, 2000)
