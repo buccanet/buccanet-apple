@@ -41,7 +41,7 @@ struct Composer: View {
                 if voice.active {
                     VoiceRecordingRow(recorder: voice, roomId: roomId, replyTo: replyTo)
                 } else {
-                    AttachmentButton(roomId: roomId, replyTo: replyTo, compose: compose)
+                    AttachmentButton(compose: compose)
                     field
                 }
                 if voice.phase == .recording && !voice.locked || !voice.active && Self.isBlank(draft) {

@@ -6,12 +6,11 @@ import UniformTypeIdentifiers
 /// Event. What the person picks opens the preview, where nothing leaves before Send.
 struct AttachmentButton: View {
     @Environment(\.theme) private var theme
-    let roomId: String
-    let replyTo: String?
+    /// The conversation's preview, which takes what is picked here as it takes what is dropped.
+    @Environment(\.offerMedia) private var offerMedia
     let compose: (ComposeKind) -> Void
     @State private var picking: Picker?
     @State private var photos: [PhotosPickerItem] = []
-    @State private var preview: MediaBatch?
 
     private enum Picker: Identifiable {
         case gallery, camera, document
@@ -62,7 +61,6 @@ struct AttachmentButton: View {
         }
         #endif
         .onChange(of: photos) { Task { await loadPhotos() } }
-        .modifier(MediaPreviewPresentation(batch: $preview, roomId: roomId, replyTo: replyTo))
     }
 
     private var circle: RoundedRectangle {
@@ -85,10 +83,18 @@ struct AttachmentButton: View {
         show(items)
     }
 
+    /// Opens the preview once the picker has closed: a full screen cover presented while the
+    /// library or the camera is still sliding away is laid out without the screen's safe area.
     private func show(_ items: [MediaItem]) {
         guard !items.isEmpty else { return }
-        preview = MediaBatch(items: items)
+        Task {
+            try? await Task.sleep(for: Self.pickerClosing)
+            offerMedia?(items)
+        }
     }
+
+    /// How long the system takes to close a picker.
+    private static let pickerClosing = Duration.milliseconds(500)
 }
 
 /// The items one preview opens with.
