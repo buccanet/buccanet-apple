@@ -9,6 +9,8 @@ import SwiftUI
 /// replaces the text; the person's own typing never does, so the cursor and selection stay put.
 struct MacComposerField: NSViewRepresentable {
     @Environment(\.theme) private var theme
+    /// Takes files and images pasted into the field to the attachment preview.
+    @Environment(\.offerMedia) private var offerMedia
     @Binding var text: String
     let maxLines: Int
     let send: () -> Void
@@ -16,7 +18,7 @@ struct MacComposerField: NSViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
     func makeNSView(context: Context) -> NSScrollView {
-        let scroll = NSTextView.scrollableTextView()
+        let scroll = PastingTextView.scrollableTextView()
         scroll.drawsBackground = false
         scroll.hasVerticalScroller = false
         scroll.autohidesScrollers = true
@@ -37,6 +39,7 @@ struct MacComposerField: NSViewRepresentable {
     func updateNSView(_ scroll: NSScrollView, context: Context) {
         context.coordinator.field = self
         guard let view = scroll.documentView as? NSTextView else { return }
+        (view as? PastingTextView)?.offerMedia = offerMedia
         if view.string != text && !view.hasMarkedText() {
             view.string = text
             view.setSelectedRange(NSRange(location: (text as NSString).length, length: 0))

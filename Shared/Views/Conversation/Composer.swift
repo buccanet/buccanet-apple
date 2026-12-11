@@ -1,26 +1,29 @@
 import SwiftUI
 
-/// Where the person writes. Everyday: a pill between the invite button and a green send button.
-/// Terminal: a prompt that names the person and the room. The + button makes an invite link,
-/// since the core sends no attachments. The field grows with the text up to a few lines, then
-/// scrolls. On the iPhone Return starts a new line and the send button sends; on the Mac Return
-/// sends and Shift Return starts a new line.
 /// What the attachment menu writes besides photos and files.
 enum ComposeKind {
     case poll
     case event
 }
 
+/// Where the person writes. Everyday: a pill between the attachment button and a green send
+/// button. Terminal: a prompt that names the person and the room. The + button opens the
+/// attachment menu; an empty field shows the microphone in place of Send, and while a voice
+/// message is recorded the recording takes the field's place. The field grows with the text up
+/// to a few lines, then scrolls. On the iPhone Return starts a new line and the send button
+/// sends; on the Mac Return sends and Shift Return starts a new line.
 struct Composer: View {
     @Environment(\.theme) private var theme
     @Binding var draft: String
     /// The room's name in Everyday, the `me@room ›` prompt in Terminal.
     let prompt: String
-    let inviting: Bool
-    let invite: () -> Void
+    let roomId: String
+    /// The message the next send answers, which attachments answer too.
+    let replyTo: String?
     /// Opens the composer of a poll or an event, from the attachment menu.
     let compose: (ComposeKind) -> Void
     let send: () -> Void
+    @State private var voice = VoiceRecorder()
 
     /// The most lines the field shows before it scrolls.
     static let maxLines = 6
@@ -33,10 +36,19 @@ struct Composer: View {
     var body: some View {
         VStack(spacing: 0) {
             if theme.terminal { Rectangle().fill(theme.palette.separator).frame(height: 1) }
+            PreparingMediaLine(roomId: roomId)
             HStack(alignment: .bottom, spacing: Space.sm) {
-                inviteButton
-                field
-                sendButton
+                if voice.active {
+                    VoiceRecordingRow(recorder: voice, roomId: roomId, replyTo: replyTo)
+                } else {
+                    AttachmentButton(roomId: roomId, replyTo: replyTo, compose: compose)
+                    field
+                }
+                if voice.phase == .recording && !voice.locked || !voice.active && Self.isBlank(draft) {
+                    VoiceRecordButton(recorder: voice, roomId: roomId, replyTo: replyTo)
+                } else if !voice.active {
+                    sendButton
+                }
             }
             .padding(.horizontal, Space.md)
             .padding(.vertical, Space.sm)
@@ -84,23 +96,6 @@ struct Composer: View {
             .accessibilityLabel("Message")
             .accessibilityIdentifier("composer")
         #endif
-    }
-
-    private var inviteButton: some View {
-        Button(action: invite) {
-            Group {
-                if inviting { ProgressView().controlSize(.small) } else { Image(systemName: "plus") }
-            }
-            .font(theme.level(.body, .semibold))
-            .foregroundStyle(theme.palette.ink)
-            .frame(width: Size.touch, height: Size.touch)
-            .background(circleFill(theme.palette.quietFill), in: circle)
-            .overlay { if theme.terminal { circle.strokeBorder(theme.palette.action, lineWidth: 1) } }
-        }
-        .buttonStyle(.plain)
-        .disabled(inviting)
-        .accessibilityLabel("Invite to this room")
-        .accessibilityIdentifier("composer-invite")
     }
 
     private var sendButton: some View {

@@ -30,6 +30,7 @@ struct ConversationView: View {
         case people
         case addPeople
         case appearance
+        case wallpaper
         case invite(String)
         case report(ReportTarget)
         case poll
@@ -40,6 +41,7 @@ struct ConversationView: View {
             case .people: "people"
             case .addPeople: "add-people"
             case .appearance: "appearance"
+            case .wallpaper: "wallpaper"
             case .poll: "poll"
             case .event: "event"
             case let .invite(link): link
@@ -49,6 +51,8 @@ struct ConversationView: View {
     }
 
     private var title: String { session.displayName(room) ?? String(localized: "Untitled room") }
+    /// The room's wallpaper and bubble colour; Terminal keeps its own screen.
+    private var look: RoomLook { theme.terminal ? .plain : RoomLooks.shared.look(room.roomId) }
     private var waiting: [PendingJoin] { session.pending.filter { $0.roomId == room.roomId } }
 
     var body: some View {
@@ -61,11 +65,13 @@ struct ConversationView: View {
             }
             conversation
             Composer(
-                draft: $draft, prompt: prompt, inviting: inviting, invite: createInvite,
+                draft: $draft, prompt: prompt, roomId: room.roomId, replyTo: nil,
                 compose: { sheet = $0 == .poll ? .poll : .event }, send: send
             )
         }
         .background(theme.palette.ground)
+        .environment(\.roomLook, look)
+        .modifier(MediaDropTarget(roomId: room.roomId, replyTo: nil))
         .navigationTitle(title)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -75,7 +81,8 @@ struct ConversationView: View {
             ConversationHeader(
                 room: room, title: title, subtitle: subtitle, theme: theme,
                 showPeople: { sheet = .people }, invite: createInvite,
-                addPeople: room.peer == nil ? { sheet = .addPeople } : nil, showAppearance: { sheet = .appearance }
+                addPeople: room.peer == nil ? { sheet = .addPeople } : nil, showAppearance: { sheet = .appearance },
+                showWallpaper: { sheet = .wallpaper }
             )
         }
         // The notice shows on the sheet over the conversation, so it shows once.
@@ -97,8 +104,16 @@ struct ConversationView: View {
         }
         // The cards stay pinned while the messages scroll on under them, and the inset lets the
         // oldest message come fully into view below them.
-        .safeAreaInset(edge: .top, spacing: 0) { JoinRequestCards(waiting: waiting) { sheet = .people } }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            VStack(spacing: 0) {
+                #if os(iOS)
+                MiniPlayerBar()
+                #endif
+                JoinRequestCards(waiting: waiting) { sheet = .people }
+            }
+        }
         .overlay(alignment: .bottom) { NoticeToast() }
+        .background(RoomBackdrop(look: look))
     }
 
     /// Under the title: the link to the relay while it is down, then who types or works, then the members.
@@ -126,6 +141,7 @@ struct ConversationView: View {
         case .people: MembersView(room: room)
         case .addPeople: AddPeopleView(room: room, title: title)
         case .appearance: AppearanceView()
+        case .wallpaper: WallpaperSheet(roomId: room.roomId)
         case let .invite(link): InviteSheet(link: link)
         case let .report(target): ReportSheet(target: target)
         case .poll: PollComposer(room: room)

@@ -35,6 +35,8 @@ struct BubbleMeta: View {
 /// state takes the width of the widest, so a tick that changes never moves the time or the text.
 struct DeliveryMark: View {
     @Environment(\.theme) private var theme
+    /// A room's own bubble colour brings a read tick colour that stands apart on it.
+    @Environment(\.roomLook) private var look
     let delivery: Delivery
 
     var body: some View {
@@ -55,7 +57,7 @@ struct DeliveryMark: View {
         case .failed: Image(systemName: "exclamationmark.circle.fill").foregroundStyle(theme.palette.error)
         case .sent: Image(systemName: "checkmark")
         case .delivered: DoubleTick()
-        case .read: DoubleTick().foregroundStyle(theme.palette.readTick)
+        case .read: DoubleTick().foregroundStyle(look.readTick(theme.palette))
         }
     }
 }

@@ -66,7 +66,9 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
         UIAppFonts: [JetBrainsMono.ttf]
-        NSCameraUsageDescription: Buccanet uses the camera to scan a friend's code, which adds them as a contact.
+        NSCameraUsageDescription: Buccanet uses the camera to scan a friend's code, which adds them as a contact, and to take photos and videos you send.
+        NSMicrophoneUsageDescription: Buccanet uses the microphone to record the voice messages you send.
+        NSPhotoLibraryAddUsageDescription: Buccanet saves the photos and videos you choose to your library.
         BuccanetRelayURL: $(BUCCANET_RELAY_URL)
         BuccanetPushEnvironment: $(APS_ENVIRONMENT)
         NSAppTransportSecurity:
@@ -112,6 +114,7 @@ targets:
         LSApplicationCategoryType: public.app-category.social-networking
         ITSAppUsesNonExemptEncryption: false
         ATSApplicationFontsPath: .
+        NSMicrophoneUsageDescription: Buccanet uses the microphone to record the voice messages you send.
         BuccanetRelayURL: $(BUCCANET_RELAY_URL)
         BuccanetPushEnvironment: $(APS_ENVIRONMENT)
         NSAppTransportSecurity:
@@ -121,6 +124,9 @@ targets:
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.network.client: true
+        # Voice messages, and files the person picks to send or chooses where to save.
+        com.apple.security.device.audio-input: true
+        com.apple.security.files.user-selected.read-write: true
         com.apple.developer.aps-environment: $(APS_ENVIRONMENT)
     settings:
       base:

@@ -64,6 +64,7 @@ struct EverydayMessage: View {
 /// failed keeps its bubble, with a mark beside it that offers Retry and Discard.
 struct OwnBubble: View {
     @Environment(\.theme) private var theme
+    @Environment(\.roomLook) private var look
     let message: ChatMessage
     let lastInRun: Bool
     let actions: MessageCommands
@@ -73,10 +74,10 @@ struct OwnBubble: View {
         HStack(spacing: 0) {
             Spacer(minLength: Space.xxl + Space.lg)
             if message.delivery == .failed { FailedMarker(message: message, actions: actions) }
-            BubbleContent(message: message, ink: palette.onAction, metaInk: palette.ownMeta)
+            BubbleContent(message: message, ink: look.ownInk(palette), metaInk: look.ownMeta(palette))
             .padding(.horizontal, Space.md)
             .padding(.vertical, Space.sm)
-            .background(palette.action.opacity(message.delivery == .failed ? 0.55 : 1), in: bubbleShape(own: true, lastInRun: lastInRun))
+            .background(look.ownFill(palette).opacity(message.delivery == .failed ? 0.55 : 1), in: bubbleShape(own: true, lastInRun: lastInRun))
         }
     }
 }
@@ -166,6 +167,7 @@ struct BubbleText: View {
 
 private struct AuthorLine: View {
     @Environment(\.theme) private var theme
+    @Environment(\.roomLook) private var look
     let name: String
     let agent: Bool
 
@@ -177,5 +179,7 @@ private struct AuthorLine: View {
                 .lineLimit(1)
             if agent { AiLabel() }
         }
+        .padding(.horizontal, look.wallpaperSwatch == nil ? 0 : Space.sm)
+        .wallpaperPlate(look, palette: theme.palette)
     }
 }

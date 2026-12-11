@@ -14,6 +14,8 @@ struct ConversationHeader: ToolbarContent {
     /// Opens Add people; nil in a direct chat, which stays between two persons.
     let addPeople: (() -> Void)?
     let showAppearance: () -> Void
+    /// Opens this room's wallpaper and bubble colour.
+    let showWallpaper: () -> Void
 
     var body: some ToolbarContent {
         #if os(macOS)
@@ -67,6 +69,8 @@ struct ConversationHeader: ToolbarContent {
                 Button("Invite with a link", systemImage: "link.badge.plus", action: invite)
                     .accessibilityIdentifier("invite-link")
                 Button("Appearance", systemImage: "paintpalette", action: showAppearance)
+                Button("Wallpaper and colour", systemImage: "photo.artframe", action: showWallpaper)
+                    .accessibilityIdentifier("room-wallpaper")
             } label: {
                 Label("More", systemImage: "ellipsis.circle")
             }

@@ -155,17 +155,23 @@ private struct KeepsReadingPoint: ViewModifier {
 
 private struct DaySeparator: View {
     @Environment(\.theme) private var theme
+    @Environment(\.roomLook) private var look
     let label: String
 
     var body: some View {
+        // On a wallpaper the day sits on a plate and the rules give way, so it reads on any ground.
+        let lines = look.wallpaperSwatch == nil ? theme.palette.separator : Color.clear
         HStack(spacing: Space.md) {
-            Rectangle().fill(theme.palette.separator).frame(height: 1)
+            Rectangle().fill(lines).frame(height: 1)
             Text(theme.terminal ? label.lowercased() : label)
                 .font(theme.level(.meta, .semibold))
                 .foregroundStyle(theme.palette.muted)
                 .fixedSize()
+                .padding(.horizontal, look.wallpaperSwatch == nil ? 0 : Space.md)
+                .padding(.vertical, look.wallpaperSwatch == nil ? 0 : Space.xs)
+                .wallpaperPlate(look, palette: theme.palette)
                 .accessibilityAddTraits(.isHeader)
-            Rectangle().fill(theme.palette.separator).frame(height: 1)
+            Rectangle().fill(lines).frame(height: 1)
         }
         .padding(.top, Space.lg)
         .padding(.bottom, Space.xs)
@@ -195,7 +201,7 @@ private struct EmptyConversation: View {
     var body: some View {
         VStack(spacing: Space.sm) {
             Text("No messages yet").font(theme.level(.heading)).foregroundStyle(theme.palette.ink)
-            Text("Write the first one below. The + button makes an invite link for people and agents.")
+            Text("Write the first one below. More, at the top, makes an invite link for people and agents.")
                 .font(theme.level(.secondary))
                 .foregroundStyle(theme.palette.muted)
         }

@@ -23,7 +23,9 @@ struct RoomListView: View {
             }
             .themedList()
             #if os(iOS)
-            .safeAreaInset(edge: .top, spacing: 0) { ConnectionLine() }
+            .safeAreaInset(edge: .top, spacing: 0) { VStack(spacing: 0) { ConnectionLine(); MiniPlayerBar() } }
+            #else
+            .safeAreaInset(edge: .top, spacing: 0) { MiniPlayerBar() }
             #endif
             .animation(Motion.context, value: session.rooms.map(\.roomId))
             .overlay { if isEmpty { NoRooms() } }

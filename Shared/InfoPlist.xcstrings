@@ -10,18 +10,52 @@
       "shouldTranslate" : false
     },
     "NSCameraUsageDescription" : {
-      "comment" : "Why the iPhone app asks for the camera.",
+      "comment" : "Why the app asks for the camera.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buccanet uses the camera to scan a friend's code, which adds them as a contact."
+            "value" : "Buccanet uses the camera to scan a friend's code, which adds them as a contact, and to take photos and videos you send."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buccanet utilise l’appareil photo pour scanner le code d’un ami, ce qui l’ajoute à vos contacts."
+            "value" : "Buccanet utilise l’appareil photo pour scanner le code d’un ami, ce qui l’ajoute à vos contacts, et pour prendre les photos et vidéos que vous envoyez."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "comment" : "Why the app asks for the microphone.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buccanet uses the microphone to record the voice messages you send."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buccanet utilise le micro pour enregistrer les messages vocaux que vous envoyez."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription" : {
+      "comment" : "Why the iPhone app asks to add to the photo library.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buccanet saves the photos and videos you choose to your library."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buccanet enregistre dans votre photothèque les photos et vidéos que vous choisissez."
           }
         }
       }

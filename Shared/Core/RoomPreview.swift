@@ -17,7 +17,7 @@ struct RoomPreview: Equatable {
             let count = room.members.count
             return RoomPreview(lead: nil, text: String(localized: "\(count) members"), draft: false)
         }
-        return RoomPreview(lead: lead(last, direct: room.peer != nil), text: oneLine(last.text), draft: false)
+        return RoomPreview(lead: lead(last, direct: room.peer != nil), text: oneLine(MediaWording.line(last)), draft: false)
     }
 
     /// "You:" for the person's own message from any of its devices; the author's first name in a

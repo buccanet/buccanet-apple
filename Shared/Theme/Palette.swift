@@ -182,3 +182,48 @@ extension Palette {
         ]
     )
 }
+
+/// The colours a person picks, the same in every preset: the pens that draw on a photo before it
+/// leaves, and a room's wallpaper and bubble colour.
+enum Swatches {
+    static let pens: [Color] = [
+        Color(hex: 0xFFFFFF), Color(hex: 0x000000), Color(hex: 0xEE4236),
+        Color(hex: 0xFCCC2E), Color(hex: 0x4DBF4D), Color(hex: 0x2E80F5),
+    ]
+
+    /// A wallpaper fades from its first colour at the top to its second at the bottom.
+    struct Wallpaper {
+        let id: String
+        let name: LocalizedStringResource
+        let top: Color
+        let bottom: Color
+    }
+
+    static let wallpapers: [Wallpaper] = [
+        Wallpaper(id: "sage", name: "Sage", top: Color(hex: 0xDDE8D0), bottom: Color(hex: 0xC9DBB6)),
+        Wallpaper(id: "sand", name: "Sand", top: Color(hex: 0xF3E6CF), bottom: Color(hex: 0xE6D3B1)),
+        Wallpaper(id: "sky", name: "Sky", top: Color(hex: 0xD6E6F5), bottom: Color(hex: 0xBFD5EC)),
+        Wallpaper(id: "blush", name: "Blush", top: Color(hex: 0xF6DCDD), bottom: Color(hex: 0xECC4C7)),
+        Wallpaper(id: "night", name: "Night", top: Color(hex: 0x1F2A33), bottom: Color(hex: 0x111820)),
+        Wallpaper(id: "forest", name: "Forest", top: Color(hex: 0x1E2B1E), bottom: Color(hex: 0x121A12)),
+        Wallpaper(id: "plum", name: "Plum", top: Color(hex: 0x2B1F33), bottom: Color(hex: 0x1A1220)),
+    ]
+
+    /// Colours for the person's own bubbles, each with an ink that reads on it and the colour of
+    /// the read ticks, which must stand apart from the ink of the other ticks.
+    struct Bubble {
+        let id: String
+        let name: LocalizedStringResource
+        let fill: Color
+        let ink: Color
+        let read: Color
+    }
+
+    static let bubbles: [Bubble] = [
+        Bubble(id: "coral", name: "Coral", fill: Color(hex: 0xFF8A65), ink: Color(hex: 0x2A0E04), read: Color(hex: 0x0B3A8C)),
+        Bubble(id: "amber", name: "Amber", fill: Color(hex: 0xFCCC2E), ink: Color(hex: 0x2B2000), read: Color(hex: 0x0B4AB0)),
+        Bubble(id: "violet", name: "Violet", fill: Color(hex: 0x7246E8), ink: Color(hex: 0xFFFFFF), read: Color(hex: 0x9FF0FF)),
+        Bubble(id: "teal", name: "Teal", fill: Color(hex: 0x0B7F69), ink: Color(hex: 0xFFFFFF), read: Color(hex: 0xA8E6FF)),
+        Bubble(id: "graphite", name: "Graphite", fill: Color(hex: 0x3A3A38), ink: Color(hex: 0xFFFFFF), read: Color(hex: 0x6FA8FF)),
+    ]
+}

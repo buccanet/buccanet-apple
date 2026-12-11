@@ -4,6 +4,7 @@ import SwiftUI
 /// no author and no actions.
 struct SystemLine: View {
     @Environment(\.theme) private var theme
+    @Environment(\.roomLook) private var look
     let event: SystemEvent
 
     var body: some View {
@@ -13,10 +14,16 @@ struct SystemLine: View {
             .multilineTextAlignment(.center)
             .padding(.horizontal, Space.md)
             .padding(.vertical, Space.xs)
-            .background(theme.terminal ? Color.clear : theme.palette.quietFill.opacity(0.6), in: Capsule())
+            .background(plate, in: Capsule())
             .frame(maxWidth: .infinity)
             .padding(.top, Space.md)
             .accessibilityIdentifier("system-line")
+    }
+
+    /// A wallpaper needs a plate opaque enough for the quiet ink to read on it.
+    private var plate: Color {
+        if theme.terminal { return .clear }
+        return look.wallpaperSwatch == nil ? theme.palette.quietFill.opacity(0.6) : theme.palette.ground.opacity(0.92)
     }
 
     /// The sentence a room event reads as, in the person's language.
