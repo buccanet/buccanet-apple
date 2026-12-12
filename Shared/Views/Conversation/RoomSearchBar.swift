@@ -21,7 +21,7 @@ struct RoomSearchBar: View {
     var body: some View {
         HStack(spacing: Space.sm) {
             Image(systemName: "magnifyingglass").foregroundStyle(theme.palette.muted)
-            TextField("Search in this chat", text: $query)
+            TextField("Search in this room", text: $query)
                 .textFieldStyle(.plain)
                 .focused($focused)
                 .onSubmit { step(-1) }
@@ -109,7 +109,7 @@ private struct DateJumpSheet: View {
                         .datePickerStyle(.graphical)
                         .accessibilityIdentifier("room-search-day")
                 } footer: {
-                    if empty { ErrorText(String(localized: "This chat holds no messages yet.")) }
+                    if empty { ErrorText(String(localized: "This room holds no messages yet.")) }
                 }
                 .themedRows()
             }

@@ -22,7 +22,7 @@ final class RoomLocks {
 
     /// Asks the system to check the person, then opens the room for this visit.
     func unlock(_ room: RoomInfo) async -> Outcome {
-        let outcome = await Self.check(String(localized: "Unlock this chat"))
+        let outcome = await Self.check(String(localized: "Unlock this room"))
         if outcome == .opened { unlocked.insert(room.roomId) }
         return outcome
     }

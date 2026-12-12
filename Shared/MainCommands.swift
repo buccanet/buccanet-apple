@@ -20,7 +20,7 @@ struct MainCommands: Commands {
             Button("Profile") { show(.profile) }
         }
         CommandGroup(after: .textEditing) {
-            Button("Find in Chat") { findInRoom?() }
+            Button("Find in Room") { findInRoom?() }
                 .keyboardShortcut("f")
                 .disabled(findInRoom == nil)
         }

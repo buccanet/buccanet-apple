@@ -56,10 +56,10 @@ struct RoomSections: View {
 
     private var emptyLine: String {
         switch filter {
-        case .all: String(localized: "Every chat is archived.")
-        case .unread: String(localized: "No unread chats.")
+        case .all: String(localized: "Every room is archived.")
+        case .unread: String(localized: "No unread rooms.")
         case .groups: String(localized: "No groups yet.")
-        case .list: String(localized: "This list holds no chat yet. Add one from a chat's menu.")
+        case .list: String(localized: "This list holds no room yet. Add one from a room's menu.")
         }
     }
 
@@ -92,7 +92,7 @@ private struct ArchiveEntry: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(String(localized: "Archived, \(count) chats"))
+        .accessibilityLabel(String(localized: "Archived, \(count) rooms"))
         .accessibilityIdentifier("archived-entry")
     }
 }
@@ -116,7 +116,7 @@ struct ArchivedSections: View {
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("archive-back")
-            Toggle("Keep chats archived", isOn: Binding(get: { keep }, set: { value in
+            Toggle("Keep rooms archived", isOn: Binding(get: { keep }, set: { value in
                 keep = value
                 Task { await session.setKeepArchived(value) }
             }))
@@ -124,7 +124,7 @@ struct ArchivedSections: View {
         } header: {
             SectionTitle("Archived")
         } footer: {
-            SectionFooter("With this on, an archived chat stays here when a new message arrives.")
+            SectionFooter("With this on, an archived room stays here when a new message arrives.")
         }
         .themedRows()
         .task { keep = await session.keepsArchived() }

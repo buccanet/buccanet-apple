@@ -117,4 +117,12 @@ final class MessagesTests: XCTestCase {
         XCTAssertEqual(BubbleWidth.most(in: 500), 400, "a bubble grows to 80 percent of the conversation")
         XCTAssertNotEqual(Palette.everydayLight.authorInk("alice-phone"), Palette.everydayLight.authorInk("bob-laptop"))
     }
+
+    func testVoiceOverReadsAuthorTimeTextAndReactions() {
+        var message = ChatMessage.fixture(1, author: "Eve Adams", text: "Lunch at noon")
+        message.reactions = [ReactionCount(emoji: "👍", count: 2, mine: false)]
+        let spoken = MessageSpeech.label(message)
+        XCTAssertTrue(spoken.hasPrefix("Eve Adams, "), spoken)
+        XCTAssertTrue(spoken.contains("Lunch at noon") && spoken.contains("👍 2"), spoken)
+    }
 }

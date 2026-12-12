@@ -33,6 +33,33 @@ final class SessionTests: XCTestCase {
         XCTAssertEqual(lastMessage(restored, room.roomId)?.text, "Hello from the Mac")
     }
 
+    /// The budgets of spec 293, measured on this Mac against the live relay: a sent text shows in
+    /// under 100 ms and a conversation the device holds opens in under 250 ms.
+    func testASentTextShowsAndAHeldConversationOpensWithinBudget() async throws {
+        let session = Session()
+        try await session.createDevice(name: "Budget Tester")
+        let created = try await session.createGroup(draft("Budget room"))
+        let room = try XCTUnwrap(created)
+        _ = await session.openTimeline(room)
+        let clock = ContinuousClock()
+        var sends: [Duration] = []
+        for index in 1...30 {
+            let start = clock.now
+            _ = await session.send("Budget line \(index)", to: room.roomId)
+            sends.append(clock.now - start)
+        }
+        let held = try XCTUnwrap(session.rooms.first { $0.roomId == room.roomId })
+        let start = clock.now
+        _ = await session.openTimeline(held)
+        let open = clock.now - start
+        let slowest = try XCTUnwrap(sends.max())
+        print("BUDGET send slowest \(slowest), median \(sends.sorted()[sends.count / 2]); open \(open)")
+        XCTAssertLessThan(slowest, .milliseconds(100), "a sent text took too long to show")
+        XCTAssertLessThan(open, .milliseconds(250), "the conversation took too long to open")
+        // The device goes, so its saves no longer reach the Keychain the next test reads.
+        try await session.deleteThisDevice()
+    }
+
     /// A request decided outside the session leaves its list through the core's joinClosed, and a
     /// member that asks again reads that it is in.
     func testJoinRequestClosesAndAMemberAsksNothing() async throws {

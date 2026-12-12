@@ -2,7 +2,8 @@ import XCTest
 
 /// The rules of writing in a room, on the iPhone and the Mac: texts sent in a row keep their
 /// order and show at once, a draft stays with its room, shows in the room list, and comes back
-/// when the room opens again, and messages chosen together go to the room they are forwarded to.
+/// when the room opens again, messages chosen together go to the room they are forwarded to, and a
+/// send survives the app being killed.
 @MainActor
 final class ConversationUITests: XCTestCase {
     func testRapidSendsKeepTheirOrderAndADraftStaysWithItsRoom() throws {
@@ -67,6 +68,31 @@ final class ConversationUITests: XCTestCase {
         app.tap(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Target \(stamp)")).firstMatch)
         XCTAssertTrue(app.showing("Note 2 of \(stamp)").waitForExistence(timeout: 15), "the forwarded notes did not reach the room")
         XCTAssertTrue(app.showing("Note 1 of \(stamp)").exists, "one forwarded note is missing")
+    }
+
+    /// A text sent just before the app is killed is still there, with its clock or its ticks, when
+    /// the app opens again; on the iPhone a draft stays through a rotation.
+    func testASendSurvivesAKillAndADraftARotation() throws {
+        let app = XCUIApplication.buccanet()
+        app.launch()
+        app.onboard(as: "Kill Tester")
+        let stamp = String(Int(Date().timeIntervalSince1970) % 100_000)
+        createRoom("Kept \(stamp)", in: app)
+        let composer = app.descendants(matching: .any).matching(identifier: "composer").firstMatch
+        #if os(iOS)
+        app.type("Half written \(stamp)", into: composer)
+        XCUIDevice.shared.orientation = .landscapeLeft
+        XCTAssertTrue(((composer.value as? String) ?? "").contains("Half written \(stamp)"), "the draft went with the rotation")
+        XCUIDevice.shared.orientation = .portrait
+        composer.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 30))
+        #endif
+        app.type("Sent then killed \(stamp)", into: composer)
+        app.send()
+        app.terminate()
+        app.launch()
+        openRoomList(app)
+        app.tap(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Kept \(stamp)")).firstMatch)
+        XCTAssertTrue(app.showing("Sent then killed \(stamp)").waitForExistence(timeout: 20), "the text sent before the kill is gone")
     }
 
     /// Select from a message's actions: a long press on the iPhone, a secondary click on the Mac.

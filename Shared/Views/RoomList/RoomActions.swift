@@ -107,12 +107,12 @@ struct RoomMenu: View {
     /// Locking needs a device that can check the person; taking the lock off asks for that check.
     private func toggleLock() async {
         if room.locked {
-            guard await RoomLocks.check(String(localized: "Remove the lock of this chat")) == .opened else { return }
+            guard await RoomLocks.check(String(localized: "Remove the lock of this room")) == .opened else { return }
             await session.setLocked(room, false)
         } else if RoomLocks.available {
             await session.setLocked(room, true)
         } else {
-            session.notice = String(localized: "Set a passcode on this device to lock chats.")
+            session.notice = String(localized: "Set a passcode on this device to lock rooms.")
         }
     }
 }

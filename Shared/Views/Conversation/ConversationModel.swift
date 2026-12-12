@@ -46,6 +46,14 @@ enum ConversationModel {
         }
     }
 
+    /// In a direct chat, whether the other person shares that one of its devices is online now;
+    /// only presence the person shares counts, and it expires as the core says.
+    static func peerOnline(_ room: RoomInfo, _ activity: [Activity], mine: Set<String>) -> Bool {
+        guard let peer = room.peer else { return false }
+        let devices = Set(room.members.filter { $0.personId == peer && !mine.contains($0.deviceId) }.map(\.deviceId))
+        return activity.contains { devices.contains($0.deviceId) && ($0.presence == .online || $0.presence == .working) }
+    }
+
     /// The names under the room title: the other members once each, then you.
     static func memberNames(_ room: RoomInfo, mine: Set<String>, terminal: Bool) -> String {
         var seen = Set<String>()

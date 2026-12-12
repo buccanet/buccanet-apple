@@ -155,8 +155,11 @@ struct RoomListView: View {
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
         #if os(iOS)
-        // Profile holds the appearance on the iPhone, which leaves the bar room for the title.
-        ToolbarItem(placement: .topBarLeading) { ProfileButton { sheet = .profile } }
+        // Contacts and Settings are tabs on the iPhone; New chat stays at the top right, where
+        // iOS messaging apps keep it.
+        ToolbarItem(placement: .topBarLeading) { barButton("Devices", "laptopcomputer.and.iphone", .devices) }
+        ToolbarItem { barButton("Join", "link", .join) }
+        ToolbarItem { barButton("New room", "square.and.pencil", .newRoom) }
         #else
         // The face stands alone at the head of the sidebar, without the glass capsule of a bar button.
         if #available(macOS 26, *) {
@@ -164,11 +167,11 @@ struct RoomListView: View {
         } else {
             ToolbarItem(placement: .navigation) { ProfileButton { sheet = .profile } }
         }
-        #endif
         ToolbarItem { barButton("Contacts", "person.crop.circle", .contacts) }
         ToolbarItem { barButton("Devices", "laptopcomputer.and.iphone", .devices) }
         ToolbarItem { barButton("Join", "link", .join) }
         ToolbarItem { barButton("New room", "square.and.pencil", .newRoom) }
+        #endif
     }
 
     /// A bar button drawn as an outline: the bar would otherwise fill the screens of the devices symbol.
@@ -185,7 +188,7 @@ private struct NoRooms: View {
 
     var body: some View {
         VStack(spacing: Space.sm) {
-            Text("No chats yet").font(theme.level(.title)).foregroundStyle(theme.palette.ink)
+            Text("No rooms yet").font(theme.level(.title)).foregroundStyle(theme.palette.ink)
             Text("Create a room with New room, or join one with an invite link.")
                 .font(theme.level(.body))
                 .foregroundStyle(theme.palette.muted)

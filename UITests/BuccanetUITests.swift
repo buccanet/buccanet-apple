@@ -227,6 +227,13 @@ extension XCUIApplication {
         tap(menuBars.menuBarItems["File"])
         tap(menuItems[menuItem])
         #else
+        // Contacts and Settings are tabs on the iPhone.
+        let tabs = ["contacts": "Contacts", "profile": "Settings"]
+        if let tab = tabs[button] {
+            XCTAssertTrue(tabBars.buttons[tab].waitForExistence(timeout: 20), "no \(tab) tab")
+            tabBars.buttons[tab].tap()
+            return
+        }
         XCTAssertTrue(buttons[button].waitForExistence(timeout: 20))
         tap(buttons[button])
         #endif

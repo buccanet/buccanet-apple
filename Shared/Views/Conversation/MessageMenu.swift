@@ -81,6 +81,7 @@ struct MessageMenu: ViewModifier {
         .contextMenu { if !selecting { contextMenu } }
         #endif
         .accessibilityAction(named: "Actions") { controller.open(message, at: box.frame) }
+        .modifier(SpokenMessage(message: message, allowed: allowed, frame: { box.frame }))
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 

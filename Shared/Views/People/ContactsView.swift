@@ -5,6 +5,8 @@ import SwiftUI
 struct ContactsView: View {
     @Environment(Session.self) private var session
     @Environment(\.dismiss) private var dismiss
+    /// True in a sheet; as a tab of the iPhone the view has no Done.
+    @Environment(\.isPresented) private var presented
     @Environment(\.theme) private var theme
     @State private var myLink: String?
     @State private var error: String?
@@ -23,7 +25,7 @@ struct ContactsView: View {
             }
             .themedList()
             .themedTitle("Contacts")
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { if presented { Button("Done") { dismiss() } } } }
             .blockConfirmation($blocking) { person in
                 run { try await session.block(person.personId, name: person.name) }
             }

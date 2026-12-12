@@ -37,12 +37,12 @@ private struct LockedCover: View {
     var body: some View {
         VStack(spacing: Space.md) {
             Image(systemName: "lock.fill").font(theme.level(.display, .regular)).foregroundStyle(theme.palette.muted)
-            Text("This chat is locked")
+            Text("This room is locked")
                 .font(theme.level(.title))
                 .foregroundStyle(theme.palette.ink)
                 .accessibilityIdentifier("locked-room")
             if outcome == .unavailable {
-                Text("Set a passcode on this device to open locked chats.")
+                Text("Set a passcode on this device to open locked rooms.")
                     .font(theme.level(.secondary))
                     .foregroundStyle(theme.palette.muted)
             }

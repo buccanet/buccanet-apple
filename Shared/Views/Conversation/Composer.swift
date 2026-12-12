@@ -26,6 +26,9 @@ struct Composer: View {
     let compose: (ComposeKind) -> Void
     let send: () -> Void
     @State private var voice = VoiceRecorder()
+    /// The emoji panel shows in the keyboard's place; the draft stays as it is.
+    @State private var emoji = false
+    @FocusState private var typing: Bool
 
     /// The most lines the field shows before it scrolls.
     static let maxLines = 6
@@ -54,6 +57,9 @@ struct Composer: View {
             }
             .padding(.horizontal, Space.md)
             .padding(.vertical, Space.sm)
+            #if os(iOS)
+            if emoji { ComposerEmojiPanel(draft: $draft).transition(.move(edge: .bottom)) }
+            #endif
         }
         .background(theme.palette.ground)
         // A voice message left unsent stays as the room's draft and comes back on the next open.
@@ -83,6 +89,7 @@ struct Composer: View {
                 Text(prompt).font(theme.level(.body)).foregroundStyle(palette.action).lineLimit(1).fixedSize()
             }
             input
+            if !theme.terminal { emojiButton }
         }
         .padding(.horizontal, Space.lg)
         .padding(.vertical, Space.sm)
@@ -110,6 +117,34 @@ struct Composer: View {
             .textFieldStyle(.plain)
             .accessibilityLabel("Message")
             .accessibilityIdentifier("composer")
+            .focused($typing)
+            // Typing brings the keyboard back in the panel's place.
+            .onChange(of: typing) { if typing { emoji = false } }
+        #endif
+    }
+
+    /// Opens the emoji panel in the keyboard's place on the iPhone, a popover on the Mac; again
+    /// on the iPhone it gives the keyboard back.
+    private var emojiButton: some View {
+        Button {
+            #if os(iOS)
+            withAnimation(Motion.context) {
+                if emoji { emoji = false; typing = true } else { typing = false; emoji = true }
+            }
+            #else
+            emoji.toggle()
+            #endif
+        } label: {
+            Image(systemName: emoji ? "keyboard" : "face.smiling")
+                .foregroundStyle(theme.palette.muted)
+                .frame(minWidth: Size.touch * 0.75, minHeight: Size.touch * 0.75)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(emoji ? "Keyboard" : "Emoji")
+        .accessibilityIdentifier("composer-emoji")
+        #if os(macOS)
+        .popover(isPresented: $emoji, arrowEdge: .top) { ComposerEmojiPanel(draft: $draft).frame(width: 360) }
         #endif
     }
 

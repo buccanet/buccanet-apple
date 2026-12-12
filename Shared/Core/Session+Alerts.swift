@@ -54,11 +54,11 @@ extension Session {
             timelines[roomId]?.show(queued: message)
             await refreshRooms()
             if await alerts.waitForSend(message.id, within: .seconds(25)) == .failed {
-                alerts.post(title: roomTitle(roomId), body: String(localized: "Your reply wasn't sent. Open the chat to try again."), roomId: roomId, id: "\(roomId)/reply")
+                alerts.post(title: roomTitle(roomId), body: String(localized: "Your reply wasn't sent. Open the room to try again."), roomId: roomId, id: "\(roomId)/reply")
             }
         } catch {
             await setDraft(text, in: roomId)
-            alerts.post(title: roomTitle(roomId), body: String(localized: "Your reply wasn't sent. It waits as a draft in the chat."), roomId: roomId, id: "\(roomId)/reply")
+            alerts.post(title: roomTitle(roomId), body: String(localized: "Your reply wasn't sent. It waits as a draft in the room."), roomId: roomId, id: "\(roomId)/reply")
         }
     }
 

@@ -1432,6 +1432,17 @@
           }
         }
       },
+      "extractionState" : "stale"
+    },
+    "Archived, %lld rooms" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archivés, %lld salons"
+          }
+        }
+      },
       "extractionState" : "extracted_with_value"
     },
     "Are we still on for Friday?" : {
@@ -1587,7 +1598,7 @@
           }
         }
       },
-      "extractionState" : "stale"
+      "extractionState" : "extracted_with_value"
     },
     "Buccanet can't reach the relay right now. It keeps trying and catches up when you're back online." : {
       "localizations" : {
@@ -1609,7 +1620,7 @@
           }
         }
       },
-      "extractionState" : "stale"
+      "extractionState" : "extracted_with_value"
     },
     "Buccanet can't use the microphone. Allow it in Settings, under Privacy, Microphone." : {
       "localizations" : {
@@ -1620,7 +1631,7 @@
           }
         }
       },
-      "extractionState" : "stale"
+      "extractionState" : "extracted_with_value"
     },
     "Buccanet can't use the microphone. Allow it in System Settings, under Privacy and Security, Microphone." : {
       "localizations" : {
@@ -1664,7 +1675,7 @@
           }
         }
       },
-      "extractionState" : "stale"
+      "extractionState" : "extracted_with_value"
     },
     "Can't go" : {
       "localizations" : {
@@ -1730,7 +1741,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Chats" : {
       "localizations" : {
@@ -2491,6 +2502,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Emoji" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emoji"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Ends" : {
       "localizations" : {
         "fr" : {
@@ -2544,7 +2566,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Every contact is in this room." : {
       "localizations" : {
@@ -2574,6 +2596,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chaque message est chiffré de bout en bout avec MLS. Vos clés sont créées sur cet appareil et restent dans son trousseau."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Every room is archived." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tous les salons sont archivés."
           }
         }
       },
@@ -2695,6 +2728,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechercher dans la discussion"
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "Find in Room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher dans le salon"
           }
         }
       },
@@ -3267,7 +3311,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Keep it" : {
       "localizations" : {
@@ -3275,6 +3319,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le garder"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Keep rooms archived" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garder les salons archivés"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Keyboard" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clavier"
           }
         }
       },
@@ -3300,7 +3366,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Leave room" : {
       "localizations" : {
@@ -3696,7 +3762,7 @@
           }
         }
       },
-      "extractionState" : "stale"
+      "extractionState" : "extracted_with_value"
     },
     "My code" : {
       "localizations" : {
@@ -3905,7 +3971,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "No contact matches this search." : {
       "localizations" : {
@@ -4083,6 +4149,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "No rooms yet" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun salon pour l’instant"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "No starred messages. Star a message from its actions to keep it here." : {
       "localizations" : {
         "fr" : {
@@ -4100,6 +4177,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune discussion non lue."
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "No unread rooms." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun salon non lu."
           }
         }
       },
@@ -4444,6 +4532,17 @@
           }
         }
       },
+      "extractionState" : "stale"
+    },
+    "Open your rooms" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir vos salons"
+          }
+        }
+      },
       "extractionState" : "extracted_with_value"
     },
     "Opening your device" : {
@@ -4499,7 +4598,7 @@
           }
         }
       },
-      "extractionState" : "stale"
+      "extractionState" : "extracted_with_value"
     },
     "Paste a link" : {
       "localizations" : {
@@ -4587,7 +4686,7 @@
           }
         }
       },
-      "extractionState" : "stale"
+      "extractionState" : "extracted_with_value"
     },
     "Photo, %@" : {
       "localizations" : {
@@ -4741,7 +4840,7 @@
           }
         }
       },
-      "extractionState" : "stale"
+      "extractionState" : "extracted_with_value"
     },
     "Poll" : {
       "localizations" : {
@@ -4905,6 +5004,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "React" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réagir"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "React and more" : {
       "localizations" : {
         "fr" : {
@@ -4922,6 +5032,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réactions"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Reactions: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réactions : %@"
           }
         }
       },
@@ -5098,6 +5219,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retirer le verrou de cette discussion"
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "Remove the lock of this room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer le verrou de ce salon"
           }
         }
       },
@@ -5323,6 +5455,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Rooms" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salons"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Rooms with a level of their own keep it." : {
       "localizations" : {
         "fr" : {
@@ -5354,7 +5497,7 @@
           }
         }
       },
-      "extractionState" : "stale"
+      "extractionState" : "extracted_with_value"
     },
     "Safety number" : {
       "localizations" : {
@@ -5409,7 +5552,7 @@
           }
         }
       },
-      "extractionState" : "stale"
+      "extractionState" : "extracted_with_value"
     },
     "Scan their code" : {
       "localizations" : {
@@ -5420,7 +5563,7 @@
           }
         }
       },
-      "extractionState" : "stale"
+      "extractionState" : "extracted_with_value"
     },
     "Search" : {
       "localizations" : {
@@ -5472,6 +5615,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechercher dans cette discussion"
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "Search in this room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher dans ce salon"
           }
         }
       },
@@ -5637,6 +5791,17 @@
           }
         }
       },
+      "extractionState" : "stale"
+    },
+    "Set a passcode on this device to lock rooms." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Définissez un code sur cet appareil pour verrouiller des salons."
+          }
+        }
+      },
       "extractionState" : "extracted_with_value"
     },
     "Set a passcode on this device to open locked chats." : {
@@ -5645,6 +5810,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Définissez un code sur cet appareil pour ouvrir les discussions verrouillées."
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "Set a passcode on this device to open locked rooms." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Définissez un code sur cet appareil pour ouvrir les salons verrouillés."
           }
         }
       },
@@ -5736,7 +5912,7 @@
           }
         }
       },
-      "extractionState" : "stale"
+      "extractionState" : "extracted_with_value"
     },
     "Show details" : {
       "localizations" : {
@@ -6242,7 +6418,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This chat is locked" : {
       "localizations" : {
@@ -6253,7 +6429,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This code holds no Buccanet contact link." : {
       "localizations" : {
@@ -6286,7 +6462,7 @@
           }
         }
       },
-      "extractionState" : "stale"
+      "extractionState" : "extracted_with_value"
     },
     "This device" : {
       "localizations" : {
@@ -6308,7 +6484,7 @@
           }
         }
       },
-      "extractionState" : "stale"
+      "extractionState" : "extracted_with_value"
     },
     "This device could not be opened" : {
       "localizations" : {
@@ -6473,6 +6649,17 @@
           }
         }
       },
+      "extractionState" : "stale"
+    },
+    "This list holds no room yet. Add one from a room's menu." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette liste ne contient encore aucun salon. Ajoutez-en un depuis le menu d’un salon."
+          }
+        }
+      },
       "extractionState" : "extracted_with_value"
     },
     "This message couldn't be deleted for everyone." : {
@@ -6574,12 +6761,34 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "This room holds no messages yet." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce salon ne contient encore aucun message."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "This room is full." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce salon est complet."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This room is locked" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce salon est verrouillé"
           }
         }
       },
@@ -6649,7 +6858,7 @@
           }
         }
       },
-      "extractionState" : "stale"
+      "extractionState" : "extracted_with_value"
     },
     "Try again" : {
       "localizations" : {
@@ -6748,6 +6957,17 @@
           }
         }
       },
+      "extractionState" : "stale"
+    },
+    "Unlock this room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déverrouiller ce salon"
+          }
+        }
+      },
       "extractionState" : "extracted_with_value"
     },
     "Unmute" : {
@@ -6759,7 +6979,7 @@
           }
         }
       },
-      "extractionState" : "stale"
+      "extractionState" : "extracted_with_value"
     },
     "Unpin" : {
       "localizations" : {
@@ -6880,7 +7100,7 @@
           }
         }
       },
-      "extractionState" : "stale"
+      "extractionState" : "extracted_with_value"
     },
     "Video, %@" : {
       "localizations" : {
@@ -7111,6 +7331,17 @@
           }
         }
       },
+      "extractionState" : "stale"
+    },
+    "With this on, an archived room stays here when a new message arrives." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec ce réglage, un salon archivé reste ici quand un nouveau message arrive."
+          }
+        }
+      },
       "extractionState" : "extracted_with_value"
     },
     "Work, Family, Clients" : {
@@ -7320,7 +7551,7 @@
           }
         }
       },
-      "extractionState" : "stale"
+      "extractionState" : "extracted_with_value"
     },
     "Your devices" : {
       "localizations" : {
@@ -7430,6 +7661,17 @@
           }
         }
       },
+      "extractionState" : "stale"
+    },
+    "Your reply wasn't sent. It waits as a draft in the room." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre réponse n’est pas partie. Elle vous attend en brouillon dans le salon."
+          }
+        }
+      },
       "extractionState" : "extracted_with_value"
     },
     "Your reply wasn't sent. Open the chat to try again." : {
@@ -7438,6 +7680,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Votre réponse n’est pas partie. Ouvrez la discussion pour réessayer."
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "Your reply wasn't sent. Open the room to try again." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre réponse n’est pas partie. Ouvrez le salon pour réessayer."
           }
         }
       },
@@ -7526,6 +7779,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "laisser entrer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "online" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "en ligne"
           }
         }
       },

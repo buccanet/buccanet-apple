@@ -51,6 +51,8 @@ struct ConversationView: View {
         .navigationTitle(title)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
+        // A room takes the whole screen; the tab bar comes back with the list.
+        .toolbar(.hidden, for: .tabBar)
         .toolbarBackground(theme.palette.ground, for: .navigationBar)
         #endif
         .toolbar { toolbar(subtitle) }
@@ -145,6 +147,9 @@ struct ConversationView: View {
         let live = ConversationModel.liveMembers(room, session.activity[room.roomId] ?? [], mine: mine)
         if let first = live.first {
             return theme.terminal ? "\(ConversationModel.handle(first.name)) ▶ \(first.command)" : first.status
+        }
+        if ConversationModel.peerOnline(room, session.activity[room.roomId] ?? [], mine: mine) {
+            return theme.terminal ? String(localized: "online") : String(localized: "Online")
         }
         return ConversationModel.memberNames(room, mine: mine, terminal: theme.terminal)
     }

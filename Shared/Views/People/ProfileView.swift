@@ -7,6 +7,8 @@ import SwiftUI
 struct ProfileView: View {
     @Environment(Session.self) private var session
     @Environment(\.dismiss) private var dismiss
+    /// True in a sheet; as a tab of the iPhone the view has no Done.
+    @Environment(\.isPresented) private var presented
     @Environment(\.theme) private var theme
     @State private var picked: PhotosPickerItem?
     @State private var busy = false
@@ -32,7 +34,9 @@ struct ProfileView: View {
             .themedList()
             .themedTitle("Profile")
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.accessibilityIdentifier("profile-done") }
+                ToolbarItem(placement: .confirmationAction) {
+                    if presented { Button("Done") { dismiss() }.accessibilityIdentifier("profile-done") }
+                }
             }
             .onChange(of: picked) { if let picked { choose(picked) } }
             .sheet(isPresented: $starred) { StarredView { dismiss() }.themed() }

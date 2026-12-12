@@ -18,7 +18,7 @@ struct RootView: View {
         case .needsDevice:
             OnboardingView()
         case .ready:
-            RoomListView()
+            MainTabs()
         case let .failed(message):
             ContentUnavailableView {
                 Label("This device could not be opened", systemImage: "lock.trianglebadge.exclamationmark")
