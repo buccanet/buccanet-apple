@@ -88,11 +88,21 @@ final class ConversationUITests: XCTestCase {
         #endif
         app.type("Sent then killed \(stamp)", into: composer)
         app.send()
+        // Killed once the text left the composer for the outbox, before the relay answers.
+        let emptied = XCTNSPredicateExpectation(predicate: NSPredicate(format: "NOT (value CONTAINS 'Sent then killed')"), object: composer)
+        XCTAssertEqual(XCTWaiter.wait(for: [emptied], timeout: 5), .completed, "the text stayed in the composer")
         app.terminate()
+        // The same device opens again: a fresh start would wipe what the test looks for.
+        app.launchEnvironment["BUCCANET_TEST_FRESH"] = nil
         app.launch()
         openRoomList(app)
         app.tap(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Kept \(stamp)")).firstMatch)
-        XCTAssertTrue(app.showing("Sent then killed \(stamp)").waitForExistence(timeout: 20), "the text sent before the kill is gone")
+        let field = app.descendants(matching: .any).matching(identifier: "composer").firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 20), "the room did not open")
+        XCTAssertFalse("\(field.value ?? "")".contains("Sent then killed"), "the text came back as a draft, not as a message")
+        let bubble = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@ OR value == %@", "Sent then killed \(stamp)", "Sent then killed \(stamp)"))
+            .matching(NSPredicate(format: "identifier != 'composer'")).firstMatch
+        XCTAssertTrue(bubble.waitForExistence(timeout: 20), "the text sent before the kill is gone")
     }
 
     /// Select from a message's actions: a long press on the iPhone, a secondary click on the Mac.
