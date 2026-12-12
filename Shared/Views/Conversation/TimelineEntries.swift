@@ -26,17 +26,17 @@ struct TimelineEntries {
     /// A message the relay ordered, from another member or another device of the person: it takes
     /// its place by seq, once. True when it was new.
     @discardableResult
+    /// Places a message by its id: the row with that id takes it, or it joins the log after every
+    /// message at or before its seq. Several messages can share a seq, as the notes of one commit
+    /// or a text and a note, so the seq only orders them. True when the message is new here.
     mutating func insert(_ message: ChatMessage) -> Bool {
-        guard !stored.contains(where: { $0.id == message.id || $0.seq == message.seq }) else { return false }
+        if let index = stored.firstIndex(where: { $0.id == message.id }) {
+            stored[index] = message
+            return false
+        }
         let at = stored.firstIndex { $0.seq > message.seq } ?? stored.endIndex
         stored.insert(message, at: at)
         return true
-    }
-
-    /// Puts the newest telling of a message in place of the one held at its id or its place.
-    mutating func replace(_ message: ChatMessage) {
-        guard let index = stored.firstIndex(where: { $0.id == message.id || $0.seq == message.seq }) else { return }
-        stored[index] = message
     }
 
     /// A text of this device moved through the outbox: pending or failed, it replaces the outbox

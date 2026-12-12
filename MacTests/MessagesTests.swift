@@ -46,11 +46,22 @@ final class MessagesTests: XCTestCase {
         XCTAssertTrue(entries.insert(message(2)))
         XCTAssertFalse(entries.insert(message(2)), "a message the network repeats shows once")
         XCTAssertEqual(entries.all.map(\.seq), [1, 2, 3])
-        var note = message(2)
-        note.system = .disappearing(secs: 86_400)
-        entries.replace(note)
-        XCTAssertEqual(entries.all.map(\.seq), [1, 2, 3], "a second telling takes the place of the first")
-        XCTAssertNotNil(entries.all[1].system, "what happened to the room shows")
+        var told = message(2)
+        told.text = "edited"
+        XCTAssertFalse(entries.insert(told), "a message told again keeps its row")
+        XCTAssertEqual(entries.all.map(\.text), ["hi", "edited", "hi"], "the newest telling of an id takes its row")
+    }
+
+    func testNotesOfOneCommitShareASeqAndEachShows() {
+        var entries = TimelineEntries()
+        entries.prepend([message(1)])
+        var joined = ChatMessage.fixture(2, id: "sys-2-0", text: "")
+        joined.system = .adminAdded(deviceId: "d", name: "Ada")
+        var admin = ChatMessage.fixture(2, id: "sys-2-1", text: "")
+        admin.system = .adminsOnly(on: true)
+        XCTAssertTrue(entries.insert(joined))
+        XCTAssertTrue(entries.insert(admin), "a second note at the same seq is its own row")
+        XCTAssertEqual(entries.all.map(\.id), ["m1", "sys-2-0", "sys-2-1"])
     }
 
     func testTicksOnlyMoveUp() {
