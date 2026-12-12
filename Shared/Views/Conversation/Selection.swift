@@ -59,6 +59,8 @@ struct SelectionBar: View {
             }
             .frame(maxWidth: .infinity, minHeight: Size.touch)
             .foregroundStyle(enabled ? theme.palette.tint : theme.palette.muted)
+            // A plain button takes clicks only where it draws; the whole cell answers, gaps included.
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(!enabled)

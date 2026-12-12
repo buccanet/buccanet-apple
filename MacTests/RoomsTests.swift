@@ -68,5 +68,8 @@ final class RoomsTests: XCTestCase {
         XCTAssertEqual(voice.text, "Voice message 0:11")
         XCTAssertTrue(voice.draft)
         XCTAssertEqual(RoomPreview.of(.fixture(draft: "Hi"), voiceDraft: .seconds(11)).text, "Hi", "a written draft comes first")
+        var gone = ChatMessage.fixture(5, text: "")
+        gone.deleted = true
+        XCTAssertEqual(RoomPreview.of(.fixture(last: gone)).text, "This message was deleted")
     }
 }

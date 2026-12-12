@@ -1,8 +1,8 @@
 import XCTest
 
 /// The rules of writing in a room, on the iPhone and the Mac: texts sent in a row keep their
-/// order and show at once, and a draft stays with its room, shows in the room list, and comes back
-/// when the room opens again.
+/// order and show at once, a draft stays with its room, shows in the room list, and comes back
+/// when the room opens again, and messages chosen together go to the room they are forwarded to.
 @MainActor
 final class ConversationUITests: XCTestCase {
     func testRapidSendsKeepTheirOrderAndADraftStaysWithItsRoom() throws {
@@ -34,6 +34,57 @@ final class ConversationUITests: XCTestCase {
         XCTAssertTrue(draftRow.waitForExistence(timeout: 10), "the room list shows no draft:\n\(app.debugDescription)")
         app.tap(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Drafts \(stamp)")).firstMatch)
         XCTAssertTrue(app.showing("Unsent \(stamp)").waitForExistence(timeout: 10), "the draft did not come back with its room")
+    }
+
+    func testSelectedMessagesForwardToTheChosenRoom() throws {
+        let app = XCUIApplication.buccanet()
+        app.launch()
+        app.onboard(as: "Forward Tester")
+        let stamp = String(Int(Date().timeIntervalSince1970) % 100_000)
+        createRoom("Target \(stamp)", in: app)
+        createRoom("Source \(stamp)", in: app)
+        let composer = app.descendants(matching: .any).matching(identifier: "composer").firstMatch
+        for index in 1...2 {
+            app.type("Note \(index) of \(stamp)", into: composer)
+            app.send()
+        }
+        let first = app.showing("Note 1 of \(stamp)"), second = app.showing("Note 2 of \(stamp)")
+        XCTAssertTrue(second.waitForExistence(timeout: 10), "the notes did not show")
+        startSelecting(first, in: app)
+        app.tap(second)
+        // The count is a label on the iPhone and a value on the Mac.
+        let two = app.staticTexts.matching(identifier: "selection-count")
+            .matching(NSPredicate(format: "label == %@ OR value == %@", "2 selected", "2 selected")).firstMatch
+        XCTAssertTrue(two.waitForExistence(timeout: 5), "the second note did not join the selection")
+        app.tap(app.buttons["selection-forward"])
+        let target = app.descendants(matching: .any).matching(identifier: "forward-room")
+            .matching(NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", "Target \(stamp)", "Target \(stamp)")).firstMatch
+        XCTAssertTrue(target.waitForExistence(timeout: 10), "the forward list does not show the room:\n\(app.debugDescription)")
+        app.tap(target)
+        app.tap(app.buttons["forward-send"])
+        XCTAssertTrue(app.buttons["selection-forward"].waitForNonExistence(timeout: 10), "the selection stayed after forwarding")
+        openRoomList(app)
+        app.tap(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Target \(stamp)")).firstMatch)
+        XCTAssertTrue(app.showing("Note 2 of \(stamp)").waitForExistence(timeout: 15), "the forwarded notes did not reach the room")
+        XCTAssertTrue(app.showing("Note 1 of \(stamp)").exists, "one forwarded note is missing")
+    }
+
+    /// Select from a message's actions: a long press on the iPhone, a secondary click on the Mac.
+    private func startSelecting(_ message: XCUIElement, in app: XCUIApplication) {
+        #if os(macOS)
+        app.front()
+        message.rightClick()
+        let item = app.menuItems["select-message-action"]
+        XCTAssertTrue(item.waitForExistence(timeout: 10), "no Select in the menu")
+        item.click()
+        #else
+        message.coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.3)).press(forDuration: 0.7)
+        app.tap(app.buttons["select-message-action"])
+        // The actions fade out first; a tap meanwhile lands on them.
+        let actions = app.descendants(matching: .any).matching(identifier: "message-actions-close").firstMatch
+        XCTAssertTrue(actions.waitForNonExistence(timeout: 5), "the actions stayed open")
+        #endif
+        XCTAssertTrue(app.staticTexts["selection-count"].waitForExistence(timeout: 5), "selecting did not start")
     }
 
     private func createRoom(_ title: String, in app: XCUIApplication) {

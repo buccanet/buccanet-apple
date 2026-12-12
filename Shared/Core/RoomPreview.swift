@@ -26,7 +26,8 @@ struct RoomPreview: Equatable {
         }
         // What happened to the room reads as its sentence, with no author.
         if let event = last.system { return RoomPreview(lead: nil, text: SystemLine.sentence(event), draft: false) }
-        return RoomPreview(lead: lead(last, direct: room.peer != nil), text: oneLine(MediaWording.line(last)), draft: false)
+        let text = last.deleted ? String(localized: "This message was deleted") : oneLine(MediaWording.line(last))
+        return RoomPreview(lead: lead(last, direct: room.peer != nil), text: text, draft: false)
     }
 
     /// "You:" for the person's own message from any of its devices; the author's first name in a
