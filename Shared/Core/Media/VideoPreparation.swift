@@ -2,12 +2,12 @@
 import CoreGraphics
 import Foundation
 
-/// Turns a picked video into what the core sends: H.264 in an MP4 of 16 MB at most, with its
+/// Turns a picked video into what the core sends: H.264 in an MP4 within the attachment limit, with its
 /// size, its length and a thumbnail of 8 KB at most. The platform's encoder does the work, off the
 /// main actor; a long video drops to a smaller preset until it fits.
 enum VideoPreparation {
-    /// The core refuses an attachment over 16 MB.
-    static let limit = 16 * 1024 * 1024
+    /// The most an attachment holds, as the core counts it; it refuses more.
+    static let limit = Int(attachmentMaxBytes())
 
     struct Prepared {
         let file: URL

@@ -43,9 +43,10 @@ private struct AlbumGrid: View {
         let cells = Array(attachments.prefix(Self.shown))
         let more = attachments.count - cells.count
         Grid(horizontalSpacing: Space.xs / 2, verticalSpacing: Space.xs / 2) {
-            ForEach(Array(stride(from: 0, to: cells.count, by: 2)), id: \.self) { row in
+            // Each row is named by its first attachment.
+            ForEach(stride(from: 0, to: cells.count, by: 2).map { AlbumRow(start: $0, id: cells[$0].id) }) { row in
                 GridRow {
-                    ForEach(cells[row..<min(row + 2, cells.count)], id: \.id) { attachment in
+                    ForEach(cells[row.start..<min(row.start + 2, cells.count)], id: \.id) { attachment in
                         let last = attachment.id == cells.last?.id && more > 0
                         AttachmentTile(message: message, attachment: attachment, shape: .square, extra: last ? more : 0) { open(attachment) }
                     }
@@ -69,4 +70,10 @@ private struct ViewerPresentation: ViewModifier {
         content.sheet(item: $viewing) { MediaViewer(roomId: roomId, start: $0).themed().frame(minWidth: 820, minHeight: 620) }
         #endif
     }
+}
+
+/// A row of an album's grid, named by the attachment it starts with.
+private struct AlbumRow: Identifiable {
+    let start: Int
+    let id: String
 }

@@ -4,6 +4,7 @@ import SwiftUI
 enum ComposeKind {
     case poll
     case event
+    case contact
 }
 
 /// Where the person writes. Everyday: a pill between the attachment button and a green send
@@ -13,6 +14,7 @@ enum ComposeKind {
 /// to a few lines, then scrolls. On the iPhone Return starts a new line and the send button
 /// sends; on the Mac Return sends and Shift Return starts a new line.
 struct Composer: View {
+    @Environment(Session.self) private var session
     @Environment(\.theme) private var theme
     @Binding var draft: String
     /// The room's name in Everyday, the `me@room ›` prompt in Terminal.
@@ -56,7 +58,12 @@ struct Composer: View {
         .background(theme.palette.ground)
         // A voice message left unsent stays as the room's draft and comes back on the next open.
         .onAppear { if let draft = VoiceDrafts.shared.draft(roomId) { voice.restore(draft) } }
-        .onDisappear { keepVoiceDraft() }
+        .onDisappear {
+            keepVoiceDraft()
+            session.setRecording(false, in: roomId)
+        }
+        // The others see "is recording a voice message…" only while the microphone takes sound.
+        .onChange(of: voice.phase == .recording) { _, recording in session.setRecording(recording, in: roomId) }
     }
 
     private func keepVoiceDraft() {

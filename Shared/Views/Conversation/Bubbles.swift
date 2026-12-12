@@ -3,14 +3,15 @@ import SwiftUI
 /// Space above a message: tight inside a run, wider where another sender starts.
 func gapAbove(firstInRun: Bool) -> CGFloat { firstInRun ? Space.md : Space.xs / 2 }
 
-/// A bubble keeps its round corners, except a smaller one on the sender's side under the last of a run.
-private func bubbleShape(own: Bool, lastInRun: Bool) -> UnevenRoundedRectangle {
-    let tail = lastInRun ? Radius.tail : Radius.bubble
+/// A bubble keeps its round corners, except the tail: a smaller corner at the top on the sender's
+/// side of the first message of a run, so one author's messages read as one group.
+private func bubbleShape(own: Bool, firstInRun: Bool) -> UnevenRoundedRectangle {
+    let tail = firstInRun ? Radius.tail : Radius.bubble
     return UnevenRoundedRectangle(
-        topLeadingRadius: Radius.bubble,
-        bottomLeadingRadius: own ? Radius.bubble : tail,
-        bottomTrailingRadius: own ? tail : Radius.bubble,
-        topTrailingRadius: Radius.bubble,
+        topLeadingRadius: own ? Radius.bubble : tail,
+        bottomLeadingRadius: Radius.bubble,
+        bottomTrailingRadius: Radius.bubble,
+        topTrailingRadius: own ? tail : Radius.bubble,
         style: .continuous
     )
 }
@@ -24,6 +25,7 @@ func messageTime(_ message: ChatMessage, twentyFour: Bool) -> String {
 /// A message in the Everyday preset: mine on the right in green, the others on the left beside their avatar.
 struct EverydayMessage: View {
     @Environment(\.theme) private var theme
+    @Environment(\.bubbleMaxWidth) private var maxWidth
     @Environment(ConversationController.self) private var controller
     let row: MessageRow
     /// The author's face, with the photo their member record carries.
@@ -33,7 +35,7 @@ struct EverydayMessage: View {
     var body: some View {
         let message = row.message
         if message.own {
-            OwnBubble(message: message, lastInRun: row.lastInRun, actions: actions)
+            OwnBubble(message: message, firstInRun: row.firstInRun, actions: actions)
                 .padding(.top, gapAbove(firstInRun: row.firstInRun))
         } else {
             HStack(alignment: .top, spacing: Space.sm) {
@@ -45,9 +47,10 @@ struct EverydayMessage: View {
                     Color.clear.frame(width: Size.avatarMessage, height: 1)
                 }
                 VStack(alignment: .leading, spacing: Space.xs) {
-                    if row.firstInRun { AuthorLine(name: message.authorName, agent: message.authorKind == .agent) }
+                    if row.firstInRun { AuthorLine(name: message.authorName, authorId: message.senderDeviceId, agent: message.authorKind == .agent) }
                     WithReactions(message: message, alignment: .leading) { theirBubble(message) }
                 }
+                .frame(maxWidth: maxWidth, alignment: .leading)
                 Spacer(minLength: Space.xxl)
             }
             .padding(.top, gapAbove(firstInRun: row.firstInRun))
@@ -56,10 +59,11 @@ struct EverydayMessage: View {
 
     private func theirBubble(_ message: ChatMessage) -> some View {
         let palette = theme.palette
+        let fill = message.largeEmojiAlone ? Color.clear : (message.authorKind == .agent ? palette.agentBubble : palette.theirBubble)
         return BubbleContent(message: message, ink: palette.ink, metaInk: palette.muted)
         .padding(.horizontal, Space.md)
         .padding(.vertical, Space.sm)
-        .background(message.authorKind == .agent ? palette.agentBubble : palette.theirBubble, in: bubbleShape(own: false, lastInRun: row.lastInRun))
+        .background(fill, in: bubbleShape(own: false, firstInRun: row.firstInRun))
         .bubbleFrame()
     }
 }
@@ -68,23 +72,28 @@ struct EverydayMessage: View {
 /// failed keeps its bubble, with a mark beside it that offers Retry and Discard.
 struct OwnBubble: View {
     @Environment(\.theme) private var theme
+    @Environment(\.bubbleMaxWidth) private var maxWidth
     @Environment(\.roomLook) private var look
     let message: ChatMessage
-    let lastInRun: Bool
+    let firstInRun: Bool
     let actions: MessageCommands
 
     var body: some View {
         let palette = theme.palette
+        let fill = message.largeEmojiAlone ? Color.clear : look.ownFill(palette).opacity(message.delivery == .failed ? 0.55 : 1)
+        let ink = message.largeEmojiAlone ? palette.ink : look.ownInk(palette)
+        let metaInk = message.largeEmojiAlone ? palette.muted : look.ownMeta(palette)
         HStack(spacing: 0) {
             Spacer(minLength: Space.xxl + Space.lg)
             if message.delivery == .failed { FailedMarker(message: message, actions: actions) }
             WithReactions(message: message, alignment: .trailing) {
-                BubbleContent(message: message, ink: look.ownInk(palette), metaInk: look.ownMeta(palette))
+                BubbleContent(message: message, ink: ink, metaInk: metaInk)
                     .padding(.horizontal, Space.md)
                     .padding(.vertical, Space.sm)
-                    .background(look.ownFill(palette).opacity(message.delivery == .failed ? 0.55 : 1), in: bubbleShape(own: true, lastInRun: lastInRun))
+                    .background(fill, in: bubbleShape(own: true, firstInRun: firstInRun))
                     .bubbleFrame()
             }
+            .frame(maxWidth: maxWidth, alignment: .trailing)
         }
     }
 }
@@ -106,8 +115,9 @@ struct BubbleContent: View {
                 if let poll = message.poll { PollCard(message: message, poll: poll) }
                 if let event = message.event { EventCard(message: message, event: event) }
                 if let preview = message.linkPreview { LinkPreviewCard(preview: preview, ink: ink) }
+                if let contact = message.contact { ContactCard(message: message, contact: contact, ink: ink) }
             }
-            if (message.text.isEmpty || message.poll != nil || message.event != nil) && !message.deleted && !message.unsupported {
+            if (message.text.isEmpty || message.poll != nil || message.event != nil || message.contact != nil) && !message.deleted && !message.unsupported {
                 // A photo without a caption, a poll or an event keeps its time and ticks on a line of
                 // their own; the text a poll or an event carries is for older apps.
                 meta.frame(maxWidth: .infinity, alignment: .trailing)
@@ -122,8 +132,10 @@ struct BubbleContent: View {
         .fixedSize(horizontal: mediaAlone, vertical: false)
     }
 
+    /// Media alone or a contact card hug their content, so the line of the time ends at their edge.
     private var mediaAlone: Bool {
-        !message.attachments.isEmpty && message.text.isEmpty && message.poll == nil && message.event == nil && message.replyTo == nil
+        if message.contact != nil && message.replyTo == nil { return true }
+        return !message.attachments.isEmpty && message.text.isEmpty && message.poll == nil && message.event == nil && message.replyTo == nil
     }
 
     private var meta: some View {
@@ -176,7 +188,7 @@ struct BubbleText: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Space.xs) {
             Text(text)
-                .font(theme.level(.body))
+                .font(message.largeEmojiAlone ? LargeEmoji.font(message.largeEmoji) : theme.level(.body))
                 .italic(notice)
                 .foregroundStyle(notice ? (message.own ? ink.opacity(0.8) : theme.palette.muted) : ink)
                 .tint(ink)
@@ -204,17 +216,54 @@ private struct AuthorLine: View {
     @Environment(\.theme) private var theme
     @Environment(\.roomLook) private var look
     let name: String
+    /// Where the name's colour comes from: the author's device, stable as members come and go.
+    let authorId: String
     let agent: Bool
 
     var body: some View {
         HStack(spacing: Space.xs) {
             Text(name)
                 .font(theme.level(.secondary, .semibold))
-                .foregroundStyle(agent ? theme.palette.agentInk : theme.palette.ink)
+                .foregroundStyle(agent ? theme.palette.agentInk : theme.palette.authorInk(authorId))
                 .lineLimit(1)
             if agent { AiLabel() }
         }
         .padding(.horizontal, look.wallpaperSwatch == nil ? 0 : Space.sm)
         .wallpaperPlate(look, palette: theme.palette)
     }
+}
+
+/// A message of 1 to 3 emoji and nothing else, as the core counts them so every app agrees, shows
+/// larger and without its bubble.
+enum LargeEmoji {
+    /// Fewer emoji show larger; each size follows the person's text size.
+    static func font(_ count: UInt32) -> Font {
+        let size: CGFloat = switch count {
+        case 1: 48
+        case 2: 40
+        default: 34
+        }
+        return .system(size: size, design: .default)
+    }
+}
+
+extension ChatMessage {
+    /// The message is 1 to 3 emoji alone: no quote, attachment, card or deletion around them.
+    var largeEmojiAlone: Bool {
+        (1...3).contains(largeEmoji) && !deleted && !unreadable && replyTo == nil && attachments.isEmpty
+            && poll == nil && event == nil && contact == nil && linkPreview == nil
+    }
+}
+
+/// How wide a bubble grows: with its content, up to 80 % of the conversation's width.
+enum BubbleWidth {
+    static let share: CGFloat = 0.8
+
+    static func most(in width: CGFloat) -> CGFloat {
+        width > 0 ? (width * share).rounded() : .infinity
+    }
+}
+
+extension EnvironmentValues {
+    @Entry var bubbleMaxWidth: CGFloat = .infinity
 }

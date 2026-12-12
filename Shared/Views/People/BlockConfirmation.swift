@@ -21,10 +21,13 @@ private struct BlockConfirmation: ViewModifier {
             Button("Block", role: .destructive) { block(person) }.accessibilityIdentifier("confirm-block")
             Button("Cancel", role: .cancel) {}.accessibilityIdentifier("cancel-block")
         } message: { person in
-            Text(Self.explanation(person.name))
+            Text(BlockConfirmationWording.explanation(person.name))
         }
     }
+}
 
+/// What blocking does, said the same wherever the person blocks someone.
+enum BlockConfirmationWording {
     /// What blocking does, as the core does it: the person leaves the contacts and its invitations
     /// are deleted on arrival, while shared rooms stay.
     static func explanation(_ name: String) -> String {

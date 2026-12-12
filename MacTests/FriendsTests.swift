@@ -35,6 +35,7 @@ final class FriendsTests: XCTestCase {
         XCTAssertEqual(drafting.command, "drafting release notes…")
         XCTAssertEqual(LiveMember(face: face, working: true).command, "working on it…")
         XCTAssertEqual(LiveMember(face: face, working: false).status, "Claude is typing…")
+        XCTAssertEqual(LiveMember(face: face, working: false, recording: true).status, "Claude is recording a voice message…", "recording reads apart from typing")
     }
 
     /// The code reads the right way up: finder patterns at three corners, none at the bottom right.

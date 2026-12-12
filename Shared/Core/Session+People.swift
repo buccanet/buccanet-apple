@@ -57,6 +57,20 @@ extension Session {
         member.deviceId == me?.deviceId || devices.contains { $0.deviceId == member.deviceId }
     }
 
+    /// Sends a contact of the person into a room as a card; it shows at once.
+    func shareContact(_ personId: String, in roomId: String) async -> Bool {
+        await perform { client in
+            self.timelines[roomId]?.show(queued: try await client.queueContact(roomId: roomId, personId: personId))
+        }
+    }
+
+    /// Adds the person a card shows as a contact, from the card itself.
+    func addSharedContact(_ message: ChatMessage) async {
+        await perform { client in
+            self.contacts = try await client.addSharedContact(roomId: message.roomId, messageId: message.id)
+        }
+    }
+
     /// Opens the direct chat with a person, the one this device has or a new one, and shows it.
     func openDirect(_ personId: String) async throws {
         guard let client else { return }

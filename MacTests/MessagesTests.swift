@@ -107,4 +107,14 @@ final class MessagesTests: XCTestCase {
         XCTAssertEqual(rows.map(\.firstInRun), [true, true, true])
         XCTAssertEqual(SystemLine.sentence(.memberJoined(deviceId: "x", name: "Xavier")), "Xavier joined")
     }
+
+    func testOneToThreeEmojiAloneShowLargerWithoutABubble() {
+        var party = ChatMessage.fixture(1, text: "🎉🎉")
+        party.largeEmoji = 2
+        XCTAssertTrue(party.largeEmojiAlone)
+        party.replyTo = Quote(id: "m0", authorName: "Eve", excerpt: "hi", available: true, deleted: false)
+        XCTAssertFalse(party.largeEmojiAlone, "a reply keeps its bubble")
+        XCTAssertEqual(BubbleWidth.most(in: 500), 400, "a bubble grows to 80 percent of the conversation")
+        XCTAssertNotEqual(Palette.everydayLight.authorInk("alice-phone"), Palette.everydayLight.authorInk("bob-laptop"))
+    }
 }

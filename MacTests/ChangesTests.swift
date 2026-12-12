@@ -78,4 +78,13 @@ final class ChangesTests: XCTestCase {
         XCTAssertFalse(EmojiCatalog.categories.contains { $0.emoji.isEmpty })
         XCTAssertTrue(EmojiCatalog.search("pizza").contains { $0.glyph == "🍕" })
     }
+
+    func testRecentEmojiPutTheOftenAndLatelyUsedFirst() {
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        var uses: [String: RecentEmoji.Use] = [:]
+        for _ in 0..<3 { uses = RecentEmoji.adding("👍🏽", to: uses, now: start) }
+        uses = RecentEmoji.adding("🎉", to: uses, now: start.addingTimeInterval(30 * 24 * 3600))
+        XCTAssertEqual(RecentEmoji.ranked(uses, now: start.addingTimeInterval(30 * 24 * 3600)).first, "🎉", "a month later, a use today outweighs three old ones")
+        XCTAssertEqual(RecentEmoji.ranked(uses, now: start.addingTimeInterval(30 * 24 * 3600)), ["🎉", "👍🏽"], "the skin tone stays with the glyph")
+    }
 }

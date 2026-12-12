@@ -88,6 +88,13 @@ extension Session {
         Task.detached { try? await client.setTyping(roomId: roomId, active: typing) }
     }
 
+    /// Tells the room the person records a voice message, apart from typing; false once it stops,
+    /// is sent or thrown away.
+    func setRecording(_ recording: Bool, in roomId: String) {
+        guard let client else { return }
+        Task.detached { try? await client.setRecording(roomId: roomId, active: recording) }
+    }
+
     /// Marks the room read up to `seq`, the newest message on screen; a failure only costs the
     /// unread count.
     func markRead(_ roomId: String, upTo seq: UInt64) async {

@@ -81,6 +81,7 @@ struct EmojiPicker: View {
     @Environment(\.theme) private var theme
     let choose: (String) -> Void
     @State private var query = ""
+    @State private var recent = RecentEmoji.ranked(RecentEmoji.stored)
 
     private let columns = [GridItem(.adaptive(minimum: Size.touch), spacing: Space.xs)]
 
@@ -89,8 +90,13 @@ struct EmojiPicker: View {
             ScrollView {
                 LazyVGrid(columns: columns, alignment: .leading, spacing: Space.xs, pinnedViews: .sectionHeaders) {
                     if query.isEmpty {
+                        if !recent.isEmpty {
+                            Section { cells(recent.map { EmojiCatalog.Emoji(glyph: $0, name: $0) }) } header: {
+                                header(title: "Recent", symbol: "clock")
+                            }
+                        }
                         ForEach(EmojiCatalog.categories) { category in
-                            Section { cells(category.emoji) } header: { header(category) }
+                            Section { cells(category.emoji) } header: { header(title: category.title, symbol: category.symbol) }
                         }
                     } else {
                         cells(EmojiCatalog.search(query))
@@ -120,8 +126,8 @@ struct EmojiPicker: View {
         }
     }
 
-    private func header(_ category: EmojiCatalog.Category) -> some View {
-        Label { Text(category.title) } icon: { Image(systemName: category.symbol) }
+    private func header(title: LocalizedStringResource, symbol: String) -> some View {
+        Label { Text(title) } icon: { Image(systemName: symbol) }
             .font(theme.level(.meta, .semibold))
             .foregroundStyle(theme.palette.muted)
             .frame(maxWidth: .infinity, alignment: .leading)

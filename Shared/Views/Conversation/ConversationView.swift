@@ -31,7 +31,11 @@ struct ConversationView: View {
             if theme.terminal {
                 Rectangle().fill(theme.palette.separator).frame(height: 1)
             } else if controller.selection == nil {
+                // The name and its status line are one target that opens the room's details.
                 ConversationTitle(title: title, subtitle: subtitle, disappearing: room.disappearingSecs)
+                    .contentShape(Rectangle())
+                    .onTapGesture { controller.sheet = .people }
+                    .accessibilityAction(named: "Show details") { controller.sheet = .people }
             }
             if searching, let timeline {
                 RoomSearchBar(room: room, timeline: timeline) { searching = false }
@@ -102,6 +106,7 @@ struct ConversationView: View {
                 #if os(iOS)
                 MiniPlayerBar()
                 #endif
+                StrangerBanner(room: room)
                 PinnedBar(room: room) { messageId in Task { await timeline?.jump(to: messageId) } }
                 JoinRequestCards(waiting: waiting) { controller.sheet = .people }
             }

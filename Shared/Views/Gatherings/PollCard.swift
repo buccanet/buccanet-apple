@@ -25,7 +25,8 @@ struct PollCard: View {
             Text(verbatim: poll.question).font(theme.level(.body, .semibold)).foregroundStyle(ink)
             Text(timing.subtitle).font(theme.level(.small)).foregroundStyle(ink.opacity(0.75))
                 .accessibilityIdentifier("poll-subtitle")
-            ForEach(Array(poll.options.enumerated()), id: \.offset) { index, option in
+            // Options differ from each other, so their text names them.
+            ForEach(Array(poll.options.enumerated()), id: \.element.text) { index, option in
                 PollOptionRow(option: option, fraction: Double(option.votes) / Double(top), multiple: poll.multiple, ink: ink, closed: timing.closed) {
                     vote(index, closed: timing.closed)
                 }
@@ -162,7 +163,7 @@ private struct PollVotesSheet: View {
     var body: some View {
         NavigationStack {
             GroupedList {
-                ForEach(Array(poll.options.enumerated()), id: \.offset) { _, option in
+                ForEach(poll.options, id: \.text) { option in
                     Section {
                         ForEach(option.voters, id: \.self) { name in
                             Text(verbatim: name).font(theme.level(.body)).foregroundStyle(theme.palette.ink)

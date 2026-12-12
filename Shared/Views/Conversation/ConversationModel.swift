@@ -6,7 +6,6 @@ import Foundation
 struct MessageRow: Identifiable {
     let message: ChatMessage
     let firstInRun: Bool
-    let lastInRun: Bool
     let day: Date?
     var unreadStart = false
 
@@ -25,7 +24,6 @@ enum ConversationModel {
             return MessageRow(
                 message: messages[index],
                 firstInRun: index == 0 || !sameRun(index - 1, index),
-                lastInRun: index == messages.count - 1 || !sameRun(index, index + 1),
                 day: opensDay ? days[index] : nil,
                 unreadStart: index == unread
             )
@@ -39,11 +37,11 @@ enum ConversationModel {
         return message.own ? "own" : message.senderDeviceId
     }
 
-    /// The members busy right now: agents at work, people typing.
+    /// The members busy right now: agents at work, people typing or recording a voice message.
     static func liveMembers(_ room: RoomInfo, _ activity: [Activity], mine: Set<String>) -> [LiveMember] {
-        activity.filter { !mine.contains($0.deviceId) && ($0.presence == .working || $0.typing) }.compactMap { busy in
+        activity.filter { !mine.contains($0.deviceId) && ($0.presence == .working || $0.typing || $0.recording) }.compactMap { busy in
             room.members.first { $0.deviceId == busy.deviceId }.map { member in
-                LiveMember(face: Face(member), working: busy.presence == .working, step: busy.step)
+                LiveMember(face: Face(member), working: busy.presence == .working, recording: busy.recording, step: busy.step)
             }
         }
     }
@@ -76,11 +74,12 @@ enum ConversationModel {
     }
 }
 
-/// A member busy right now: an agent at work, with the step it names when it names one, or
-/// someone typing.
+/// A member busy right now: an agent at work, with the step it names when it names one, someone
+/// recording a voice message, or someone typing.
 struct LiveMember: Identifiable {
     let face: Face
     let working: Bool
+    var recording = false
     var step: String?
 
     var id: String { face.id }
@@ -89,6 +88,7 @@ struct LiveMember: Identifiable {
 
     /// The Everyday line: `Claude · Drafting release notes`, or what the member does without a step.
     var status: String {
+        if recording { return String(localized: "\(name) is recording a voice message…") }
         guard working else { return String(localized: "\(name) is typing…") }
         guard let step else { return String(localized: "\(name) is working on it") }
         return "\(name) · \(step)"
@@ -102,6 +102,7 @@ struct LiveMember: Identifiable {
 
     /// The Terminal command after ▶: `drafting release notes…`, `working on it…` or `typing…`.
     var command: String {
+        if recording { return String(localized: "recording a voice message…") }
         guard working else { return String(localized: "typing…") }
         guard let step else { return String(localized: "working on it…") }
         let trimmed = step.trimmingCharacters(in: CharacterSet(charactersIn: ".…").union(.whitespaces))

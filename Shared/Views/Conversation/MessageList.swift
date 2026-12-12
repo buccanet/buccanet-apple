@@ -11,6 +11,8 @@ struct MessageList: View {
     let timeline: Timeline
     let actions: MessageCommands
     @State private var viewport: CGFloat = 0
+    /// The conversation's width, which bounds how wide a bubble grows.
+    @State private var width: CGFloat = 0
 
     private static let bottom = "bottom"
 
@@ -40,6 +42,8 @@ struct MessageList: View {
                 .modifier(KeepsReadingPoint(bottom: timeline.atBottom || timeline.nearOldest))
                 .scrollDismissesKeyboard(.interactively)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { viewport = $0 }
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+                .environment(\.bubbleMaxWidth, BubbleWidth.most(in: width))
                 .overlay(alignment: .bottomTrailing) {
                     VStack(spacing: Space.sm) {
                         if let mention = live.firstUnreadMention, live.unreadMentions > 0 {

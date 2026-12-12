@@ -1,4 +1,9 @@
 import SwiftUI
+#if os(iOS)
+import UIKit
+#else
+import AppKit
+#endif
 
 /// The spacing scale, on a 4 point grid. Related items sit closer than independent groups:
 /// messages of one run are `xs` apart, a new sender starts `lg` below. DESIGN.md lists the same values.
@@ -30,10 +35,19 @@ enum Size {
 
 /// Durations of the interface's motion: a state change of one control, a change inside the
 /// screen, and a move from one screen to another.
+/// With Reduce Motion on, nothing slides or scales: each change shows at once.
 enum Motion {
-    static let micro: Animation = .easeOut(duration: 0.15)
-    static let context: Animation = .easeInOut(duration: 0.22)
-    static let screen: Animation = .easeInOut(duration: 0.28)
+    static var micro: Animation? { reduced ? nil : .easeOut(duration: 0.15) }
+    static var context: Animation? { reduced ? nil : .easeInOut(duration: 0.22) }
+    static var screen: Animation? { reduced ? nil : .easeInOut(duration: 0.28) }
+
+    static var reduced: Bool {
+        #if os(iOS)
+        UIAccessibility.isReduceMotionEnabled
+        #else
+        NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
+        #endif
+    }
 }
 
 /// The two levels of things that float over the conversation in Everyday: a pinned card and a

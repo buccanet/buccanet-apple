@@ -227,3 +227,12 @@ enum Swatches {
         Bubble(id: "graphite", name: "Graphite", fill: Color(hex: 0x3A3A38), ink: Color(hex: 0xFFFFFF), read: Color(hex: 0x6FA8FF)),
     ]
 }
+
+extension Palette {
+    /// The colour of an author's name in a group, from its id: the same on every device and
+    /// launch, and one of the tints made to read on this preset's ground.
+    func authorInk(_ id: String) -> Color {
+        let hash = id.unicodeScalars.reduce(UInt32(2_166_136_261)) { ($0 ^ $1.value) &* 16_777_619 }
+        return tints[Int(hash % UInt32(tints.count))].ink
+    }
+}

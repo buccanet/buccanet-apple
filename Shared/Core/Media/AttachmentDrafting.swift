@@ -11,7 +11,7 @@ enum AttachmentDrafting {
         var errorDescription: String? {
             switch self {
             case let .unreadable(name): String(localized: "\(name) could not be read.")
-            case let .tooLarge(name): String(localized: "\(name) is over 16 MB, the most an attachment can hold.")
+            case let .tooLarge(name): String(localized: "\(name) is over \(AttachmentLimit.size), the most an attachment can hold.")
             }
         }
     }
@@ -91,5 +91,12 @@ enum AttachmentDrafting {
             kind: kind, mime: mime, name: item.name, bytes: bytes, width: nil, height: nil, durationMs: nil,
             waveform: Data(), thumbnail: Data()
         )
+    }
+}
+
+/// The largest attachment, as the core sets it, in the person's units.
+enum AttachmentLimit {
+    static var size: String {
+        ByteCountFormatter.string(fromByteCount: Int64(attachmentMaxBytes()), countStyle: .binary)
     }
 }

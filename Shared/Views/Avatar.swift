@@ -172,7 +172,7 @@ struct FaceStack: View {
     var body: some View {
         let shown = Array(faces.prefix(4).enumerated())
         HStack(spacing: -(overlap ?? size / 4)) {
-            ForEach(shown, id: \.offset) { index, face in
+            ForEach(shown, id: \.element.id) { index, face in
                 Avatar(face: face, size: size, ringed: true).zIndex(Double(shown.count - index))
             }
         }

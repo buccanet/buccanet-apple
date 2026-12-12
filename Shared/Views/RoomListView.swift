@@ -112,11 +112,10 @@ struct RoomListView: View {
         guard request.active else { return results = nil }
         try? await Task.sleep(for: SearchResultsView.pause)
         guard !Task.isCancelled else { return }
-        if let scope {
-            results = await session.search(request.words, kind: scope)
-        } else {
-            results = await session.search(request.words)
-        }
+        let found = if let scope { await session.search(request.words, kind: scope) } else { await session.search(request.words) }
+        // A search the person left, or replaced with another, keeps its results to itself.
+        guard !Task.isCancelled else { return }
+        results = found
     }
 
     private var searchPlacement: SearchFieldPlacement {

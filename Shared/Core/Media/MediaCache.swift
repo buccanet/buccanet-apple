@@ -17,6 +17,8 @@ final class MediaCache: @unchecked Sendable {
 
     private init() {
         images.countLimit = 300
+        // Decoded pixels, counted in bytes: 64 MB at most, the oldest let go first.
+        images.totalCostLimit = 64 * 1024 * 1024
     }
 
     func image(_ key: String) -> CGImage? {
@@ -24,7 +26,7 @@ final class MediaCache: @unchecked Sendable {
     }
 
     func keep(_ image: CGImage, as key: String) {
-        images.setObject(Entry(image), forKey: key as NSString)
+        images.setObject(Entry(image), forKey: key as NSString, cost: image.bytesPerRow * image.height)
     }
 
     /// Decodes bytes at most `longestSide` pixels on their longest side, upright.

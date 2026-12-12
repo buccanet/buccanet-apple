@@ -200,11 +200,16 @@ final class ConversationController {
     }
 
     func compose(_ kind: ComposeKind) {
-        sheet = kind == .poll ? .poll : .event
+        sheet = switch kind {
+        case .poll: .poll
+        case .event: .event
+        case .contact: .shareContact
+        }
     }
 
     func react(_ emoji: String, to message: ChatMessage) {
         focused = nil
+        RecentEmoji.record(emoji)
         Task { await session?.react(emoji, to: message) }
     }
 

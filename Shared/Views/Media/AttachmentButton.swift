@@ -2,8 +2,8 @@ import PhotosUI
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// The composer's attachment button: a menu of Gallery, Camera on the iPhone, Document, Poll and
-/// Event. What the person picks opens the preview, where nothing leaves before Send.
+/// The composer's attachment button: a menu of Gallery, Camera on the iPhone, Document, Contact,
+/// Poll and Event. What the person picks opens the preview, where nothing leaves before Send.
 struct AttachmentButton: View {
     @Environment(\.theme) private var theme
     /// The conversation's preview, which takes what is picked here as it takes what is dropped.
@@ -29,6 +29,8 @@ struct AttachmentButton: View {
             #endif
             Button("Document", systemImage: "doc") { picking = .document }
                 .accessibilityIdentifier("attach-document")
+            Button("Contact", systemImage: "person.crop.circle") { compose(.contact) }
+                .accessibilityIdentifier("attach-contact")
             Divider()
             Button("Poll", systemImage: "chart.bar.xaxis") { compose(.poll) }
                 .accessibilityIdentifier("attach-poll")
