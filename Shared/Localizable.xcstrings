@@ -10,7 +10,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ asks to be one of your devices. Its screen shows this code:" : {
       "localizations" : {
@@ -21,7 +21,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ asks to be one of your devices. Open Devices to compare its code." : {
       "localizations" : {
@@ -32,7 +32,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ asks to join" : {
       "localizations" : {
@@ -43,7 +43,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ could not be read." : {
       "localizations" : {
@@ -54,7 +54,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ in %@" : {
       "localizations" : {
@@ -76,7 +76,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ invites you to a direct chat" : {
       "localizations" : {
@@ -87,7 +87,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ is blocked. Your devices delete %@'s invitations on arrival." : {
       "localizations" : {
@@ -98,7 +98,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ is no longer an admin" : {
       "localizations" : {
@@ -109,7 +109,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ is now an admin" : {
       "localizations" : {
@@ -120,7 +120,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ is over 16 MB, the most an attachment can hold." : {
       "localizations" : {
@@ -131,7 +131,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ is typing…" : {
       "localizations" : {
@@ -142,7 +142,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ is unblocked and one of your contacts again." : {
       "localizations" : {
@@ -153,7 +153,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ is unblocked." : {
       "localizations" : {
@@ -164,7 +164,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ is working on it" : {
       "localizations" : {
@@ -175,7 +175,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ is working: %@" : {
       "localizations" : {
@@ -186,7 +186,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ joined" : {
       "localizations" : {
@@ -197,7 +197,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ leaves your contacts, and your devices delete the invitations %@ sends you on arrival. %@ gets no notice. The rooms you share stay as they are, with %@'s messages in them. You can unblock %@ from Contacts." : {
       "localizations" : {
@@ -208,7 +208,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ left" : {
       "localizations" : {
@@ -219,7 +219,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ reacted %@" : {
       "localizations" : {
@@ -230,7 +230,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ shared %u earlier messages." : {
       "localizations" : {
@@ -302,7 +302,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ would like to join" : {
       "localizations" : {
@@ -313,7 +313,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@ would like to join %@" : {
       "localizations" : {
@@ -321,6 +321,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ aimerait rejoindre %2$@"
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "%@ · Closes %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · Se clôt %2$@"
           }
         }
       },
@@ -346,7 +357,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%@:" : {
       "localizations" : {
@@ -357,7 +368,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%lld chosen" : {
       "localizations" : {
@@ -398,7 +409,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%lld devices" : {
       "localizations" : {
@@ -439,7 +450,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%lld files" : {
       "localizations" : {
@@ -480,7 +491,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%lld going · %lld maybe · %lld declined" : {
       "localizations" : {
@@ -491,7 +502,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%lld members" : {
       "localizations" : {
@@ -532,7 +543,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%lld messages copied" : {
       "localizations" : {
@@ -614,7 +625,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%lld more waiting to join" : {
       "localizations" : {
@@ -625,7 +636,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%lld of %lld" : {
       "localizations" : {
@@ -636,7 +647,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%lld photos" : {
       "localizations" : {
@@ -677,7 +688,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%lld photos and videos" : {
       "localizations" : {
@@ -688,7 +699,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%lld selected" : {
       "localizations" : {
@@ -770,7 +781,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%lld videos" : {
       "localizations" : {
@@ -811,7 +822,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "%u votes · View votes" : {
       "localizations" : {
@@ -863,7 +874,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "24 hours" : {
       "localizations" : {
@@ -874,7 +885,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "30 days" : {
       "localizations" : {
@@ -885,7 +896,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "7 days" : {
       "localizations" : {
@@ -896,7 +907,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "90 days" : {
       "localizations" : {
@@ -907,7 +918,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "@funnyMonkey" : {
       "localizations" : {
@@ -918,7 +929,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "A device asks to join your devices" : {
       "localizations" : {
@@ -929,7 +940,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "A direct chat or an invitation from a contact opens at once." : {
       "localizations" : {
@@ -940,7 +951,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "A friend scans this code with Scan a code in their Buccanet app. The code and your contact link are the most private way to add you, since the card they carry doesn't pass through the relay." : {
       "localizations" : {
@@ -948,6 +959,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un ami scanne ce code avec Scanner un code dans son app Buccanet. Le code et votre lien de contact sont la façon la plus privée de vous ajouter, car la fiche qu’ils portent ne passe pas par le relais."
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "A reaction to your message notifies you in rooms that notify every message." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une réaction à votre message vous est notifiée dans les salons qui notifient chaque message."
           }
         }
       },
@@ -962,7 +984,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "AI" : {
       "localizations" : {
@@ -973,7 +995,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "AI agent" : {
       "localizations" : {
@@ -984,7 +1006,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "About %@" : {
       "localizations" : {
@@ -995,7 +1017,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Accept" : {
       "localizations" : {
@@ -1006,7 +1028,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Actions" : {
       "localizations" : {
@@ -1017,7 +1039,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Activities" : {
       "localizations" : {
@@ -1028,7 +1050,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Add a caption" : {
       "localizations" : {
@@ -1039,7 +1061,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Add a description" : {
       "localizations" : {
@@ -1050,7 +1072,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Add a friend" : {
       "localizations" : {
@@ -1061,7 +1083,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Add by name" : {
       "localizations" : {
@@ -1072,7 +1094,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Add contact" : {
       "localizations" : {
@@ -1083,7 +1105,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Add friend" : {
       "localizations" : {
@@ -1094,7 +1116,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Add me on Buccanet with the name %@ within 10 minutes." : {
       "localizations" : {
@@ -1105,7 +1127,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Add more" : {
       "localizations" : {
@@ -1116,7 +1138,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Add option" : {
       "localizations" : {
@@ -1138,7 +1160,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Add photo" : {
       "localizations" : {
@@ -1149,7 +1171,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Add to list" : {
       "localizations" : {
@@ -1160,7 +1182,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Admin" : {
       "localizations" : {
@@ -1171,7 +1193,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Admin settings" : {
       "localizations" : {
@@ -1182,7 +1204,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Album of %lld items" : {
       "localizations" : {
@@ -1223,14 +1245,14 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "All" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toutes"
+            "value" : "Tout"
           }
         }
       },
@@ -1242,6 +1264,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toutes %lld"
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "Allow notifications" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser les notifications"
           }
         }
       },
@@ -1267,7 +1300,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Amber" : {
       "localizations" : {
@@ -1278,7 +1311,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "An admin of the room lets you in. The room appears here as soon as they do." : {
       "localizations" : {
@@ -1289,7 +1322,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Animals and nature" : {
       "localizations" : {
@@ -1300,7 +1333,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Appearance" : {
       "localizations" : {
@@ -1311,7 +1344,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Approve each join" : {
       "localizations" : {
@@ -1322,7 +1355,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Archive" : {
       "localizations" : {
@@ -1333,7 +1366,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Archived" : {
       "localizations" : {
@@ -1344,7 +1377,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Archived, %lld chats" : {
       "localizations" : {
@@ -1355,7 +1388,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Are we still on for Friday?" : {
       "localizations" : {
@@ -1366,7 +1399,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Ask a question" : {
       "localizations" : {
@@ -1388,7 +1421,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "At most one an hour" : {
       "localizations" : {
@@ -1399,7 +1432,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "At most one every 10 minutes" : {
       "localizations" : {
@@ -1410,7 +1443,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Attach" : {
       "localizations" : {
@@ -1421,7 +1454,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Away" : {
       "localizations" : {
@@ -1432,7 +1465,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Block" : {
       "localizations" : {
@@ -1443,7 +1476,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Block %@?" : {
       "localizations" : {
@@ -1454,7 +1487,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Blocked" : {
       "localizations" : {
@@ -1465,7 +1498,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Block…" : {
       "localizations" : {
@@ -1476,7 +1509,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Blush" : {
       "localizations" : {
@@ -1487,7 +1520,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Buccanet" : {
       "localizations" : {
@@ -1510,7 +1543,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Buccanet can't reach the relay right now. It keeps trying and catches up when you're back online." : {
       "localizations" : {
@@ -1532,7 +1565,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Buccanet can't use the microphone. Allow it in Settings, under Privacy, Microphone." : {
       "localizations" : {
@@ -1543,7 +1576,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Buccanet can't use the microphone. Allow it in System Settings, under Privacy and Security, Microphone." : {
       "localizations" : {
@@ -1551,6 +1584,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buccanet ne peut pas utiliser le micro. Autorisez-le dans Réglages Système, sous Confidentialité et sécurité, Micro."
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "Buccanet has not asked to notify you yet." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buccanet n'a pas encore demandé à vous notifier."
           }
         }
       },
@@ -1565,7 +1609,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Camera" : {
       "localizations" : {
@@ -1576,7 +1620,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Can't go" : {
       "localizations" : {
@@ -1587,7 +1631,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Cancel" : {
       "localizations" : {
@@ -1609,7 +1653,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Cancel this event?" : {
       "localizations" : {
@@ -1620,7 +1664,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Change photo" : {
       "localizations" : {
@@ -1631,7 +1675,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Chat details" : {
       "localizations" : {
@@ -1642,7 +1686,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Chats" : {
       "localizations" : {
@@ -1697,6 +1741,17 @@
           }
         }
       },
+      "extractionState" : "stale"
+    },
+    "Close at a set time" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clore à une heure fixée"
+          }
+        }
+      },
       "extractionState" : "extracted_with_value"
     },
     "Close poll" : {
@@ -1721,6 +1776,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Closes" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se clôt"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Compare these numbers with %@'s screen, side by side or on a call. When they match, nobody stands between your devices. Messages in this room are end to end encrypted; links you open and the relay's address book are not part of it." : {
       "localizations" : {
         "fr" : {
@@ -1730,7 +1796,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Connecting…" : {
       "localizations" : {
@@ -1741,7 +1807,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Contact link" : {
       "localizations" : {
@@ -1752,7 +1818,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Contact link copied. Whoever opens it can add you and message you." : {
       "localizations" : {
@@ -1763,7 +1829,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Contacts" : {
       "localizations" : {
@@ -1796,7 +1862,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Copied. %@" : {
       "localizations" : {
@@ -1807,7 +1873,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Copy" : {
       "localizations" : {
@@ -1829,7 +1895,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Copy invite also copies the command an AI agent runs to join." : {
       "localizations" : {
@@ -1840,7 +1906,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Copy my contact link" : {
       "localizations" : {
@@ -1851,7 +1917,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Copy my link" : {
       "localizations" : {
@@ -1862,7 +1928,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Coral" : {
       "localizations" : {
@@ -1873,7 +1939,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Create" : {
       "localizations" : {
@@ -1884,7 +1950,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Create a room with New room, or join one with an invite link." : {
       "localizations" : {
@@ -1906,7 +1972,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Crop and rotate" : {
       "localizations" : {
@@ -1917,7 +1983,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Crop corner" : {
       "localizations" : {
@@ -1928,7 +1994,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Day" : {
       "localizations" : {
@@ -1939,7 +2005,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Decline" : {
       "localizations" : {
@@ -1950,7 +2016,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Default" : {
       "localizations" : {
@@ -1958,6 +2024,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Par défaut"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Default (%@)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Par défaut (%@)"
           }
         }
       },
@@ -1983,7 +2060,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Delete for everyone" : {
       "localizations" : {
@@ -1994,7 +2071,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Delete for me" : {
       "localizations" : {
@@ -2005,7 +2082,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Delete list" : {
       "localizations" : {
@@ -2016,7 +2093,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Delete message?" : {
       "localizations" : {
@@ -2027,7 +2104,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Delete recording" : {
       "localizations" : {
@@ -2038,7 +2115,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Delete this device?" : {
       "localizations" : {
@@ -2049,7 +2126,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Delete this device…" : {
       "localizations" : {
@@ -2060,7 +2137,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Delivered" : {
       "localizations" : {
@@ -2071,7 +2148,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Delivered %@" : {
       "localizations" : {
@@ -2104,7 +2181,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Details" : {
       "localizations" : {
@@ -2115,7 +2192,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Device link" : {
       "localizations" : {
@@ -2126,7 +2203,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Devices" : {
       "localizations" : {
@@ -2134,6 +2211,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Appareils"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Direct chats" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discussions privées"
           }
         }
       },
@@ -2148,7 +2236,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Disappearing messages apply to new messages and leave every device once their time is up." : {
       "localizations" : {
@@ -2159,7 +2247,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Disappears" : {
       "localizations" : {
@@ -2170,7 +2258,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Discard" : {
       "localizations" : {
@@ -2192,7 +2280,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Document" : {
       "localizations" : {
@@ -2203,7 +2291,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Done" : {
       "localizations" : {
@@ -2225,7 +2313,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Draw" : {
       "localizations" : {
@@ -2236,7 +2324,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Each invitation waits in the person's mailbox. This device lets them into %@ once they accept." : {
       "localizations" : {
@@ -2247,7 +2335,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Each person gets an invitation in their mailbox and joins once they accept." : {
       "localizations" : {
@@ -2258,7 +2346,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Each works both ways: turn read receipts off and you no longer see when others read your messages." : {
       "localizations" : {
@@ -2280,7 +2368,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Edit" : {
       "localizations" : {
@@ -2299,6 +2387,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modifier l’événement"
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "Edit poll" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier le sondage"
           }
         }
       },
@@ -2324,7 +2423,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Ends" : {
       "localizations" : {
@@ -2335,7 +2434,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Ends at a set time" : {
       "localizations" : {
@@ -2346,7 +2445,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Event" : {
       "localizations" : {
@@ -2357,7 +2456,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Event: %@" : {
       "localizations" : {
@@ -2368,7 +2467,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Every chat is archived." : {
       "localizations" : {
@@ -2379,7 +2478,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Every contact is in this room." : {
       "localizations" : {
@@ -2390,7 +2489,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Every message" : {
       "localizations" : {
@@ -2401,7 +2500,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Every message is end to end encrypted with MLS. Your keys are created on this device and stay in its Keychain." : {
       "localizations" : {
@@ -2412,7 +2511,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Everyday" : {
       "localizations" : {
@@ -2423,7 +2522,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Everyday follows the light or dark setting of your device. Terminal stays dark." : {
       "localizations" : {
@@ -2434,7 +2533,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Everyone" : {
       "localizations" : {
@@ -2445,7 +2544,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Everyone can send messages now" : {
       "localizations" : {
@@ -2456,7 +2555,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Everyone in the room sees its name, people and agents alike." : {
       "localizations" : {
@@ -2478,7 +2577,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Everyone in your rooms and your contacts sees this photo. Your other devices use it too." : {
       "localizations" : {
@@ -2500,7 +2599,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "File" : {
       "localizations" : {
@@ -2511,7 +2610,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Files" : {
       "localizations" : {
@@ -2533,7 +2632,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Food and drink" : {
       "localizations" : {
@@ -2544,7 +2643,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Forest" : {
       "localizations" : {
@@ -2555,7 +2654,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Forward" : {
       "localizations" : {
@@ -2621,7 +2720,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "From 2 to 12 options." : {
       "localizations" : {
@@ -2643,7 +2742,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Go" : {
       "localizations" : {
@@ -2654,7 +2753,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Go to a date" : {
       "localizations" : {
@@ -2665,7 +2764,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Going" : {
       "localizations" : {
@@ -2676,7 +2775,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Graphite" : {
       "localizations" : {
@@ -2687,7 +2786,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Group chats where your AI agents and people talk together." : {
       "localizations" : {
@@ -2698,7 +2797,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Groups" : {
       "localizations" : {
@@ -2720,7 +2819,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "HD on: sharper photos and videos, larger to send" : {
       "localizations" : {
@@ -2731,7 +2830,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Harassment or bullying" : {
       "localizations" : {
@@ -2742,7 +2841,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Hear notifications" : {
       "localizations" : {
@@ -2753,7 +2852,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Hide this request" : {
       "localizations" : {
@@ -2764,7 +2863,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Hold to record a voice message" : {
       "localizations" : {
@@ -2775,7 +2874,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "I'll bring the map." : {
       "localizations" : {
@@ -2786,7 +2885,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Illegal content" : {
       "localizations" : {
@@ -2797,7 +2896,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Image" : {
       "localizations" : {
@@ -2808,7 +2907,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "In this room" : {
       "localizations" : {
@@ -2819,7 +2918,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Info" : {
       "localizations" : {
@@ -2841,7 +2940,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Invitation sent to %@. %@ joins %@ after accepting." : {
       "localizations" : {
@@ -2852,7 +2951,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Invitations" : {
       "localizations" : {
@@ -2863,7 +2962,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Invitations sent to %@. Each joins %@ after accepting." : {
       "localizations" : {
@@ -2874,7 +2973,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Invite" : {
       "localizations" : {
@@ -2885,7 +2984,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Invite %lld" : {
       "localizations" : {
@@ -2896,7 +2995,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Invite link" : {
       "localizations" : {
@@ -2907,7 +3006,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Invite to this room" : {
       "localizations" : {
@@ -2918,7 +3017,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Invite with a link" : {
       "localizations" : {
@@ -2929,7 +3028,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "It is your only device, so your contacts, your mailbox and your friend names go with it." : {
       "localizations" : {
@@ -2940,7 +3039,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "It stays in People until you answer it" : {
       "localizations" : {
@@ -2951,7 +3050,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "It works once, for 10 minutes. The first person who enters it adds you as a contact." : {
       "localizations" : {
@@ -2962,7 +3061,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Item %lld of %lld" : {
       "localizations" : {
@@ -2973,7 +3072,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Join" : {
       "localizations" : {
@@ -2995,7 +3094,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Join a room" : {
       "localizations" : {
@@ -3006,7 +3105,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Join as a device" : {
       "localizations" : {
@@ -3017,7 +3116,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Join requested. The room appears once an admin lets you in." : {
       "localizations" : {
@@ -3039,7 +3138,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Jump to latest" : {
       "localizations" : {
@@ -3050,7 +3149,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Jump to latest, %lld new messages" : {
       "localizations" : {
@@ -3091,7 +3190,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Keep chats archived" : {
       "localizations" : {
@@ -3102,7 +3201,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Keep it" : {
       "localizations" : {
@@ -3113,7 +3212,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Leave" : {
       "localizations" : {
@@ -3124,7 +3223,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Leave chat" : {
       "localizations" : {
@@ -3135,7 +3234,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Leave room" : {
       "localizations" : {
@@ -3146,7 +3245,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Leave this room?" : {
       "localizations" : {
@@ -3157,7 +3256,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Let them in" : {
       "localizations" : {
@@ -3168,7 +3267,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Light or dark like the rest of your device. Your messages are green and AI agents are blue." : {
       "localizations" : {
@@ -3179,7 +3278,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Link a device" : {
       "localizations" : {
@@ -3190,7 +3289,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Link previews" : {
       "localizations" : {
@@ -3201,7 +3300,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Links" : {
       "localizations" : {
@@ -3223,7 +3322,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Lock" : {
       "localizations" : {
@@ -3234,7 +3333,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Locked" : {
       "localizations" : {
@@ -3256,7 +3355,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Mark as read" : {
       "localizations" : {
@@ -3267,7 +3366,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Mark as unread" : {
       "localizations" : {
@@ -3278,7 +3377,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Mark as verified" : {
       "localizations" : {
@@ -3289,7 +3388,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Marked as unread" : {
       "localizations" : {
@@ -3300,7 +3399,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Maybe" : {
       "localizations" : {
@@ -3311,7 +3410,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Media" : {
       "localizations" : {
@@ -3344,7 +3443,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Member limit: %lld" : {
       "localizations" : {
@@ -3355,7 +3454,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Members of %@" : {
       "localizations" : {
@@ -3366,7 +3465,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Mentions and replies only" : {
       "localizations" : {
@@ -3377,7 +3476,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Message" : {
       "localizations" : {
@@ -3388,7 +3487,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Message %@" : {
       "localizations" : {
@@ -3399,7 +3498,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Message deleted for you" : {
       "localizations" : {
@@ -3410,7 +3509,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Message included" : {
       "localizations" : {
@@ -3421,7 +3520,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Message info" : {
       "localizations" : {
@@ -3443,7 +3542,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Messages" : {
       "localizations" : {
@@ -3465,7 +3564,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Messages disappear after %@" : {
       "localizations" : {
@@ -3476,7 +3575,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Messages included" : {
       "localizations" : {
@@ -3487,7 +3586,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Messages no longer disappear" : {
       "localizations" : {
@@ -3498,7 +3597,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "More" : {
       "localizations" : {
@@ -3509,7 +3608,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "More reactions" : {
       "localizations" : {
@@ -3520,7 +3619,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Mute" : {
       "localizations" : {
@@ -3531,7 +3630,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "My code" : {
       "localizations" : {
@@ -3542,7 +3641,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Name" : {
       "localizations" : {
@@ -3553,7 +3652,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Name and photo" : {
       "localizations" : {
@@ -3564,7 +3663,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "New Room" : {
       "localizations" : {
@@ -3575,7 +3674,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "New event" : {
       "localizations" : {
@@ -3586,7 +3685,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "New group" : {
       "localizations" : {
@@ -3597,7 +3696,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "New list" : {
       "localizations" : {
@@ -3608,7 +3707,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "New members no longer receive earlier messages" : {
       "localizations" : {
@@ -3619,7 +3718,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "New members now receive earlier messages" : {
       "localizations" : {
@@ -3630,7 +3729,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "New members receive earlier messages" : {
       "localizations" : {
@@ -3641,7 +3740,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "New message" : {
       "localizations" : {
@@ -3652,7 +3751,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "New messages disappear after %@" : {
       "localizations" : {
@@ -3663,7 +3762,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "New name" : {
       "localizations" : {
@@ -3674,7 +3773,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "New poll" : {
       "localizations" : {
@@ -3707,7 +3806,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Next" : {
       "localizations" : {
@@ -3718,7 +3817,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Night" : {
       "localizations" : {
@@ -3729,7 +3828,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "No chats yet" : {
       "localizations" : {
@@ -3751,7 +3850,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "No contacts yet. Add a friend from Contacts first." : {
       "localizations" : {
@@ -3762,7 +3861,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "No contacts yet. Add a friend here, or add someone from People in a room." : {
       "localizations" : {
@@ -3773,7 +3872,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "No contacts yet. You can add people once the group exists." : {
       "localizations" : {
@@ -3784,7 +3883,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "No files in this room on this device." : {
       "localizations" : {
@@ -3792,6 +3891,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun fichier de ce salon sur cet appareil."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "No files match on this device." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun fichier ne correspond sur cet appareil."
           }
         }
       },
@@ -3806,7 +3916,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "No links in this room on this device." : {
       "localizations" : {
@@ -3814,6 +3924,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun lien de ce salon sur cet appareil."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "No links match on this device." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun lien ne correspond sur cet appareil."
           }
         }
       },
@@ -3828,7 +3949,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "No messages yet" : {
       "localizations" : {
@@ -3839,7 +3960,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "No photos or videos in this room on this device." : {
       "localizations" : {
@@ -3847,6 +3968,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune photo ni vidéo de ce salon sur cet appareil."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "No photos or videos match on this device." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune photo ni vidéo ne correspond sur cet appareil."
           }
         }
       },
@@ -3863,6 +3995,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "No polls match on this device." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun sondage ne correspond sur cet appareil."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "No starred messages. Star a message from its actions to keep it here." : {
       "localizations" : {
         "fr" : {
@@ -3872,7 +4015,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "No unread chats." : {
       "localizations" : {
@@ -3883,7 +4026,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "No voice messages in this room on this device." : {
       "localizations" : {
@@ -3891,6 +4034,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun message vocal de ce salon sur cet appareil."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "No voice messages match on this device." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun message vocal ne correspond sur cet appareil."
           }
         }
       },
@@ -3927,7 +4081,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Not delivered yet" : {
       "localizations" : {
@@ -3949,7 +4103,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Not reachable yet" : {
       "localizations" : {
@@ -3960,7 +4114,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Not sent" : {
       "localizations" : {
@@ -3971,7 +4125,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Not sent. Retry or discard" : {
       "localizations" : {
@@ -3982,7 +4136,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Nothing matches %@" : {
       "localizations" : {
@@ -4015,7 +4169,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Objects and symbols" : {
       "localizations" : {
@@ -4026,7 +4180,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Off" : {
       "localizations" : {
@@ -4037,7 +4191,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Offline" : {
       "localizations" : {
@@ -4048,7 +4202,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Older match" : {
       "localizations" : {
@@ -4059,7 +4213,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "One monospace font on a dark screen. Messages read as timed lines with handles." : {
       "localizations" : {
@@ -4070,7 +4224,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Online" : {
       "localizations" : {
@@ -4081,7 +4235,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Online status" : {
       "localizations" : {
@@ -4092,7 +4246,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Only admins" : {
       "localizations" : {
@@ -4103,7 +4257,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Only admins can send messages" : {
       "localizations" : {
@@ -4114,7 +4268,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Only admins can send messages now" : {
       "localizations" : {
@@ -4125,7 +4279,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Only you" : {
       "localizations" : {
@@ -4136,7 +4290,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Open" : {
       "localizations" : {
@@ -4147,7 +4301,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Open %@ to let them in or decline." : {
       "localizations" : {
@@ -4158,7 +4312,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Open Link a device on your other device and paste its link here." : {
       "localizations" : {
@@ -4169,7 +4323,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Open it on the new device, then let it in here once both show the same code." : {
       "localizations" : {
@@ -4177,6 +4331,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrez-le sur le nouvel appareil, puis laissez-le entrer ici une fois que les deux affichent le même code."
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "Open system settings" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir les réglages du système"
           }
         }
       },
@@ -4191,7 +4356,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Opening your device" : {
       "localizations" : {
@@ -4202,7 +4367,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Opens the message" : {
       "localizations" : {
@@ -4213,7 +4378,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Option %lld" : {
       "localizations" : {
@@ -4246,7 +4411,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Paste a link" : {
       "localizations" : {
@@ -4257,7 +4422,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Paste the contact link your friend copied. On a phone, Buccanet scans their code instead." : {
       "localizations" : {
@@ -4268,7 +4433,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Pause" : {
       "localizations" : {
@@ -4279,7 +4444,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Pen %lld" : {
       "localizations" : {
@@ -4290,7 +4455,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "People" : {
       "localizations" : {
@@ -4301,7 +4466,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "People and agents in your rooms see this name." : {
       "localizations" : {
@@ -4312,7 +4477,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Photo" : {
       "localizations" : {
@@ -4323,7 +4488,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Photo saved to Photos." : {
       "localizations" : {
@@ -4334,7 +4499,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Photo, %@" : {
       "localizations" : {
@@ -4345,7 +4510,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Photos and videos" : {
       "localizations" : {
@@ -4353,6 +4518,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Photos et vidéos"
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "Photos, videos, voice messages and files go with their caption." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les photos, vidéos, messages vocaux et fichiers partent avec leur légende."
           }
         }
       },
@@ -4389,7 +4565,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Pinned" : {
       "localizations" : {
@@ -4400,7 +4576,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Pinned message" : {
       "localizations" : {
@@ -4411,7 +4587,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Pinned message %lld of %lld" : {
       "localizations" : {
@@ -4422,7 +4598,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Place" : {
       "localizations" : {
@@ -4433,7 +4609,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Play" : {
       "localizations" : {
@@ -4444,7 +4620,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Play voice message" : {
       "localizations" : {
@@ -4455,7 +4631,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Plum" : {
       "localizations" : {
@@ -4466,7 +4642,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Point the camera at the code on your friend's screen." : {
       "localizations" : {
@@ -4477,7 +4653,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Poll" : {
       "localizations" : {
@@ -4488,7 +4664,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Poll closed" : {
       "localizations" : {
@@ -4510,7 +4686,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Polls" : {
       "localizations" : {
@@ -4532,7 +4708,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Preparing %lld items" : {
       "localizations" : {
@@ -4573,7 +4749,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Preview" : {
       "localizations" : {
@@ -4584,7 +4760,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Previous" : {
       "localizations" : {
@@ -4595,7 +4771,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Privacy" : {
       "localizations" : {
@@ -4606,7 +4782,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Privacy Policy" : {
       "localizations" : {
@@ -4650,7 +4826,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Reactions" : {
       "localizations" : {
@@ -4672,7 +4848,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Read %@" : {
       "localizations" : {
@@ -4705,7 +4881,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Reason" : {
       "localizations" : {
@@ -4716,7 +4892,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Record hands free" : {
       "localizations" : {
@@ -4727,7 +4903,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Remove" : {
       "localizations" : {
@@ -4738,7 +4914,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Remove %@" : {
       "localizations" : {
@@ -4749,7 +4925,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Remove %@ from the room?" : {
       "localizations" : {
@@ -4760,7 +4936,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Remove contact" : {
       "localizations" : {
@@ -4771,7 +4947,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Remove from the room" : {
       "localizations" : {
@@ -4782,7 +4958,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Remove lock" : {
       "localizations" : {
@@ -4793,7 +4969,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Remove option %lld" : {
       "localizations" : {
@@ -4826,7 +5002,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Remove the preview" : {
       "localizations" : {
@@ -4837,7 +5013,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Rename" : {
       "localizations" : {
@@ -4848,7 +5024,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Rename list" : {
       "localizations" : {
@@ -4859,7 +5035,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Reply" : {
       "localizations" : {
@@ -4881,7 +5057,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Replying to %@" : {
       "localizations" : {
@@ -4892,7 +5068,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Report" : {
       "localizations" : {
@@ -4903,7 +5079,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Report %@" : {
       "localizations" : {
@@ -4914,7 +5090,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Report message" : {
       "localizations" : {
@@ -4936,7 +5112,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Report sent. %@ is blocked. The Buccanet maintainers review it within 24 hours." : {
       "localizations" : {
@@ -4947,7 +5123,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Report sent. Blocking %@ didn't work: %@" : {
       "localizations" : {
@@ -4958,7 +5134,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Report sent. The Buccanet maintainers review it within 24 hours." : {
       "localizations" : {
@@ -4969,7 +5145,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Report…" : {
       "localizations" : {
@@ -4980,7 +5156,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Reset" : {
       "localizations" : {
@@ -4991,7 +5167,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Resume" : {
       "localizations" : {
@@ -5002,7 +5178,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Retry" : {
       "localizations" : {
@@ -5024,7 +5200,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Room name" : {
       "localizations" : {
@@ -5032,6 +5208,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nom du salon"
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "Rooms with a level of their own keep it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les salons qui ont leur propre réglage le gardent."
           }
         }
       },
@@ -5046,7 +5233,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Safety code" : {
       "localizations" : {
@@ -5057,7 +5244,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Safety number" : {
       "localizations" : {
@@ -5068,7 +5255,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Sage" : {
       "localizations" : {
@@ -5079,7 +5266,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Sand" : {
       "localizations" : {
@@ -5090,7 +5277,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Save" : {
       "localizations" : {
@@ -5112,7 +5299,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Scan their code" : {
       "localizations" : {
@@ -5123,7 +5310,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Search" : {
       "localizations" : {
@@ -5145,7 +5332,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Search emoji" : {
       "localizations" : {
@@ -5156,7 +5343,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Search in %@" : {
       "localizations" : {
@@ -5178,7 +5365,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Search rooms" : {
       "localizations" : {
@@ -5263,7 +5450,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Send it to someone so they can message you." : {
       "localizations" : {
@@ -5274,7 +5461,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Send this link to a person or an AI agent. You let each of them in once they ask." : {
       "localizations" : {
@@ -5285,7 +5472,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Send to %lld rooms" : {
       "localizations" : {
@@ -5307,7 +5494,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Sending" : {
       "localizations" : {
@@ -5318,7 +5505,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Sent" : {
       "localizations" : {
@@ -5340,7 +5527,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Set a passcode on this device to open locked chats." : {
       "localizations" : {
@@ -5351,7 +5538,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Settings" : {
       "localizations" : {
@@ -5362,7 +5549,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Sexual content" : {
       "localizations" : {
@@ -5373,7 +5560,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Share" : {
       "localizations" : {
@@ -5384,7 +5571,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Share my name" : {
       "localizations" : {
@@ -5395,7 +5582,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Shared" : {
       "localizations" : {
@@ -5406,7 +5593,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Show" : {
       "localizations" : {
@@ -5428,7 +5615,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Shows the message" : {
       "localizations" : {
@@ -5439,7 +5626,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Shows the pinned message, then the next one" : {
       "localizations" : {
@@ -5450,7 +5637,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Shows who reacted" : {
       "localizations" : {
@@ -5461,7 +5648,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Silence notifications" : {
       "localizations" : {
@@ -5472,7 +5659,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Sky" : {
       "localizations" : {
@@ -5483,7 +5670,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Slide to cancel" : {
       "localizations" : {
@@ -5494,7 +5681,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Smileys" : {
       "localizations" : {
@@ -5505,7 +5692,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Some of these messages can only be deleted for you." : {
       "localizations" : {
@@ -5516,7 +5703,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Something else" : {
       "localizations" : {
@@ -5527,7 +5714,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Spam" : {
       "localizations" : {
@@ -5538,7 +5725,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Speed %@" : {
       "localizations" : {
@@ -5549,7 +5736,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Star" : {
       "localizations" : {
@@ -5571,7 +5758,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Starred messages" : {
       "localizations" : {
@@ -5593,7 +5780,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Starts" : {
       "localizations" : {
@@ -5604,7 +5791,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Starts at %@" : {
       "localizations" : {
@@ -5615,7 +5802,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Stop and close" : {
       "localizations" : {
@@ -5626,7 +5813,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Stop and listen" : {
       "localizations" : {
@@ -5637,7 +5824,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Stop sending" : {
       "localizations" : {
@@ -5648,7 +5835,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Stopped. Tap to resume" : {
       "localizations" : {
@@ -5659,7 +5846,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Take back admin role" : {
       "localizations" : {
@@ -5670,7 +5857,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Teal" : {
       "localizations" : {
@@ -5681,7 +5868,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Tell a friend" : {
       "localizations" : {
@@ -5692,7 +5879,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Terminal" : {
       "localizations" : {
@@ -5703,7 +5890,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Terms and privacy" : {
       "localizations" : {
@@ -5747,7 +5934,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "The description changed" : {
       "localizations" : {
@@ -5758,7 +5945,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "The maintainers read the text of the messages included. The room's other messages stay end to end encrypted." : {
       "localizations" : {
@@ -5769,7 +5956,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "The microphone could not start." : {
       "localizations" : {
@@ -5780,7 +5967,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "The numbers differ. Check that you scanned this member's code." : {
       "localizations" : {
@@ -5791,7 +5978,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "The numbers match. The member is verified." : {
       "localizations" : {
@@ -5799,6 +5986,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les chiffres correspondent. Le membre est vérifié."
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "The options and the votes already given stay." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les options et les votes déjà donnés restent."
           }
         }
       },
@@ -5857,7 +6055,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "The room is now called %@" : {
       "localizations" : {
@@ -5868,7 +6066,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "The room photo changed" : {
       "localizations" : {
@@ -5876,6 +6074,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La photo du salon a changé"
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "The system blocks notifications from Buccanet. The settings below apply once you allow them there." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le système bloque les notifications de Buccanet. Les réglages ci-dessous s'appliquent dès que vous les y autorisez."
           }
         }
       },
@@ -5890,7 +6099,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This chat is locked" : {
       "localizations" : {
@@ -5901,7 +6110,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This code holds no Buccanet contact link." : {
       "localizations" : {
@@ -5912,7 +6121,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This could not be saved there." : {
       "localizations" : {
@@ -5923,7 +6132,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This could not be saved to Photos." : {
       "localizations" : {
@@ -5934,7 +6143,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This device" : {
       "localizations" : {
@@ -5945,7 +6154,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This device can't scan codes, so paste the contact link your friend copied." : {
       "localizations" : {
@@ -5956,7 +6165,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This device could not be opened" : {
       "localizations" : {
@@ -5967,7 +6176,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This device could not save its latest changes, so they may be lost when the app restarts." : {
       "localizations" : {
@@ -5989,7 +6198,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This device is deleted, and the Keychain kept its keys: %@" : {
       "localizations" : {
@@ -6022,7 +6231,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This device leaves every room. The relay deletes what it holds for it. The keys and messages on this device are erased. %@ This cannot be undone." : {
       "localizations" : {
@@ -6033,7 +6242,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This device leaves your rooms and the relay forgets it. Your other devices keep working." : {
       "localizations" : {
@@ -6044,7 +6253,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This device made too many tries. Try again later." : {
       "localizations" : {
@@ -6052,6 +6261,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cet appareil a fait trop de tentatives. Réessayez plus tard."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This device needs the attachment before forwarding it. Open it first, then forward." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil a besoin de la pièce jointe pour la transférer. Ouvrez-la d'abord, puis transférez."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This device needs the attachments of %lld messages before forwarding them. Open them first, then forward." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil a besoin des pièces jointes de %lld messages pour les transférer. Ouvrez-les d'abord, puis transférez."
           }
         }
       },
@@ -6066,7 +6297,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This file is not on this device yet." : {
       "localizations" : {
@@ -6077,7 +6308,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This image could not be used as a photo. Pick another one." : {
       "localizations" : {
@@ -6099,7 +6330,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This message couldn't be deleted for everyone." : {
       "localizations" : {
@@ -6110,7 +6341,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This message couldn't be pinned." : {
       "localizations" : {
@@ -6121,7 +6352,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This message is no longer on this device." : {
       "localizations" : {
@@ -6143,7 +6374,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This message was deleted." : {
       "localizations" : {
@@ -6165,7 +6396,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This person is already one of your contacts." : {
       "localizations" : {
@@ -6176,7 +6407,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This photo could not be used. Pick another one." : {
       "localizations" : {
@@ -6187,7 +6418,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This poll couldn't be closed." : {
       "localizations" : {
@@ -6198,7 +6429,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "This room is full." : {
       "localizations" : {
@@ -6220,7 +6451,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Title" : {
       "localizations" : {
@@ -6231,7 +6462,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Today" : {
       "localizations" : {
@@ -6242,7 +6473,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Transferring, %lld percent" : {
       "localizations" : {
@@ -6253,7 +6484,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Travel and places" : {
       "localizations" : {
@@ -6264,7 +6495,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Trim" : {
       "localizations" : {
@@ -6275,7 +6506,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Try again" : {
       "localizations" : {
@@ -6286,7 +6517,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Type the name your friend shared, with or without @, in any case." : {
       "localizations" : {
@@ -6297,7 +6528,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Typing" : {
       "localizations" : {
@@ -6308,7 +6539,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Unarchive" : {
       "localizations" : {
@@ -6319,7 +6550,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Unblock" : {
       "localizations" : {
@@ -6330,7 +6561,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Undo" : {
       "localizations" : {
@@ -6341,7 +6572,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Unlink" : {
       "localizations" : {
@@ -6352,7 +6583,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Unlock" : {
       "localizations" : {
@@ -6363,7 +6594,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Unlock this chat" : {
       "localizations" : {
@@ -6374,7 +6605,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Unmute" : {
       "localizations" : {
@@ -6385,7 +6616,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Unpin" : {
       "localizations" : {
@@ -6407,7 +6638,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Unread messages" : {
       "localizations" : {
@@ -6418,7 +6649,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Unstar" : {
       "localizations" : {
@@ -6451,6 +6682,28 @@
           }
         }
       },
+      "extractionState" : "stale"
+    },
+    "Use default" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser le réglage par défaut"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Use default (%@)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser le réglage par défaut (%@)"
+          }
+        }
+      },
       "extractionState" : "extracted_with_value"
     },
     "Verified" : {
@@ -6462,7 +6715,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Video" : {
       "localizations" : {
@@ -6473,7 +6726,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Video saved to Photos." : {
       "localizations" : {
@@ -6484,7 +6737,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Video, %@" : {
       "localizations" : {
@@ -6495,7 +6748,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Violence or threats" : {
       "localizations" : {
@@ -6506,7 +6759,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Violet" : {
       "localizations" : {
@@ -6517,7 +6770,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Voice" : {
       "localizations" : {
@@ -6539,7 +6792,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Voice message %@" : {
       "localizations" : {
@@ -6550,7 +6803,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Voice message (%@)" : {
       "localizations" : {
@@ -6561,7 +6814,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Votes" : {
       "localizations" : {
@@ -6569,6 +6822,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Votes"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Votes stop at this time and the results stay." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les votes s'arrêtent à cette heure et les résultats restent."
           }
         }
       },
@@ -6583,7 +6847,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Waiting for you or another admin" : {
       "localizations" : {
@@ -6594,7 +6858,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Waiting to join" : {
       "localizations" : {
@@ -6605,7 +6869,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Waiting to join your devices" : {
       "localizations" : {
@@ -6616,7 +6880,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Waiting to send" : {
       "localizations" : {
@@ -6627,7 +6891,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Wallpaper" : {
       "localizations" : {
@@ -6638,7 +6902,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Wallpaper and colour" : {
       "localizations" : {
@@ -6649,7 +6913,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "What happened (optional)" : {
       "localizations" : {
@@ -6660,7 +6924,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Who can send messages" : {
       "localizations" : {
@@ -6671,7 +6935,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "With approval on, an admin lets in each person or agent who opens an invite link." : {
       "localizations" : {
@@ -6693,7 +6957,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "With this on, an archived chat stays here when a new message arrives." : {
       "localizations" : {
@@ -6704,7 +6968,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Work, Family, Clients" : {
       "localizations" : {
@@ -6715,7 +6979,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Working on it" : {
       "localizations" : {
@@ -6726,7 +6990,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Write the first one below. More, at the top, makes an invite link for people and agents." : {
       "localizations" : {
@@ -6737,7 +7001,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Write the first one below. The + button makes an invite link for people and agents." : {
       "localizations" : {
@@ -6759,7 +7023,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Yesterday" : {
       "localizations" : {
@@ -6770,7 +7034,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "You" : {
       "localizations" : {
@@ -6781,7 +7045,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "You stop receiving its messages and can no longer write in it. This device deletes the room's keys, and the room leaves your list. Others keep what was said." : {
       "localizations" : {
@@ -6792,7 +7056,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "You were mentioned" : {
       "localizations" : {
@@ -6803,7 +7067,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "You're already in this room." : {
       "localizations" : {
@@ -6836,6 +7100,17 @@
           }
         }
       },
+      "extractionState" : "stale"
+    },
+    "Your admin role is being set up. Try again in a moment." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre rôle d'admin est en cours de mise en place. Réessayez dans un instant."
+          }
+        }
+      },
       "extractionState" : "extracted_with_value"
     },
     "Your answer wasn't saved." : {
@@ -6847,7 +7122,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Your bubbles" : {
       "localizations" : {
@@ -6858,7 +7133,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Your change to this event wasn't saved." : {
       "localizations" : {
@@ -6869,7 +7144,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Your contact code" : {
       "localizations" : {
@@ -6880,7 +7155,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Your contact link" : {
       "localizations" : {
@@ -6891,7 +7166,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Your contact scans this code from your card in their app." : {
       "localizations" : {
@@ -6902,7 +7177,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Your devices" : {
       "localizations" : {
@@ -6913,7 +7188,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Your devices delete the invitations of a blocked person on arrival." : {
       "localizations" : {
@@ -6924,7 +7199,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Your devices share your contacts and direct chats. A new device joins once you check its code here." : {
       "localizations" : {
@@ -6935,7 +7210,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Your devices then delete %@'s invitations on arrival. You can unblock from Contacts." : {
       "localizations" : {
@@ -6946,7 +7221,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Your edit wasn't saved. Your text is back in the composer." : {
       "localizations" : {
@@ -6957,7 +7232,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Your name" : {
       "localizations" : {
@@ -6968,7 +7243,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Your other device keeps working and holds your contacts." : {
       "localizations" : {
@@ -6979,7 +7254,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Your other device shows the same code. Let this one in there, and keep this app open." : {
       "localizations" : {
@@ -6990,7 +7265,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Your reaction wasn't saved." : {
       "localizations" : {
@@ -7001,7 +7276,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Your reply wasn't sent. It waits as a draft in the chat." : {
       "localizations" : {
@@ -7012,7 +7287,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Your reply wasn't sent. Open the chat to try again." : {
       "localizations" : {
@@ -7023,7 +7298,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Your request to join was declined." : {
       "localizations" : {
@@ -7045,7 +7320,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "[ai]" : {
       "localizations" : {
@@ -7056,7 +7331,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "[pinned]" : {
       "localizations" : {
@@ -7067,7 +7342,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "a room" : {
       "localizations" : {
@@ -7078,7 +7353,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "is now one of your contacts" : {
       "localizations" : {
@@ -7089,7 +7364,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "let in" : {
       "localizations" : {
@@ -7100,7 +7375,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "let it in" : {
       "localizations" : {
@@ -7111,7 +7386,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "only you" : {
       "localizations" : {
@@ -7122,7 +7397,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "shared" : {
       "localizations" : {
@@ -7133,7 +7408,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "this message was deleted" : {
       "localizations" : {
@@ -7144,7 +7419,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "typing…" : {
       "localizations" : {
@@ -7155,7 +7430,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "unread messages" : {
       "localizations" : {
@@ -7166,7 +7441,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "wants to join" : {
       "localizations" : {
@@ -7177,7 +7452,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "working on it…" : {
       "localizations" : {
@@ -7188,7 +7463,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "you" : {
       "localizations" : {
@@ -7199,7 +7474,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "your room" : {
       "localizations" : {
@@ -7210,7 +7485,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     }
   },
   "version" : "1.0"

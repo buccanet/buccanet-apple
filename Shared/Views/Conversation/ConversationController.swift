@@ -228,6 +228,16 @@ final class ConversationController {
         Task { await session?.pin(message, for: duration) }
     }
 
+    /// Opens the rooms to forward to, unless some messages wait for this device to hold their
+    /// attachments: forwarding sends the bytes from here, so the person opens them first.
+    func forward(_ messages: [ChatMessage], waiting: [ChatMessage]) {
+        guard waiting.isEmpty else {
+            session?.notice = ForwardWording.waiting(waiting.count)
+            return
+        }
+        sheet = .forward(messages)
+    }
+
     func forward(_ messages: [ChatMessage], to roomIds: [String]) async -> Bool {
         await session?.forward(messages, to: roomIds) ?? false
     }
@@ -321,5 +331,14 @@ enum ConversationQuestion: Identifiable {
         case let .pin(message): "pin:\(message.id)"
         case let .delete(messages, _): "delete:" + messages.map(\.id).joined(separator: ",")
         }
+    }
+}
+
+/// What forwarding says when the device does not hold the attachments yet.
+enum ForwardWording {
+    static func waiting(_ count: Int) -> String {
+        count == 1
+            ? String(localized: "This device needs the attachment before forwarding it. Open it first, then forward.")
+            : String(localized: "This device needs the attachments of \(count) messages before forwarding them. Open them first, then forward.")
     }
 }

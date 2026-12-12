@@ -27,6 +27,7 @@ struct SelectionBar: View {
     var body: some View {
         let copied = controller.selected(allowing: \.copy)
         let forwarded = controller.selected(allowing: \.forward)
+        let waiting = controller.selected(allowing: \.forwardNeedsDownload)
         let starred = controller.selected.filter { !$0.deleted && $0.seq > 0 }
         let deleted = controller.selected.filter { $0.seq > 0 }
         HStack(spacing: 0) {
@@ -34,8 +35,8 @@ struct SelectionBar: View {
                 controller.copy(copied)
                 controller.endSelecting()
             }
-            action("Forward", "arrowshape.turn.up.right", "selection-forward", enabled: !forwarded.isEmpty) {
-                controller.sheet = .forward(forwarded)
+            action("Forward", "arrowshape.turn.up.right", "selection-forward", enabled: !forwarded.isEmpty || !waiting.isEmpty) {
+                controller.forward(forwarded, waiting: waiting)
             }
             action(starred.allSatisfy(\.starred) && !starred.isEmpty ? "Unstar" : "Star", "star", "selection-star", enabled: !starred.isEmpty) {
                 controller.star(starred)

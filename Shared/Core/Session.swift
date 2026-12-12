@@ -31,6 +31,8 @@ final class Session {
     var activity: [String: [Activity]] = [:]
     /// The lists the person sorts rooms into, on every device of the person.
     var lists: [ChatList] = []
+    /// How direct chats and groups notify unless a room has its own level, once read.
+    var notificationDefaults: NotificationDefaults?
     /// A message to show once its room opens, from a quote, a star, a search or a notification.
     var jumpTarget: (roomId: String, messageId: String)?
     /// An edit the relay refused, whose text goes back into its room's composer.
@@ -165,6 +167,7 @@ final class Session {
         devices = []
         invitations = []
         lists = []
+        notificationDefaults = nil
         jumpTarget = nil
         refusedEdit = nil
         selectedRoom = nil

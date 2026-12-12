@@ -2,7 +2,7 @@ import PhotosUI
 import SwiftUI
 
 /// The person's own face, the photo every room and contact sees, on the iPhone the look of the
-/// app (the Mac keeps it in its Settings window), what the device shares with the rooms, the Terms
+/// app (the Mac keeps it in its Settings window), how notifications arrive, what the device shares with the rooms, the Terms
 /// of Use and the Privacy Policy, and Delete this device.
 struct ProfileView: View {
     @Environment(Session.self) private var session
@@ -19,23 +19,9 @@ struct ProfileView: View {
                 Section {
                     header.frame(maxWidth: .infinity).listRowBackground(Color.clear)
                 }
-                Section {
-                    PhotosPicker(selection: $picked, matching: .images) { RowLabel("Choose photo", systemImage: "photo") }
-                        .rowButton()
-                        .disabled(busy)
-                        .accessibilityIdentifier("choose-photo")
-                    if session.myPhoto != nil { removePhoto }
-                } footer: {
-                    SectionFooter("Everyone in your rooms and your contacts sees this photo. Your other devices use it too.")
-                }
-                .themedRows()
+                photoSection
                 if let error { ErrorText(error).accessibilityIdentifier("profile-error").themedRows() }
-                Section {
-                    Button { starred = true } label: { RowLabel("Starred messages", systemImage: "star") }
-                        .rowButton()
-                        .accessibilityIdentifier("starred-messages")
-                }
-                .themedRows()
+                places
                 #if os(iOS)
                 PresetSection(title: "Appearance")
                 #endif
@@ -52,6 +38,31 @@ struct ProfileView: View {
             .sheet(isPresented: $starred) { StarredView { dismiss() }.themed() }
         }
         .macSheet(width: 420, height: 560)
+    }
+
+    private var photoSection: some View {
+        Section {
+            PhotosPicker(selection: $picked, matching: .images) { RowLabel("Choose photo", systemImage: "photo") }
+                .rowButton()
+                .disabled(busy)
+                .accessibilityIdentifier("choose-photo")
+            if session.myPhoto != nil { removePhoto }
+        } footer: {
+            SectionFooter("Everyone in your rooms and your contacts sees this photo. Your other devices use it too.")
+        }
+        .themedRows()
+    }
+
+    /// The starred messages, and how notifications arrive.
+    private var places: some View {
+        Section {
+            Button { starred = true } label: { RowLabel("Starred messages", systemImage: "star") }
+                .rowButton()
+                .accessibilityIdentifier("starred-messages")
+            NavigationLink { NotificationSettingsView() } label: { RowLabel("Notifications", systemImage: "bell") }
+                .accessibilityIdentifier("notification-settings")
+        }
+        .themedRows()
     }
 
     private var legal: some View {

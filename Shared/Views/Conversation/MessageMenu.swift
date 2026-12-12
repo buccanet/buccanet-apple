@@ -71,10 +71,10 @@ struct MessageMenu: ViewModifier {
             }
         )
         #else
-        .onHover { hovering in
-            hovered = hovering
-            if hovering && allowed == nil { Task { allowed = await controller.session?.actions(for: message) } }
-        }
+        .onHover { hovered = $0 }
+        // The menu is built the moment it opens, so what the core allows is read beforehand, and
+        // again whenever the message changes (sent, edited, its attachments received).
+        .task(id: message) { allowed = await controller.session?.actions(for: message) }
         .overlay(alignment: message.own ? .leading : .trailing) {
             if hovered && !selecting { hoverButton }
         }

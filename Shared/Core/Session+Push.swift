@@ -40,6 +40,37 @@ extension Session {
 
     func setRoomNotifications(_ roomId: String, _ level: NotificationLevel) async throws {
         try await client?.setRoomNotifications(roomId: roomId, level: level)
+        await refreshRooms()
+    }
+
+    /// Gives a room back to the person's default for its kind.
+    func useDefaultNotifications(_ roomId: String) async throws {
+        try await client?.resetRoomNotifications(roomId: roomId)
+        await refreshRooms()
+    }
+
+    /// Reads how direct chats and groups notify by default, and whether reactions do.
+    func refreshNotificationDefaults() async {
+        notificationDefaults = await client?.notificationDefaults()
+    }
+
+    /// Sets the defaults on every device of the person; rooms without a level of their own follow.
+    func setNotificationDefaults(_ defaults: NotificationDefaults) async {
+        guard let client else { return }
+        notificationDefaults = defaults
+        do {
+            try await client.setNotificationDefaults(defaults: defaults)
+        } catch {
+            notice = ErrorWording.message(for: error)
+        }
+        await refreshNotificationDefaults()
+        await refreshRooms()
+    }
+
+    /// The level a room follows when it has none of its own: the default of direct chats or of groups.
+    func defaultLevel(for room: RoomInfo) -> NotificationLevel? {
+        guard let defaults = notificationDefaults else { return nil }
+        return room.peer != nil ? defaults.direct : defaults.groups
     }
 
     /// Silences a member of a room, or hears it again, on all of the person's devices.

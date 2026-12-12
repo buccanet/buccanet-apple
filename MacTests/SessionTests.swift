@@ -57,6 +57,11 @@ final class SessionTests: XCTestCase {
         }
     }
 
+    func testAnAdminActionMadeTooSoonSaysTheRoleIsBeingSetUp() {
+        let error = BuccanetError.Failed(reason: "admin key not confirmed", code: "admin_pending")
+        XCTAssertEqual(ErrorWording.message(for: error), "Your admin role is being set up. Try again in a moment.")
+    }
+
     private func lastMessage(_ session: Session, _ roomId: String) -> ChatMessage? {
         session.rooms.first { $0.roomId == roomId }?.lastMessage
     }

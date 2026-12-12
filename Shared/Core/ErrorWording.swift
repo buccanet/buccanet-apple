@@ -9,6 +9,7 @@ enum ErrorWording {
     static var alreadyMember: String { String(localized: "You're already in this room.") }
     static var handleUnknown: String { String(localized: "The relay holds no card under this name. A name works once and lasts 10 minutes, so ask your friend for a new one.") }
     static var rateLimited: String { String(localized: "This device made too many tries. Try again later.") }
+    static var adminPending: String { String(localized: "Your admin role is being set up. Try again in a moment.") }
     static var other: String { String(localized: "That didn't work. Try again.") }
 
     static func message(for error: Error) -> String {
@@ -24,6 +25,7 @@ enum ErrorWording {
         case "already_member": alreadyMember
         case "handle_unknown": handleUnknown
         case "rate_limited": rateLimited
+        case "admin_pending": adminPending
         default: other
         }
     }

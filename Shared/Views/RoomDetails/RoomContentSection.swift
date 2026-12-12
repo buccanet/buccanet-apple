@@ -87,41 +87,6 @@ private struct SharedRow: View {
     }
 }
 
-/// The kinds of things a room shared, as the core files them.
-enum SharedTab: CaseIterable {
-    case media, files, voice, links, polls
-
-    var core: SharedKind {
-        switch self {
-        case .media: .media
-        case .files: .files
-        case .voice: .voice
-        case .links: .links
-        case .polls: .polls
-        }
-    }
-
-    var title: LocalizedStringResource {
-        switch self {
-        case .media: "Media"
-        case .files: "Files"
-        case .voice: "Voice"
-        case .links: "Links"
-        case .polls: "Polls"
-        }
-    }
-
-    var empty: LocalizedStringResource {
-        switch self {
-        case .media: "No photos or videos in this room on this device."
-        case .files: "No files in this room on this device."
-        case .voice: "No voice messages in this room on this device."
-        case .links: "No links in this room on this device."
-        case .polls: "No polls in this room on this device."
-        }
-    }
-}
-
 /// What a room shared, newest first, each tied to the message it came in.
 enum SharedContent {
     struct Item: Identifiable {

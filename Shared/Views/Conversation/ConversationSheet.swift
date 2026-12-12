@@ -9,6 +9,7 @@ enum ConversationSheet: Identifiable {
     case invite(String)
     case report(ReportTarget)
     case poll
+    case editPoll(ChatMessage)
     case event
     case forward([ChatMessage])
     case info(ChatMessage)
@@ -24,6 +25,7 @@ enum ConversationSheet: Identifiable {
         case .appearance: "appearance"
         case .wallpaper: "wallpaper"
         case .poll: "poll"
+        case let .editPoll(message): "edit-poll:\(message.id)"
         case .event: "event"
         case let .invite(link): link
         case let .report(target): "report:\(target.id)"
@@ -53,6 +55,7 @@ struct ConversationSheetView: View {
         case let .invite(link): InviteSheet(link: link)
         case let .report(target): ReportSheet(target: target)
         case .poll: PollComposer(room: room)
+        case let .editPoll(message): PollQuestionSheet(message: message)
         case .event: EventComposer(room: room)
         case let .forward(messages): ForwardSheet(messages: messages)
         case let .info(message): MessageInfoSheet(message: message, room: room)

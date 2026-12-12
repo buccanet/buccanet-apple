@@ -34,7 +34,10 @@ enum MessageActionItems {
         for message: ChatMessage, allowed: MessageActions?, controller: ConversationController, report: ReportTarget?,
         commands: MessageCommands
     ) -> [MessageActionItem] {
-        let allowed = allowed ?? MessageActions(reply: false, copy: !message.deleted, react: false, forward: false, edit: false, deleteForEveryone: false, pin: false)
+        let allowed = allowed ?? MessageActions(
+            reply: false, copy: !message.deleted, react: false, forward: false, forwardNeedsDownload: false,
+            edit: false, deleteForEveryone: false, pin: false
+        )
         let close = { controller.focused = nil }
         var items: [MessageActionItem] = []
         if allowed.reply {
@@ -43,8 +46,11 @@ enum MessageActionItems {
         if allowed.copy {
             items.append(MessageActionItem(id: "copy", title: String(localized: "Copy"), symbol: "doc.on.doc") { close(); controller.copy([message]) })
         }
-        if allowed.forward {
-            items.append(MessageActionItem(id: "forward", title: String(localized: "Forward"), symbol: "arrowshape.turn.up.right") { close(); controller.sheet = .forward([message]) })
+        if allowed.forward || allowed.forwardNeedsDownload {
+            items.append(MessageActionItem(id: "forward", title: String(localized: "Forward"), symbol: "arrowshape.turn.up.right") {
+                close()
+                controller.forward([message], waiting: allowed.forwardNeedsDownload ? [message] : [])
+            })
         }
         if message.seq > 0 && !message.deleted {
             let title = message.starred ? String(localized: "Unstar") : String(localized: "Star")
@@ -58,7 +64,11 @@ enum MessageActionItems {
             })
         }
         if allowed.edit {
-            items.append(MessageActionItem(id: "edit", title: String(localized: "Edit"), symbol: "pencil") { close(); controller.startEditing(message) })
+            items.append(MessageActionItem(id: "edit", title: String(localized: "Edit"), symbol: "pencil") {
+                close()
+                // A poll's question has its own sheet; the options and answers stay as they are.
+                if message.poll != nil { controller.sheet = .editPoll(message) } else { controller.startEditing(message) }
+            })
         }
         items += later(message, allowed: allowed, controller: controller, report: report, commands: commands)
         return items

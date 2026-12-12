@@ -74,6 +74,13 @@ extension Session {
         await client?.search(query: query)
     }
 
+    /// The messages of one kind that match, newest first, as message results; an empty query
+    /// lists every message of the kind.
+    func search(_ query: String, kind: SharedTab) async -> SearchResults? {
+        guard let client else { return nil }
+        return SearchResults(rooms: [], contacts: [], messages: await client.searchKind(query: query, kind: kind.core))
+    }
+
     /// The matches of one room, oldest first.
     func search(_ query: String, in roomId: String) async -> [SearchHit] {
         (try? await client?.searchRoom(roomId: roomId, query: query)) ?? []

@@ -2,7 +2,8 @@ import XCTest
 @testable import BuccanetMac
 
 /// The rules of organizing and finding that hold without a relay: which rooms each filter keeps,
-/// where a search match falls in the text it was found in, and what a locked room shows.
+/// when a search runs, where a search match falls in the text it was found in, and what a locked
+/// room shows.
 final class OrganizingTests: XCTestCase {
     private func room(_ id: String, peer: String? = nil, unread: UInt32 = 0, marked: Bool = false,
                       archived: Bool = false, lists: [String] = [], locked: Bool = false) -> RoomInfo {
@@ -27,6 +28,12 @@ final class OrganizingTests: XCTestCase {
         XCTAssertEqual(RoomFilter.list("work").rooms(rooms).map(\.roomId), ["c", "e"])
         XCTAssertEqual(RoomFilter.list("gone").valid(in: [ChatList(id: "work", name: "Work")]), .all)
         XCTAssertEqual(RoomFilter.list("work").valid(in: [ChatList(id: "work", name: "Work")]), .list("work"))
+    }
+
+    func testASearchRunsForWordsOrForAKindAlone() {
+        XCTAssertFalse(SearchRequest(query: "  ", scope: nil).active, "an empty field shows the rooms")
+        XCTAssertTrue(SearchRequest(query: "", scope: .links).active, "a kind alone lists everything of it")
+        XCTAssertEqual(SearchRequest(query: " slides ", scope: .files).words, "slides")
     }
 
     func testMatchesFallOnTheCharactersTheCoreCountedInUTF16() throws {

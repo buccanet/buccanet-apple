@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// Writes a poll: a question, 2 to 12 options added and removed in place, and whether several
-/// answers count. Send waits until the question and two different options are written.
+/// Writes a poll: a question, 2 to 12 options added and removed in place, whether several
+/// answers count, and when it closes if the person sets a deadline. Send waits until the
+/// question and two different options are written and the deadline is still ahead.
 struct PollComposer: View {
     @Environment(Session.self) private var session
     @Environment(\.dismiss) private var dismiss
@@ -10,36 +11,17 @@ struct PollComposer: View {
     @State private var question = ""
     @State private var options: [PollDraftOption] = [PollDraftOption(), PollDraftOption()]
     @State private var multiple = false
+    @State private var deadline = false
+    @State private var closes = PollDraft.defaultDeadline()
     @State private var sending = false
     @FocusState private var focused: UUID?
 
     var body: some View {
         NavigationStack {
             GroupedList {
-                Section {
-                    TextField("Ask a question", text: $question, axis: .vertical)
-                        .accessibilityIdentifier("poll-question")
-                } header: {
-                    SectionTitle("Question")
-                }
-                .themedRows()
-                Section {
-                    ForEach($options) { $option in optionRow($option) }
-                    if options.count < PollDraft.maxOptions {
-                        Button { add() } label: { RowLabel("Add option", systemImage: "plus.circle") }
-                            .rowButton()
-                            .accessibilityIdentifier("poll-add-option")
-                    }
-                } header: {
-                    SectionTitle("Options")
-                } footer: {
-                    SectionFooter("From 2 to 12 options.")
-                }
-                .themedRows()
-                Section {
-                    Toggle("Allow several answers", isOn: $multiple).accessibilityIdentifier("poll-multiple")
-                }
-                .themedRows()
+                questionSection
+                optionsSection
+                answersSection
             }
             .themedList()
             .themedTitle("New poll")
@@ -47,13 +29,57 @@ struct PollComposer: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Send", action: send)
-                        .disabled(!PollDraft.ready(question: question, options: options.map(\.text)) || sending)
+                        .disabled(!ready || sending)
                         .accessibilityIdentifier("poll-send")
                 }
             }
         }
         .noticeBar()
         .macSheet(width: 460, height: 600)
+    }
+
+    private var questionSection: some View {
+        Section {
+            TextField("Ask a question", text: $question, axis: .vertical)
+                .accessibilityIdentifier("poll-question")
+        } header: {
+            SectionTitle("Question")
+        }
+        .themedRows()
+    }
+
+    private var optionsSection: some View {
+        Section {
+            ForEach($options) { $option in optionRow($option) }
+            if options.count < PollDraft.maxOptions {
+                Button { add() } label: { RowLabel("Add option", systemImage: "plus.circle") }
+                    .rowButton()
+                    .accessibilityIdentifier("poll-add-option")
+            }
+        } header: {
+            SectionTitle("Options")
+        } footer: {
+            SectionFooter("From 2 to 12 options.")
+        }
+        .themedRows()
+    }
+
+    private var answersSection: some View {
+        Section {
+            Toggle("Allow several answers", isOn: $multiple).accessibilityIdentifier("poll-multiple")
+            Toggle("Close at a set time", isOn: $deadline).accessibilityIdentifier("poll-deadline")
+            if deadline {
+                DatePicker("Closes", selection: $closes, in: PollDraft.deadlines())
+                    .accessibilityIdentifier("poll-deadline-date")
+            }
+        } footer: {
+            if deadline { SectionFooter("Votes stop at this time and the results stay.") }
+        }
+        .themedRows()
+    }
+
+    private var ready: Bool {
+        PollDraft.ready(question: question, options: options.map(\.text)) && (!deadline || PollDraft.deadlines().contains(closes))
     }
 
     private func optionRow(_ option: Binding<PollDraftOption>) -> some View {
@@ -86,7 +112,9 @@ struct PollComposer: View {
         sending = true
         let (text, choices) = PollDraft.cleaned(question: question, options: options.map(\.text))
         Task {
-            if await session.queuePoll(text, options: choices, multiple: multiple, in: room.roomId) { dismiss() }
+            if await session.queuePoll(text, options: choices, multiple: multiple, closes: deadline ? closes : nil, in: room.roomId) {
+                dismiss()
+            }
             sending = false
         }
     }
@@ -107,6 +135,17 @@ enum PollDraft {
     static func cleaned(question: String, options: [String]) -> (String, [String]) {
         let trimmed = options.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
         return (question.trimmingCharacters(in: .whitespacesAndNewlines), trimmed)
+    }
+
+    /// A deadline is at least a minute ahead and at most a year.
+    static func deadlines(from now: Date = .now) -> ClosedRange<Date> {
+        now.addingTimeInterval(60)...now.addingTimeInterval(365 * 24 * 3600)
+    }
+
+    /// A day from now, on the hour, as the deadline offered first.
+    static func defaultDeadline(from now: Date = .now) -> Date {
+        let day = now.addingTimeInterval(24 * 3600)
+        return Calendar.current.dateInterval(of: .hour, for: day)?.end ?? day
     }
 
     /// A question, and 2 to 12 options that differ from each other.

@@ -2,7 +2,7 @@ import XCTest
 @testable import BuccanetMac
 
 /// The rules of rooms that hold without a relay: what happened reads as a sentence, a poll is
-/// ready only with a question and two different options, an event's time reads in the person's
+/// ready only with a question and two different options and closes at its deadline, an event's time reads in the person's
 /// zone, and the room's shared links come from its messages.
 final class RoomsTests: XCTestCase {
     func testWhatHappenedReadsAsSentences() {
@@ -20,6 +20,27 @@ final class RoomsTests: XCTestCase {
         XCTAssertFalse(PollDraft.ready(question: "Lunch?", options: (1...13).map(String.init)))
         XCTAssertTrue(PollDraft.ready(question: "Lunch?", options: ["Pizza", "", "Sushi"]))
         XCTAssertEqual(PollDraft.cleaned(question: " Lunch? ", options: [" Pizza", "", "Sushi "]).1, ["Pizza", "Sushi"])
+    }
+
+    func testAPollWithADeadlineSaysWhenItClosesAndClosesThen() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let closesAtMs = UInt64((now.timeIntervalSince1970 + 2 * 3600) * 1000)
+        let poll = PollView(question: "Lunch?", options: [], multiple: false, closed: false, voters: 0, closesAtMs: closesAtMs)
+        let open = PollTiming(poll: poll, now: now)
+        XCTAssertFalse(open.closed)
+        XCTAssertTrue(open.subtitle.hasPrefix("Choose one · Closes in 2 hours"), open.subtitle)
+        XCTAssertTrue(PollTiming(poll: poll, now: now.addingTimeInterval(2 * 3600)).closed, "the poll closes at its deadline")
+        let ticks = Array(PollClock(deadline: open.deadline).entries(from: now, mode: .normal))
+        XCTAssertEqual(ticks.last, open.deadline, "the card redraws at the deadline")
+        XCTAssertEqual(ticks.count, 121)
+        XCTAssertEqual(Array(PollClock(deadline: nil).entries(from: now, mode: .normal)), [now])
+        XCTAssertFalse(PollDraft.deadlines(from: now).contains(now), "a deadline lies ahead")
+    }
+
+    func testARoomWithoutItsOwnLevelShowsTheDefaultItFollows() {
+        XCTAssertEqual(RoomNotificationWording.defaultRow(.mentions, chosen: false), "Default (Mentions and replies only)")
+        XCTAssertEqual(RoomNotificationWording.defaultRow(.every, chosen: true), "Use default (Every message)")
+        XCTAssertEqual(ForwardWording.waiting(2), "This device needs the attachments of 2 messages before forwarding them. Open them first, then forward.")
     }
 
     func testAnEventKeepsItsInstantAndReadsInThePersonsZone() throws {

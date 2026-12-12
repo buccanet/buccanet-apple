@@ -4,9 +4,21 @@ import Foundation
 /// show at once in the conversation on screen; the core sends them and reverts a change the relay
 /// refuses.
 extension Session {
-    func queuePoll(_ question: String, options: [String], multiple: Bool, in roomId: String) async -> Bool {
+    /// A poll, closing at `closes` when the person set a deadline.
+    func queuePoll(_ question: String, options: [String], multiple: Bool, closes: Date?, in roomId: String) async -> Bool {
         await perform { client in
-            self.timelines[roomId]?.show(queued: try await client.queuePoll(roomId: roomId, question: question, options: options, multiple: multiple))
+            let closesAtMs = closes.map { UInt64($0.timeIntervalSince1970 * 1000) }
+            let message = try await client.queuePollClosing(
+                roomId: roomId, question: question, options: options, multiple: multiple, closesAtMs: closesAtMs
+            )
+            self.timelines[roomId]?.show(queued: message)
+        }
+    }
+
+    /// A new question for a poll of the person, within the edit window; the answers stay.
+    func editPoll(_ message: ChatMessage, question: String) async -> Bool {
+        await perform { client in
+            self.timelines[message.roomId]?.update(try await client.editPoll(roomId: message.roomId, messageId: message.id, question: question))
         }
     }
 

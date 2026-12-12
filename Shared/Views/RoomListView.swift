@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The rooms, pinned first then most recently active, beside or before the open conversation. A
-/// search field and filter chips narrow the list without reading the network, and the archive
+/// search field, its kind scopes and filter chips narrow the list without reading the network, and the archive
 /// opens in place. The list keeps its scroll position while a room is open, and its times follow
 /// the days at midnight. Locked rooms open behind the system's check, which the background resets.
 struct RoomListView: View {
@@ -13,6 +13,8 @@ struct RoomListView: View {
     @State private var now = Date.now
     @State private var filter: RoomFilter = .all
     @State private var query = ""
+    /// The kind the search keeps to, nil for everything.
+    @State private var scope: SharedTab?
     @State private var results: SearchResults?
     @State private var showsArchive = false
     @State private var naming: ListNaming?
@@ -27,26 +29,7 @@ struct RoomListView: View {
     var body: some View {
         @Bindable var session = session
         NavigationSplitView {
-            List(selection: $session.selectedRoom) {
-                content
-            }
-            .themedList()
-            .searchable(text: $query, placement: searchPlacement, prompt: Text("Search"))
-            .task(id: query) { await search() }
-            #if os(iOS)
-            .safeAreaInset(edge: .top, spacing: 0) { VStack(spacing: 0) { ConnectionLine(); MiniPlayerBar() } }
-            #else
-            .safeAreaInset(edge: .top, spacing: 0) { MiniPlayerBar() }
-            #endif
-            .animation(Motion.context, value: session.rooms.map(\.roomId))
-            .animation(Motion.context, value: filter)
-            .overlay { if isEmpty { NoRooms() } }
-            // With a room open, the conversation shows the note above its composer.
-            .overlay(alignment: .bottom) { if session.selectedRoom == nil { NoticeToast() } }
-            .themedTitle(LocalizedStringResource("Buccanet", comment: "The app's name, the same in every language."), large: true)
-            // Wide enough for the room names and the four toolbar actions, which macOS otherwise folds into a menu.
-            .navigationSplitViewColumnWidth(min: 340, ideal: 360, max: 440)
-            .toolbar { toolbar }
+            sidebar(selection: $session.selectedRoom)
         } detail: {
             detail
         }
@@ -67,10 +50,38 @@ struct RoomListView: View {
         #endif
     }
 
+    /// The rooms, or the search results while a search runs, with the search field and its kinds.
+    private func sidebar(selection: Binding<String?>) -> some View {
+        List(selection: selection) {
+            content
+        }
+        .themedList()
+        .searchable(text: $query, placement: searchPlacement, prompt: Text("Search"))
+        .searchScopes($scope, activation: .onSearchPresentation) {
+            Text("All").tag(SharedTab?.none)
+            ForEach(SharedTab.allCases, id: \.self) { Text($0.title).tag(SharedTab?.some($0)) }
+        }
+        .task(id: SearchRequest(query: query, scope: scope)) { await search() }
+        #if os(iOS)
+        .safeAreaInset(edge: .top, spacing: 0) { VStack(spacing: 0) { ConnectionLine(); MiniPlayerBar() } }
+        #else
+        .safeAreaInset(edge: .top, spacing: 0) { MiniPlayerBar() }
+        #endif
+        .animation(Motion.context, value: session.rooms.map(\.roomId))
+        .animation(Motion.context, value: filter)
+        .overlay { if isEmpty { NoRooms() } }
+        // With a room open, the conversation shows the note above its composer.
+        .overlay(alignment: .bottom) { if session.selectedRoom == nil { NoticeToast() } }
+        .themedTitle(LocalizedStringResource("Buccanet", comment: "The app's name, the same in every language."), large: true)
+        // Wide enough for the room names and the four toolbar actions, which macOS otherwise folds into a menu.
+        .navigationSplitViewColumnWidth(min: 340, ideal: 360, max: 440)
+        .toolbar { toolbar }
+    }
+
     @ViewBuilder
     private var content: some View {
-        if !query.trimmingCharacters(in: .whitespaces).isEmpty {
-            SearchResultsView(query: query, results: results)
+        if SearchRequest(query: query, scope: scope).active {
+            SearchResultsView(query: query, scope: scope, results: results)
         } else if showsArchive {
             ArchivedSections(now: now, close: { showsArchive = false }, naming: { naming = $0 })
         } else {
@@ -94,13 +105,18 @@ struct RoomListView: View {
         }
     }
 
-    /// Searches what the device holds once typing pauses; an empty field drops the results.
+    /// Searches what the device holds once typing pauses; an empty field without a kind drops
+    /// the results, and a kind alone lists everything of it.
     private func search() async {
-        let trimmed = query.trimmingCharacters(in: .whitespaces)
-        guard !trimmed.isEmpty else { return results = nil }
+        let request = SearchRequest(query: query, scope: scope)
+        guard request.active else { return results = nil }
         try? await Task.sleep(for: SearchResultsView.pause)
         guard !Task.isCancelled else { return }
-        results = await session.search(trimmed)
+        if let scope {
+            results = await session.search(request.words, kind: scope)
+        } else {
+            results = await session.search(request.words)
+        }
     }
 
     private var searchPlacement: SearchFieldPlacement {

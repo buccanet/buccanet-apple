@@ -1,28 +1,47 @@
 import SwiftUI
 
-/// How often a room notifies this device, its closed app included; the relay keeps to it for each wake.
+/// How often a room notifies this device, its closed app included; the relay keeps to it for each
+/// wake. A room without a level of its own follows the person's default for direct chats or
+/// groups, shown first as "Default (…)"; a room with its own level can go back with "Use default".
 struct RoomNotificationsSection: View {
     @Environment(Session.self) private var session
     let roomId: String
     @State private var error: String?
 
     var body: some View {
-        let current = session.rooms.first { $0.roomId == roomId }?.notifications ?? .every
+        let room = session.rooms.first { $0.roomId == roomId }
+        let current = room?.notifications ?? .every
+        let chosen = room?.notificationsChosen ?? false
         Section {
+            if let room {
+                NotificationLevelRow(
+                    label: RoomNotificationWording.defaultRow(session.defaultLevel(for: room), chosen: chosen),
+                    selected: !chosen, identifier: "notifications-default"
+                ) { useDefault() }
+            }
             ForEach(NotificationLevels.all, id: \.self) { level in
-                LevelRow(label: NotificationLevels.label(level), selected: level == current) { choose(level) }
+                NotificationLevelRow(label: NotificationLevels.label(level), selected: chosen && level == current) { choose(level) }
             }
             if let error { ErrorText(error) }
         } header: {
             SectionTitle("Notifications")
         }
         .themedRows()
+        .task { await session.refreshNotificationDefaults() }
     }
 
     private func choose(_ level: NotificationLevel) {
+        run { try await session.setRoomNotifications(roomId, level) }
+    }
+
+    private func useDefault() {
+        run { try await session.useDefaultNotifications(roomId) }
+    }
+
+    private func run(_ change: @escaping () async throws -> Void) {
         Task {
             do {
-                try await session.setRoomNotifications(roomId, level)
+                try await change()
                 error = nil
             } catch {
                 self.error = ErrorWording.message(for: error)
@@ -31,27 +50,11 @@ struct RoomNotificationsSection: View {
     }
 }
 
-private struct LevelRow: View {
-    @Environment(\.theme) private var theme
-    let label: String
-    let selected: Bool
-    let choose: () -> Void
-
-    var body: some View {
-        Button(action: choose) {
-            HStack(spacing: Space.md) {
-                Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                    .font(theme.level(.title, .regular))
-                    .foregroundStyle(selected ? theme.palette.tint : theme.palette.outline)
-                Text(label).font(theme.level(.body)).foregroundStyle(theme.palette.ink)
-                Spacer(minLength: Space.sm)
-            }
-            .padding(.vertical, Space.xs)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(selected ? [.isSelected] : [])
-        .accessibilityIdentifier("notifications-\(label)")
+/// The words of the row that follows the person's default.
+enum RoomNotificationWording {
+    static func defaultRow(_ level: NotificationLevel?, chosen: Bool) -> String {
+        guard let level else { return chosen ? String(localized: "Use default") : String(localized: "Default") }
+        let name = NotificationLevels.label(level)
+        return chosen ? String(localized: "Use default (\(name))") : String(localized: "Default (\(name))")
     }
 }

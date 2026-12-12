@@ -4,7 +4,8 @@ import UIKit
 #endif
 
 /// Chooses the rooms to forward messages to, with a search, then sends them, each marked as
-/// forwarded. Send names how many rooms it goes to, so a wrong choice shows before it goes.
+/// forwarded, attachments with their caption. Send names how many rooms it goes to, so a wrong
+/// choice shows before it goes.
 struct ForwardSheet: View {
     @Environment(Session.self) private var session
     @Environment(ConversationController.self) private var controller
@@ -29,6 +30,11 @@ struct ForwardSheet: View {
             GroupedList {
                 Section {
                     ForEach(rooms, id: \.roomId) { room in row(room) }
+                } footer: {
+                    // The core sends the bytes with the caption, as one message.
+                    if messages.contains(where: { !$0.attachments.isEmpty }) {
+                        SectionFooter("Photos, videos, voice messages and files go with their caption.")
+                    }
                 }
                 .themedRows()
             }

@@ -2,11 +2,13 @@ import SwiftUI
 
 /// What the search field finds as the person types, read on this device: the rooms whose name
 /// matches, the contacts, then the messages newest first with the matching words set apart. A
-/// message opens its room at that message; a locked room shows Locked in place of its text.
+/// message opens its room at that message; a locked room shows Locked in place of its text. A
+/// kind scope keeps the messages of that kind, all of them while the field is empty.
 struct SearchResultsView: View {
     @Environment(Session.self) private var session
     @Environment(\.theme) private var theme
     let query: String
+    let scope: SharedTab?
     /// What the search found for the query, once it ran; the room list runs it as the person types.
     let results: SearchResults?
 
@@ -16,7 +18,7 @@ struct SearchResultsView: View {
     var body: some View {
         if let results {
             if results.rooms.isEmpty && results.contacts.isEmpty && results.messages.isEmpty {
-                Text("Nothing matches \(query)")
+                Text(nothing)
                     .font(theme.level(.secondary))
                     .foregroundStyle(theme.palette.muted)
                     .accessibilityIdentifier("search-empty")
@@ -25,6 +27,11 @@ struct SearchResultsView: View {
                 sections(results)
             }
         }
+    }
+
+    private var nothing: String {
+        if let scope { return String(localized: scope.nothing) }
+        return String(localized: "Nothing matches \(query)")
     }
 
     @ViewBuilder
@@ -129,4 +136,14 @@ private struct MessageHit: View {
             Text(verbatim: lead + " ") + Text(SearchHighlight.attributed(cut.text, ranges: cut.ranges, highlight: theme.palette.tint.opacity(0.22)))
         }
     }
+}
+
+/// What the search runs for: the words typed and the kind it keeps to.
+struct SearchRequest: Hashable {
+    let query: String
+    let scope: SharedTab?
+
+    var words: String { query.trimmingCharacters(in: .whitespaces) }
+    /// A search runs once words are typed or a kind is chosen.
+    var active: Bool { !words.isEmpty || scope != nil }
 }
