@@ -91,12 +91,12 @@ struct EmojiPicker: View {
                 LazyVGrid(columns: columns, alignment: .leading, spacing: Space.xs, pinnedViews: .sectionHeaders) {
                     if query.isEmpty {
                         if !recent.isEmpty {
-                            Section { cells(recent.map { EmojiCatalog.Emoji(glyph: $0, name: $0) }) } header: {
+                            Section { cells(recent.map { EmojiCatalog.Emoji(glyph: $0, name: $0) }, in: "recent") } header: {
                                 header(title: "Recent", symbol: "clock")
                             }
                         }
                         ForEach(EmojiCatalog.categories) { category in
-                            Section { cells(category.emoji) } header: { header(title: category.title, symbol: category.symbol) }
+                            Section { cells(category.emoji, in: category.id) } header: { header(title: category.title, symbol: category.symbol) }
                         }
                     } else {
                         cells(EmojiCatalog.search(query))
@@ -113,8 +113,9 @@ struct EmojiPicker: View {
         .macSheet(width: 440, height: 520)
     }
 
-    private func cells(_ emoji: [EmojiCatalog.Emoji]) -> some View {
-        ForEach(emoji) { item in
+    private func cells(_ emoji: [EmojiCatalog.Emoji], in section: String = "found") -> some View {
+        ForEach(emoji.map { (cell: EmojiCell(section: section, glyph: $0.glyph), item: $0) }, id: \.cell.id) { entry in
+            let item = entry.item
             Button {
                 choose(item.glyph)
                 dismiss()

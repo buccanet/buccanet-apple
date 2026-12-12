@@ -137,9 +137,12 @@ struct Composer: View {
         } label: {
             Image(systemName: emoji ? "keyboard" : "face.smiling")
                 .foregroundStyle(theme.palette.muted)
-                .frame(minWidth: Size.touch * 0.75, minHeight: Size.touch * 0.75)
+                .frame(width: Size.touch, height: Size.touch)
                 .contentShape(Rectangle())
         }
+        // The full touch target, laid out at the glyph's size so the field keeps its height.
+        .padding(.vertical, -(Size.touch - 24) / 2)
+        .padding(.trailing, -Space.md)
         .buttonStyle(.plain)
         .accessibilityLabel(emoji ? "Keyboard" : "Emoji")
         .accessibilityIdentifier("composer-emoji")

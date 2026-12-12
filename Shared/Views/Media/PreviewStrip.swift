@@ -55,7 +55,10 @@ struct PreviewStrip: View {
             if chosen && items.count > 1 {
                 Button { remove(item) } label: {
                     Image(systemName: "xmark.circle.fill").font(theme.level(.body)).foregroundStyle(.white, .black.opacity(0.6))
+                        .frame(width: Size.touch, height: Size.touch)
+                        .contentShape(Rectangle())
                 }
+                .padding(-(Size.touch - 24) / 2)
                 .buttonStyle(.plain)
                 .offset(x: Space.xs, y: -Space.xs)
                 .accessibilityLabel("Remove")

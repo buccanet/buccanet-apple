@@ -16,10 +16,10 @@ struct ComposerEmojiPanel: View {
         ScrollView {
             LazyVGrid(columns: columns, alignment: .leading, spacing: Space.xs, pinnedViews: .sectionHeaders) {
                 if !recent.isEmpty {
-                    Section { cells(recent) } header: { header("Recent") }
+                    Section { cells(recent, in: "recent") } header: { header("Recent") }
                 }
                 ForEach(EmojiCatalog.categories) { category in
-                    Section { cells(category.emoji.map(\.glyph)) } header: { header(category.title) }
+                    Section { cells(category.emoji.map(\.glyph), in: category.id) } header: { header(category.title) }
                 }
             }
             .padding(.horizontal, Space.md)
@@ -29,8 +29,11 @@ struct ComposerEmojiPanel: View {
         .accessibilityIdentifier("emoji-panel")
     }
 
-    private func cells(_ glyphs: [String]) -> some View {
-        ForEach(glyphs, id: \.self) { glyph in
+    /// Each cell is named by its section and glyph: an emoji in Recent and in its category is two
+    /// cells, and the grid leaves none blank.
+    private func cells(_ glyphs: [String], in section: String) -> some View {
+        ForEach(glyphs.map { EmojiCell(section: section, glyph: $0) }) { cell in
+            let glyph = cell.glyph
             Button {
                 draft += glyph
                 RecentEmoji.record(glyph)
@@ -49,4 +52,11 @@ struct ComposerEmojiPanel: View {
             .padding(.vertical, Space.xs)
             .background(theme.palette.ground)
     }
+}
+
+/// An emoji in one section of a grid: the same emoji in Recent and in its category is two cells.
+struct EmojiCell: Identifiable {
+    let section: String
+    let glyph: String
+    var id: String { section + "/" + glyph }
 }
