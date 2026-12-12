@@ -33,6 +33,12 @@ struct TimelineEntries {
         return true
     }
 
+    /// Puts the newest telling of a message in place of the one held at its id or its place.
+    mutating func replace(_ message: ChatMessage) {
+        guard let index = stored.firstIndex(where: { $0.id == message.id || $0.seq == message.seq }) else { return }
+        stored[index] = message
+    }
+
     /// A text of this device moved through the outbox: pending or failed, it replaces the outbox
     /// entry of its id or joins the outbox; sent, it leaves the outbox for its place in the log.
     mutating func apply(outgoing message: ChatMessage) {

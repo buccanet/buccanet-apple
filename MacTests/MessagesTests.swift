@@ -46,6 +46,11 @@ final class MessagesTests: XCTestCase {
         XCTAssertTrue(entries.insert(message(2)))
         XCTAssertFalse(entries.insert(message(2)), "a message the network repeats shows once")
         XCTAssertEqual(entries.all.map(\.seq), [1, 2, 3])
+        var note = message(2)
+        note.system = .disappearing(secs: 86_400)
+        entries.replace(note)
+        XCTAssertEqual(entries.all.map(\.seq), [1, 2, 3], "a second telling takes the place of the first")
+        XCTAssertNotNil(entries.all[1].system, "what happened to the room shows")
     }
 
     func testTicksOnlyMoveUp() {

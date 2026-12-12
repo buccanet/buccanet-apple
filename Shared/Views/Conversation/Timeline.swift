@@ -96,7 +96,12 @@ final class Timeline {
             if !message.own { newWhileAway += 1 }
             return
         }
-        guard entries.insert(message) else { return }
+        guard entries.insert(message) else {
+            // The core may tell a place in the log twice, the second time with what happened to
+            // the room; the newest telling wins.
+            entries.replace(message)
+            return
+        }
         if !atBottom && !message.own { newWhileAway += 1 }
     }
 
