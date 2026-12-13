@@ -42,6 +42,7 @@ extension AppDelegate: UIApplicationDelegate {
 extension AppDelegate: NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         session.prepareAlerts()
+        TestWindowPlacement.install()
     }
 
     /// The app stays open with its window closed, so it keeps its rooms' alerts; the Window menu

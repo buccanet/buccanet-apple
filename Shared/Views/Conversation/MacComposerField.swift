@@ -48,13 +48,26 @@ struct MacComposerField: NSViewRepresentable {
     }
 
     func sizeThatFits(_ proposal: ProposedViewSize, nsView scroll: NSScrollView, context: Context) -> CGSize? {
-        guard let view = scroll.documentView as? NSTextView, let container = view.textContainer, let layout = view.layoutManager else { return nil }
+        guard let view = scroll.documentView as? NSTextView else { return nil }
         let width = proposal.width ?? 240
+        return CGSize(width: width, height: Self.height(of: view, width: width, font: theme.nsFont(.body), maxLines: maxLines))
+    }
+
+    /// The height the text takes at `width`, up to `maxLines` lines. SwiftUI measures at several
+    /// widths, 0 among them, so the container the field draws with keeps its own width: laid out
+    /// in no width, the text and its emoji would not show while the caret still moved.
+    @MainActor static func height(of view: NSTextView, width: CGFloat, font: NSFont, maxLines: Int) -> CGFloat {
+        guard let container = view.textContainer, let layout = view.layoutManager else { return 0 }
+        let drawn = container.containerSize
+        defer {
+            container.containerSize = drawn
+            layout.ensureLayout(for: container)
+        }
         container.containerSize = NSSize(width: width, height: .greatestFiniteMagnitude)
         layout.ensureLayout(for: container)
-        let line = layout.defaultLineHeight(for: theme.nsFont(.body))
+        let line = layout.defaultLineHeight(for: font)
         let used = max(layout.usedRect(for: container).height, line)
-        return CGSize(width: width, height: min(used, line * CGFloat(maxLines)).rounded(.up))
+        return min(used, line * CGFloat(maxLines)).rounded(.up)
     }
 
     private func style(_ view: NSTextView) {

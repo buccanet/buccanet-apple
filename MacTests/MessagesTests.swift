@@ -141,4 +141,17 @@ final class MessagesTests: XCTestCase {
         XCTAssertTrue(spoken.hasPrefix("Eve Adams, "), spoken)
         XCTAssertTrue(spoken.contains("Lunch at noon") && spoken.contains("👍 2"), spoken)
     }
+
+    @MainActor
+    func testMeasuringTheMacComposerKeepsTheWidthItDrawsWith() throws {
+        let scroll = NSTextView.scrollableTextView()
+        let view = try XCTUnwrap(scroll.documentView as? NSTextView)
+        view.frame = NSRect(x: 0, y: 0, width: 880, height: 16)
+        view.string = "Hello there 👍"
+        let drawn = try XCTUnwrap(view.textContainer).containerSize
+        let font = NSFont.systemFont(ofSize: 13)
+        _ = MacComposerField.height(of: view, width: 0, font: font, maxLines: 6)
+        XCTAssertEqual(view.textContainer?.containerSize, drawn, "a measure at width 0 left the text no room to draw")
+        XCTAssertLessThan(MacComposerField.height(of: view, width: 880, font: font, maxLines: 6), 40, "one line stays one line")
+    }
 }
