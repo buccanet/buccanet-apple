@@ -56,7 +56,7 @@ final class OrganizingTests: XCTestCase {
     }
 
     func testALockedRoomShowsNothingOfItsMessages() {
-        XCTAssertEqual(RoomPreview.of(room("a", locked: true)).text, "Locked")
-        XCTAssertEqual(RoomPreview.of(room("a")).text, "secret plans")
+        XCTAssertEqual(RoomListPreview.of(room("a", locked: true)).text, "Locked")
+        XCTAssertEqual(RoomListPreview.of(room("a")).text, "secret plans")
     }
 }

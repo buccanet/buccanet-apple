@@ -29,7 +29,7 @@ struct RoomRow: View {
                     }
                 }
                 HStack(alignment: .top, spacing: Space.sm) {
-                    PreviewLine(preview: RoomPreview.of(room, voiceDraft: VoiceDrafts.shared.durations[room.roomId]))
+                    PreviewLine(preview: RoomListPreview.of(room, voiceDraft: VoiceDrafts.shared.durations[room.roomId]))
                         .frame(maxWidth: .infinity, alignment: .leading)
                     RoomMarks(room: room)
                     if room.unreadMentions > 0 { MentionBadge() }
@@ -62,7 +62,7 @@ struct RoomRow: View {
 /// never reads as a message sent.
 private struct PreviewLine: View {
     @Environment(\.theme) private var theme
-    let preview: RoomPreview
+    let preview: RoomListPreview
 
     var body: some View {
         let palette = theme.palette

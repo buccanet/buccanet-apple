@@ -26,7 +26,10 @@ struct RoomDetailsView: View {
                 members
                 RoomContentSection(room: live) { dismiss() }
                 if !live.devices { RoomNotificationsSection(roomId: live.roomId) }
-                if live.admin && live.peer == nil { RoomSettingsSection(room: live) }
+                if live.admin && live.peer == nil {
+                    RoomSettingsSection(room: live)
+                    InviteLinksSection(room: live)
+                }
                 leave
             }
             .themedList()

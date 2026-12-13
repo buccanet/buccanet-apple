@@ -846,6 +846,47 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "%u members" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%u member"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%u members"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%u membre"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%u membres"
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "%u votes · View votes" : {
       "localizations" : {
         "en" : {
@@ -893,6 +934,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "(modifié)"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "1 member" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 membre"
           }
         }
       },
@@ -992,6 +1044,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Une réaction à votre message vous est notifiée dans les salons qui notifient chaque message."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "A room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un salon"
           }
         }
       },
@@ -1366,6 +1429,17 @@
           }
         }
       },
+      "extractionState" : "stale"
+    },
+    "An admin of the room lets you in. The room appears in your list as soon as they do." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un admin du salon vous fait entrer. Le salon apparaît dans votre liste dès qu’il le fait."
+          }
+        }
+      },
       "extractionState" : "extracted_with_value"
     },
     "Animals and nature" : {
@@ -1472,7 +1546,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Demander à entrer"
+            "value" : "Demander à rejoindre"
           }
         }
       },
@@ -2700,6 +2774,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Expires %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expire %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Expires in %@" : {
       "localizations" : {
         "fr" : {
@@ -3135,6 +3220,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lien d’invitation"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Invite links" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liens d’invitation"
           }
         }
       },
@@ -4083,6 +4179,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "No invite link of this device works now." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun lien d’invitation de cet appareil ne fonctionne en ce moment."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "No links in this room on this device." : {
       "localizations" : {
         "fr" : {
@@ -4644,6 +4751,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Paste the link an admin of the room shared, or scan its code." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collez le lien qu’un admin du salon a partagé, ou scannez son code."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Pause" : {
       "localizations" : {
         "fr" : {
@@ -4683,6 +4801,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les personnes et les agents de vos salons voient ce nom."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "People who have it can no longer ask to join with it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les personnes qui l’ont ne peuvent plus demander à rejoindre avec."
           }
         }
       },
@@ -5450,6 +5579,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réessayer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Revoke" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Révoquer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Revoke this link?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Révoquer ce lien ?"
           }
         }
       },
@@ -6475,6 +6626,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "This code holds no invite link." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce code ne contient aucun lien d’invitation."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "This could not be saved there." : {
       "localizations" : {
         "fr" : {
@@ -6668,6 +6830,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cette image ne peut pas servir de photo. Choisissez-en une autre."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This invite link expired or was revoked. Ask an admin of the room for a new one." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce lien d’invitation a expiré ou a été révoqué. Demandez-en un nouveau à un admin du salon."
           }
         }
       },
@@ -7344,6 +7517,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Whoever opens a revoked link reads that it expired or was revoked." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quiconque ouvre un lien révoqué lit qu’il a expiré ou a été révoqué."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "With approval on, an admin lets in each person or agent who opens an invite link." : {
       "localizations" : {
         "fr" : {
@@ -7460,6 +7644,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vous"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "You join at once." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous rejoignez le salon tout de suite."
           }
         }
       },

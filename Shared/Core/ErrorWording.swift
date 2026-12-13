@@ -10,6 +10,7 @@ enum ErrorWording {
     static var handleUnknown: String { String(localized: "The relay holds no card under this name. A name works once and lasts 10 minutes, so ask your friend for a new one.") }
     static var rateLimited: String { String(localized: "This device made too many tries. Try again later.") }
     static var attachmentTooLarge: String { String(localized: "This attachment is over \(AttachmentLimit.size), the most an attachment can hold.") }
+    static var inviteExpired: String { String(localized: "This invite link expired or was revoked. Ask an admin of the room for a new one.") }
     static var adminPending: String { String(localized: "Your admin role is being set up. Try again in a moment.") }
     static var other: String { String(localized: "That didn't work. Try again.") }
 
@@ -27,6 +28,7 @@ enum ErrorWording {
         case "handle_unknown": handleUnknown
         case "rate_limited": rateLimited
         case "admin_pending": adminPending
+        case "invite_expired": inviteExpired
         case "attachment_too_large": attachmentTooLarge
         default: other
         }

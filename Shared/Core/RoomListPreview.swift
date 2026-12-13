@@ -2,7 +2,7 @@ import Foundation
 
 /// The line under a room's name in the list: Locked for a locked room, the draft the person left
 /// there, else the newest message with who wrote it, else how many members the room has.
-struct RoomPreview: Equatable {
+struct RoomListPreview: Equatable {
     /// "Draft:", "You:" or the author's first name, set apart from the text.
     let lead: String?
     let text: String
@@ -10,24 +10,24 @@ struct RoomPreview: Equatable {
     let draft: Bool
 
     /// `voiceDraft` is the length of a voice message the person recorded there and left unsent.
-    static func of(_ room: RoomInfo, voiceDraft: Duration? = nil) -> RoomPreview {
+    static func of(_ room: RoomInfo, voiceDraft: Duration? = nil) -> RoomListPreview {
         // A locked room shows nothing of what it holds until it is opened.
-        if room.locked { return RoomPreview(lead: nil, text: String(localized: "Locked"), draft: false) }
+        if room.locked { return RoomListPreview(lead: nil, text: String(localized: "Locked"), draft: false) }
         if let draft = room.draft, !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return RoomPreview(lead: String(localized: "Draft:"), text: oneLine(draft), draft: true)
+            return RoomListPreview(lead: String(localized: "Draft:"), text: oneLine(draft), draft: true)
         }
         if let voiceDraft {
             let length = MediaFormat.duration(voiceDraft.timeInterval)
-            return RoomPreview(lead: String(localized: "Draft:"), text: String(localized: "Voice message \(length)"), draft: true)
+            return RoomListPreview(lead: String(localized: "Draft:"), text: String(localized: "Voice message \(length)"), draft: true)
         }
         guard let last = room.lastMessage else {
             let count = room.members.count
-            return RoomPreview(lead: nil, text: String(localized: "\(count) members"), draft: false)
+            return RoomListPreview(lead: nil, text: String(localized: "\(count) members"), draft: false)
         }
         // What happened to the room reads as its sentence, with no author.
-        if let event = last.system { return RoomPreview(lead: nil, text: SystemLine.sentence(event), draft: false) }
+        if let event = last.system { return RoomListPreview(lead: nil, text: SystemLine.sentence(event), draft: false) }
         let text = last.deleted ? String(localized: "This message was deleted") : oneLine(MediaWording.line(last))
-        return RoomPreview(lead: lead(last, direct: room.peer != nil), text: text, draft: false)
+        return RoomListPreview(lead: lead(last, direct: room.peer != nil), text: text, draft: false)
     }
 
     /// "You:" for the person's own message from any of its devices; the author's first name in a

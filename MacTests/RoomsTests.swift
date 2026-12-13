@@ -86,16 +86,16 @@ final class RoomsTests: XCTestCase {
 
     func testTheRoomListReadsAVoiceDraftAndWhatHappened() {
         let joined = ChatMessage.fixture(4, from: "", author: "", text: "", system: .memberJoined(deviceId: "x", name: "Xavier"))
-        XCTAssertEqual(RoomPreview.of(.fixture(last: joined)).text, "Xavier joined")
-        XCTAssertNil(RoomPreview.of(.fixture(last: joined)).lead)
-        let voice = RoomPreview.of(.fixture(last: joined), voiceDraft: .seconds(11))
+        XCTAssertEqual(RoomListPreview.of(.fixture(last: joined)).text, "Xavier joined")
+        XCTAssertNil(RoomListPreview.of(.fixture(last: joined)).lead)
+        let voice = RoomListPreview.of(.fixture(last: joined), voiceDraft: .seconds(11))
         XCTAssertEqual(voice.lead, "Draft:")
         XCTAssertEqual(voice.text, "Voice message 0:11")
         XCTAssertTrue(voice.draft)
-        XCTAssertEqual(RoomPreview.of(.fixture(draft: "Hi"), voiceDraft: .seconds(11)).text, "Hi", "a written draft comes first")
+        XCTAssertEqual(RoomListPreview.of(.fixture(draft: "Hi"), voiceDraft: .seconds(11)).text, "Hi", "a written draft comes first")
         var gone = ChatMessage.fixture(5, text: "")
         gone.deleted = true
-        XCTAssertEqual(RoomPreview.of(.fixture(last: gone)).text, "This message was deleted")
+        XCTAssertEqual(RoomListPreview.of(.fixture(last: gone)).text, "This message was deleted")
     }
 
     func testEveryStateHasOneColourSymbolAndSpokenWord() {

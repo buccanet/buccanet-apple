@@ -15,6 +15,15 @@ extension Session {
         }
     }
 
+    /// The links this device made for a room that still work, newest first.
+    func inviteLinks(_ roomId: String) async -> [InviteLinkInfo] {
+        (try? await client?.inviteLinks(roomId: roomId)) ?? []
+    }
+
+    func revokeInvite(_ inviteId: String, in roomId: String) async {
+        await perform { client in try await client.revokeInvite(roomId: roomId, inviteId: inviteId) }
+    }
+
     /// A new question for a poll of the person, within the edit window; the answers stay.
     func editPoll(_ message: ChatMessage, question: String) async -> Bool {
         await perform { client in

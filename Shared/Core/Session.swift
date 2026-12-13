@@ -243,6 +243,12 @@ final class Session {
         return try await client.createInvite(roomId: roomId)
     }
 
+    /// What an invite link says of its room, before joining it.
+    func previewInvite(_ link: String) async throws -> RoomPreview {
+        guard let client else { throw BuccanetError.Failed(reason: "no device", code: nil) }
+        return try await client.previewInvite(link: link)
+    }
+
     func join(link: String) async throws {
         guard let client else { return }
         _ = try await client.join(link: link)

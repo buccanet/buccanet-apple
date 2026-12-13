@@ -84,6 +84,20 @@ final class SessionTests: XCTestCase {
         }
     }
 
+    func testAnInvitePreviewNamesItsRoomAndAnExpiredLinkSaysSo() {
+        let named = RoomPreview(roomId: "r", title: "Board", memberCount: 3, approval: true, expiresAt: "2026-12-20T10:00:00Z", joined: false)
+        XCTAssertEqual(JoinWording.name(named), "Board")
+        XCTAssertEqual(JoinWording.members(3), "3 members")
+        XCTAssertEqual(JoinWording.members(1), "1 member")
+        let unnamed = RoomPreview(roomId: "r", title: nil, memberCount: 1, approval: false, expiresAt: "", joined: true)
+        XCTAssertEqual(JoinWording.name(unnamed), "A room", "an older link without a name still reads")
+        XCTAssertEqual(String(localized: JoinWording.admission(unnamed)), "You're already in this room.")
+        let expired = BuccanetError.Failed(reason: "gone", code: "invite_expired")
+        XCTAssertEqual(ErrorWording.message(for: expired), ErrorWording.inviteExpired)
+        let unknown = BuccanetError.Failed(reason: "no such invite", code: "not_found")
+        XCTAssertEqual(JoinWording.failure(unknown), ErrorWording.inviteExpired, "a revoked link reads as one to replace")
+    }
+
     func testAnAdminActionMadeTooSoonSaysTheRoleIsBeingSetUp() {
         let error = BuccanetError.Failed(reason: "admin key not confirmed", code: "admin_pending")
         XCTAssertEqual(ErrorWording.message(for: error), "Your admin role is being set up. Try again in a moment.")

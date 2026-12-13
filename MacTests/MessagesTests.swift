@@ -81,12 +81,12 @@ final class MessagesTests: XCTestCase {
     }
 
     func testPreviewNamesTheAuthorAndShowsTheDraft() {
-        XCTAssertEqual(RoomPreview.of(room(last: message(1))).lead, "Eve:")
-        XCTAssertNil(RoomPreview.of(room(peer: "eve", last: message(1))).lead, "a direct chat needs no name")
-        XCTAssertEqual(RoomPreview.of(room(last: message(1, own: true))).lead, "You:")
-        let drafted = RoomPreview.of(room(last: message(1), draft: "line one\nline two"))
-        XCTAssertEqual(drafted, RoomPreview(lead: "Draft:", text: "line one line two", draft: true))
-        XCTAssertFalse(RoomPreview.of(room(last: message(1), draft: "  \n")).draft, "a blank draft is no draft")
+        XCTAssertEqual(RoomListPreview.of(room(last: message(1))).lead, "Eve:")
+        XCTAssertNil(RoomListPreview.of(room(peer: "eve", last: message(1))).lead, "a direct chat needs no name")
+        XCTAssertEqual(RoomListPreview.of(room(last: message(1, own: true))).lead, "You:")
+        let drafted = RoomListPreview.of(room(last: message(1), draft: "line one\nline two"))
+        XCTAssertEqual(drafted, RoomListPreview(lead: "Draft:", text: "line one line two", draft: true))
+        XCTAssertFalse(RoomListPreview.of(room(last: message(1), draft: "  \n")).draft, "a blank draft is no draft")
     }
 
     func testLinksLeaveSentencePunctuationOut() {
