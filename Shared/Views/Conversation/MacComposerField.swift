@@ -45,6 +45,8 @@ struct MacComposerField: NSViewRepresentable {
             view.setSelectedRange(NSRange(location: (text as NSString).length, length: 0))
         }
         style(view)
+        // Text set from outside, as an emoji from the panel, lays out in the width the field has.
+        Self.fitContainer(of: view)
     }
 
     func sizeThatFits(_ proposal: ProposedViewSize, nsView scroll: NSScrollView, context: Context) -> CGSize? {
@@ -58,16 +60,21 @@ struct MacComposerField: NSViewRepresentable {
     /// in no width, the text and its emoji would not show while the caret still moved.
     @MainActor static func height(of view: NSTextView, width: CGFloat, font: NSFont, maxLines: Int) -> CGFloat {
         guard let container = view.textContainer, let layout = view.layoutManager else { return 0 }
-        let drawn = container.containerSize
-        defer {
-            container.containerSize = drawn
-            layout.ensureLayout(for: container)
-        }
+        defer { fitContainer(of: view) }
         container.containerSize = NSSize(width: width, height: .greatestFiniteMagnitude)
         layout.ensureLayout(for: container)
         let line = layout.defaultLineHeight(for: font)
         let used = max(layout.usedRect(for: container).height, line)
         return min(used, line * CGFloat(maxLines)).rounded(.up)
+    }
+
+    /// Gives the container the width the field draws in, never a width SwiftUI only measured.
+    @MainActor static func fitContainer(of view: NSTextView) {
+        guard let container = view.textContainer, let layout = view.layoutManager else { return }
+        let width = view.bounds.width - 2 * view.textContainerInset.width
+        guard width > 0, container.containerSize.width != width else { return }
+        container.containerSize = NSSize(width: width, height: .greatestFiniteMagnitude)
+        layout.ensureLayout(for: container)
     }
 
     private func style(_ view: NSTextView) {

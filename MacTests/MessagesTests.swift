@@ -151,7 +151,24 @@ final class MessagesTests: XCTestCase {
         let drawn = try XCTUnwrap(view.textContainer).containerSize
         let font = NSFont.systemFont(ofSize: 13)
         _ = MacComposerField.height(of: view, width: 0, font: font, maxLines: 6)
-        XCTAssertEqual(view.textContainer?.containerSize, drawn, "a measure at width 0 left the text no room to draw")
+        XCTAssertEqual(view.textContainer?.containerSize.width, drawn.width, "a measure at width 0 left the text no room to draw")
         XCTAssertLessThan(MacComposerField.height(of: view, width: 880, font: font, maxLines: 6), 40, "one line stays one line")
+    }
+
+    @MainActor
+    func testAnEmojiAloneFromTheRecentRowLaysOutInTheFieldsWidth() throws {
+        let scroll = NSTextView.scrollableTextView()
+        let view = try XCTUnwrap(scroll.documentView as? NSTextView)
+        view.frame = NSRect(x: 0, y: 0, width: 880, height: 16)
+        let container = try XCTUnwrap(view.textContainer)
+        container.containerSize = NSSize(width: 0, height: CGFloat.greatestFiniteMagnitude)
+        // What a pick from Recent adds is the glyph the row shows.
+        var uses = RecentEmoji.adding("👍🏽", to: [:])
+        uses = RecentEmoji.adding("❤️", to: uses)
+        let glyph = try XCTUnwrap(RecentEmoji.ranked(uses).first)
+        view.string = glyph
+        _ = MacComposerField.height(of: view, width: 0, font: NSFont.systemFont(ofSize: 13), maxLines: 6)
+        XCTAssertEqual(container.containerSize.width, 880, "an emoji alone lays out in the field's width")
+        XCTAssertEqual(view.string, glyph, "the field holds the very glyph the row shows")
     }
 }
