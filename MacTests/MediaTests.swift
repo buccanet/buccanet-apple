@@ -84,4 +84,50 @@ final class MediaTests: XCTestCase {
         items[2].caption = "the river"
         XCTAssertEqual(AttachmentDrafting.group(items).map(\.count), [1, 1, 1], "each caption keeps its own photo")
     }
+
+    @MainActor
+    func testAFileCopiedInTheFinderPastesAsAnAttachment() throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("Agenda \(UUID().uuidString.prefix(4)).pdf")
+        try Data(repeating: 7, count: 2_000).write(to: file)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let board = NSPasteboard(name: NSPasteboard.Name("paste-test-\(UUID().uuidString)"))
+        defer { board.releaseGlobally() }
+        board.clearContents()
+        board.writeObjects([file as NSURL])
+        let items = PastingTextView.items(from: board)
+        XCTAssertEqual(items.count, 1, "the copied file is not offered")
+        XCTAssertEqual(items.first?.name, file.lastPathComponent)
+    }
+
+    func testAFileOrPollInAMessageStaysReachableUnderVoiceOver() {
+        var message = ChatMessage.fixture(1, text: "Slides")
+        XCTAssertFalse(MessageSpeech.keepsParts(message), "a text alone reads as one element")
+        message.attachments = [AttachmentView(id: "a", kind: .file, mime: "application/pdf", name: "Slides.pdf", size: 2_000, width: nil, height: nil, durationMs: nil, waveform: Data(), state: .ready, done: 1, total: 1)]
+        XCTAssertTrue(MessageSpeech.keepsParts(message), "the file row stays reachable to open it")
+    }
+
+    /// A recorded file stands in for the microphone: it stays as the room's draft, comes back in a
+    /// new session with its length, goes once sent, and a draft past 30 days is dropped.
+    @MainActor
+    func testAVoiceDraftStaysOnDiskUntilSentAndOldOnesGo() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("drafts-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let recorded = FileManager.default.temporaryDirectory.appendingPathComponent("take-\(UUID().uuidString).m4a")
+        try Data(repeating: 1, count: 4_000).write(to: recorded)
+        VoiceDrafts(folder: folder).save("room-a", file: recorded, duration: .seconds(11), levels: [0.2, 0.8])
+        let reopened = VoiceDrafts(folder: folder)
+        XCTAssertEqual(reopened.durations["room-a"], .seconds(11), "the draft did not come back with its length")
+        let draft = try XCTUnwrap(reopened.draft("room-a"))
+        XCTAssertEqual(draft.levels, [0.2, 0.8])
+        XCTAssertEqual(RoomListPreview.of(.fixture(), voiceDraft: draft.duration).text, "Voice message 0:11")
+        reopened.remove("room-a")
+        XCTAssertNil(VoiceDrafts(folder: folder).draft("room-a"), "a sent draft stays")
+
+        let old = FileManager.default.temporaryDirectory.appendingPathComponent("old-\(UUID().uuidString).m4a")
+        try Data([1]).write(to: old)
+        VoiceDrafts(folder: folder).save("room-b", file: old, duration: .seconds(3), levels: [])
+        let info = folder.appendingPathComponent("room-b.json")
+        try FileManager.default.setAttributes([.modificationDate: Date(timeIntervalSinceNow: -31 * 24 * 3600)], ofItemAtPath: info.path)
+        XCTAssertNil(VoiceDrafts(folder: folder).draft("room-b"), "a draft past 30 days stays")
+    }
 }

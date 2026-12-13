@@ -1,8 +1,9 @@
 import SwiftUI
 
 /// With VoiceOver on, a message is one element that reads its author, time, text and reactions,
-/// and offers Reply, React, Copy and Forward as its actions. Without it the bubble keeps its parts,
-/// each reachable by itself.
+/// and offers Reply, React, Copy and Forward as its actions. A message that holds something to
+/// open or answer, such as a file, a poll, an event or a card, keeps those parts reachable inside
+/// it. Without VoiceOver the bubble keeps its parts, each reachable by itself.
 struct SpokenMessage: ViewModifier {
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Environment(ConversationController.self) private var controller
@@ -13,7 +14,7 @@ struct SpokenMessage: ViewModifier {
     func body(content: Content) -> some View {
         if voiceOver && message.system == nil {
             content
-                .accessibilityElement(children: .ignore)
+                .accessibilityElement(children: MessageSpeech.keepsParts(message) ? .contain : .ignore)
                 .accessibilityLabel(MessageSpeech.label(message))
                 .accessibilityAction(named: "Reply") { controller.answer(message) }
                 .accessibilityAction(named: "React") { controller.open(message, at: frame()) }
@@ -27,6 +28,13 @@ struct SpokenMessage: ViewModifier {
 
 /// What VoiceOver reads for a message, in the order a person reads a bubble.
 enum MessageSpeech {
+    /// A message with parts of its own to act on: they stay reachable inside the message.
+    static func keepsParts(_ message: ChatMessage) -> Bool {
+        guard !message.deleted else { return false }
+        return !message.attachments.isEmpty || message.poll != nil || message.event != nil || message.contact != nil
+            || message.linkPreview != nil
+    }
+
     static func label(_ message: ChatMessage) -> String {
         var parts = [message.own ? String(localized: "You") : message.authorName]
         parts.append(MessageTime.clock(message.at, twentyFour: false))

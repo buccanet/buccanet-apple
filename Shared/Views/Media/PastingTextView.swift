@@ -24,7 +24,7 @@ final class PastingTextView: NSTextView {
     }
 
     /// Files copied in the Finder come as their URLs; a copied image as its bytes.
-    private static func items(from board: NSPasteboard) -> [MediaItem] {
+    static func items(from board: NSPasteboard) -> [MediaItem] {
         if let urls = board.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL], !urls.isEmpty {
             return urls.compactMap { try? MediaItem.copying($0) }
         }

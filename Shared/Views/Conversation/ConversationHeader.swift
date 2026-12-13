@@ -75,7 +75,8 @@ struct ConversationHeader: ToolbarContent {
                 Button("Wallpaper and colour", systemImage: "photo.artframe", action: showWallpaper)
                     .accessibilityIdentifier("room-wallpaper")
             } label: {
-                Label("More", systemImage: "ellipsis.circle")
+                // The Mac's toolbar keeps the label's identifier and drops the menu's.
+                Label("More", systemImage: "ellipsis.circle").accessibilityIdentifier("conversation-more")
             }
             .accessibilityIdentifier("conversation-more")
         }

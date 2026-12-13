@@ -26,12 +26,16 @@ final class VoiceDrafts {
         let levels: [Float]
     }
 
-    init() {
+    /// Where the drafts live: beside the media, or a folder of its own for a test.
+    private let place: URL?
+
+    init(folder: URL? = nil) {
+        place = folder
         load()
     }
 
     func draft(_ roomId: String) -> Draft? {
-        guard let folder = Self.folder(),
+        guard let folder,
               let data = try? Data(contentsOf: Self.info(roomId, in: folder)),
               let saved = try? JSONDecoder().decode(Saved.self, from: data) else { return nil }
         let file = Self.audio(roomId, in: folder)
@@ -41,7 +45,7 @@ final class VoiceDrafts {
 
     /// Keeps a recording as the room's draft, moving its file beside the media.
     func save(_ roomId: String, file: URL, duration: Duration, levels: [Float]) {
-        guard let folder = Self.folder() else { return }
+        guard let folder else { return }
         let target = Self.audio(roomId, in: folder)
         if file != target {
             try? FileManager.default.removeItem(at: target)
@@ -55,14 +59,14 @@ final class VoiceDrafts {
     /// The draft was sent or deleted: its files go.
     func remove(_ roomId: String) {
         durations[roomId] = nil
-        guard let folder = Self.folder() else { return }
+        guard let folder else { return }
         try? FileManager.default.removeItem(at: Self.audio(roomId, in: folder))
         try? FileManager.default.removeItem(at: Self.info(roomId, in: folder))
     }
 
     /// Reads the drafts on disk and drops the ones past their time.
     private func load() {
-        guard let folder = Self.folder(),
+        guard let folder,
               let names = try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: [.contentModificationDateKey]) else { return }
         for info in names where info.pathExtension == "json" {
             let roomId = info.deletingPathExtension().lastPathComponent
@@ -75,9 +79,8 @@ final class VoiceDrafts {
         }
     }
 
-    private static func folder() -> URL? {
-        guard let media = try? MediaFolder.url() else { return nil }
-        let folder = media.appendingPathComponent("VoiceDrafts", isDirectory: true)
+    private var folder: URL? {
+        guard let folder = place ?? (try? MediaFolder.url())?.appendingPathComponent("VoiceDrafts", isDirectory: true) else { return nil }
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         return folder
     }
