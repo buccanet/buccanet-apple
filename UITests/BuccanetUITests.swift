@@ -103,9 +103,15 @@ extension XCUIApplication {
     /// Replaces what the field holds: the Mac join sheet fills in an invite found on the clipboard.
     /// On the iPhone the keyboard must be up before typing, since its arrival moves the buttons
     /// under the field after their position was read.
+    /// Types in place of what the field holds.
     func type(_ text: String, into field: XCUIElement) {
         tap(field)
         #if os(macOS)
+        // A field that just appeared may take the keyboard a moment after the click.
+        for _ in 0..<3 where (field.value(forKey: "hasKeyboardFocus") as? Bool) != true {
+            sleep(1)
+            tap(field)
+        }
         field.typeKey("a", modifierFlags: .command)
         #else
         XCTAssertTrue(keyboards.firstMatch.waitForExistence(timeout: 5))

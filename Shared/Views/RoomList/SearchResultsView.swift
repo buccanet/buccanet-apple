@@ -147,3 +147,28 @@ struct SearchRequest: Hashable {
     /// A search runs once words are typed or a kind is chosen.
     var active: Bool { !words.isEmpty || scope != nil }
 }
+
+/// The kinds a search can keep to, as scope tags: All, then each kind of content.
+struct SearchKindTags: View {
+    var body: some View {
+        Text("All").tag(SharedTab?.none)
+        ForEach(SharedTab.allCases, id: \.self) { Text($0.title).tag(SharedTab?.some($0)) }
+    }
+}
+
+#if os(macOS)
+/// On the Mac, the kinds of a search sit at the head of the sidebar while the search is in use.
+struct SidebarSearchKinds: View {
+    @Environment(\.isSearching) private var searching
+    @Binding var scope: SharedTab?
+
+    var body: some View {
+        if searching || scope != nil {
+            Picker("Kind", selection: $scope) { SearchKindTags() }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .accessibilityIdentifier("search-kinds")
+        }
+    }
+}
+#endif

@@ -15,7 +15,7 @@ struct RoomNotificationsSection: View {
         Section {
             if let room {
                 NotificationLevelRow(
-                    label: RoomNotificationWording.defaultRow(session.defaultLevel(for: room), chosen: chosen),
+                    label: RoomNotificationWording.defaultRow(RoomNotificationWording.followed(room, defaults: session.notificationDefaults), chosen: chosen),
                     selected: !chosen, identifier: "notifications-default"
                 ) { useDefault() }
             }
@@ -52,6 +52,14 @@ struct RoomNotificationsSection: View {
 
 /// The words of the row that follows the person's default.
 enum RoomNotificationWording {
+    /// The level the room would follow. A room without its own level already carries it, as the
+    /// core applies it; a room with its own level reads its category's default.
+    static func followed(_ room: RoomInfo, defaults: NotificationDefaults?) -> NotificationLevel? {
+        if !room.notificationsChosen { return room.notifications }
+        guard let defaults else { return nil }
+        return room.peer != nil ? defaults.direct : defaults.groups
+    }
+
     static func defaultRow(_ level: NotificationLevel?, chosen: Bool) -> String {
         guard let level else { return chosen ? String(localized: "Use default") : String(localized: "Default") }
         let name = NotificationLevels.label(level)

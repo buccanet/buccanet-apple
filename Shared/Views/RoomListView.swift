@@ -57,10 +57,9 @@ struct RoomListView: View {
         }
         .themedList()
         .searchable(text: $query, placement: searchPlacement, prompt: Text("Search"))
-        .searchScopes($scope, activation: .onSearchPresentation) {
-            Text("All").tag(SharedTab?.none)
-            ForEach(SharedTab.allCases, id: \.self) { Text($0.title).tag(SharedTab?.some($0)) }
-        }
+        #if os(iOS)
+        .searchScopes($scope, activation: .onSearchPresentation) { SearchKindTags() }
+        #endif
         .task(id: SearchRequest(query: query, scope: scope)) { await search() }
         #if os(iOS)
         .safeAreaInset(edge: .top, spacing: 0) { VStack(spacing: 0) { ConnectionLine(); MiniPlayerBar() } }
@@ -80,6 +79,11 @@ struct RoomListView: View {
 
     @ViewBuilder
     private var content: some View {
+        #if os(macOS)
+        // The Mac's scope bar would sit in the window's toolbar, over the conversation; the kinds
+        // show at the head of the sidebar while the search is in use.
+        SidebarSearchKinds(scope: $scope)
+        #endif
         if SearchRequest(query: query, scope: scope).active {
             SearchResultsView(query: query, scope: scope, results: results)
         } else if showsArchive {

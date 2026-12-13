@@ -3464,6 +3464,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Kind" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Leave" : {
       "localizations" : {
         "fr" : {
@@ -6890,6 +6901,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "This message is no longer on this device" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce message n’est plus sur cet appareil"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "This message is no longer on this device." : {
       "localizations" : {
         "fr" : {
@@ -7655,6 +7677,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vous rejoignez le salon tout de suite."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "You joined" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez rejoint le salon"
           }
         }
       },

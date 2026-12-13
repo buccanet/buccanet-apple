@@ -74,9 +74,10 @@ extension Session {
 
     /// Keeps what the person writes in a room, so it comes back on the next open and the room list
     /// shows it. The composer calls it at a measured pace.
-    func setDraft(_ text: String, in roomId: String) async {
+    /// Keeps the room's draft and the message it answers, so both come back together.
+    func setDraft(_ text: String, replyTo: String?, in roomId: String) async {
         do {
-            try await client?.setDraft(roomId: roomId, text: text)
+            try await client?.setDraft(roomId: roomId, text: text, replyTo: replyTo)
         } catch {
             Logger(subsystem: "chat.buccanet", category: "draft").warning("keeping the draft failed: \(error.localizedDescription)")
         }

@@ -3,12 +3,14 @@ import SwiftUI
 /// What happened to the room, at its place among the messages: a centred quiet line with no bubble,
 /// no author and no actions.
 struct SystemLine: View {
+    @Environment(Session.self) private var session
     @Environment(\.theme) private var theme
     @Environment(\.roomLook) private var look
     let event: SystemEvent
 
     var body: some View {
-        Text(theme.terminal ? "* " + Self.sentence(event).lowercased() : Self.sentence(event))
+        let sentence = Self.sentence(event, me: session.me?.deviceId)
+        Text(theme.terminal ? "* " + sentence.lowercased() : sentence)
             .font(theme.level(.meta))
             .foregroundStyle(theme.palette.muted)
             .multilineTextAlignment(.center)
@@ -26,9 +28,11 @@ struct SystemLine: View {
         return look.wallpaperSwatch == nil ? theme.palette.quietFill.opacity(0.6) : theme.palette.ground.opacity(0.92)
     }
 
-    /// The sentence a room event reads as, in the person's language.
-    static func sentence(_ event: SystemEvent) -> String {
+    /// The sentence a room event reads as, in the person's language; this device's own joining
+    /// reads "You joined".
+    static func sentence(_ event: SystemEvent, me: String? = nil) -> String {
         switch event {
+        case let .memberJoined(deviceId, _) where deviceId == me: String(localized: "You joined")
         case let .memberJoined(_, name): String(localized: "\(name) joined")
         case let .memberLeft(_, name): String(localized: "\(name) left")
         case let .adminAdded(_, name): String(localized: "\(name) is now an admin")

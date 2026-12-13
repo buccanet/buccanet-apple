@@ -16,7 +16,8 @@ final class ConversationController {
 
     var draft: String
     /// The message the next send answers, shown as a quote card above the composer.
-    var replyTo: ChatMessage?
+    /// The message the next send answers; kept with the draft, so it comes back with it.
+    var replyTo: Quote?
     /// The message the composer edits; the draft waits in `keptDraft` meanwhile.
     private(set) var editing: ChatMessage?
     @ObservationIgnored private var keptDraft = ""
@@ -50,6 +51,7 @@ final class ConversationController {
     init(room: RoomInfo) {
         roomId = room.roomId
         draft = room.draft ?? ""
+        replyTo = room.draftReply
     }
 
     // MARK: Draft and sending
@@ -63,10 +65,11 @@ final class ConversationController {
         guard editing == nil else { return }
         followLink(in: text)
         draftSaver?.cancel()
+        let quote = replyTo?.id
         draftSaver = Task {
             try? await Task.sleep(for: Self.draftPause)
             guard !Task.isCancelled else { return }
-            await session.setDraft(text, in: roomId)
+            await session.setDraft(text, replyTo: quote, in: roomId)
         }
     }
 
@@ -108,7 +111,8 @@ final class ConversationController {
         if draftSaver != nil && editing == nil {
             draftSaver?.cancel()
             let (text, roomId) = (draft, roomId)
-            Task { await session.setDraft(text, in: roomId) }
+            let quote = replyTo?.id
+            Task { await session.setDraft(text, replyTo: quote, in: roomId) }
         }
         session.setTyping(false, in: roomId)
     }
@@ -216,7 +220,22 @@ final class ConversationController {
     func answer(_ message: ChatMessage) {
         cancelEditing()
         focused = nil
-        replyTo = message
+        replyTo = QuoteText.quote(of: message)
+        keepReply()
+    }
+
+    /// The reply bar closed: the draft no longer answers anything.
+    func dropReply() {
+        replyTo = nil
+        keepReply()
+    }
+
+    /// Picking or dropping a reply is kept at once, with the text as it stands.
+    private func keepReply() {
+        guard let session, editing == nil else { return }
+        draftSaver?.cancel()
+        let (text, roomId, quote) = (draft, roomId, replyTo?.id)
+        Task { await session.setDraft(text, replyTo: quote, in: roomId) }
     }
 
     func copy(_ messages: [ChatMessage]) {
@@ -227,6 +246,13 @@ final class ConversationController {
     func star(_ messages: [ChatMessage]) {
         let starred = !messages.allSatisfy(\.starred)
         Task { await session?.setStarred(starred, messages) }
+    }
+
+    /// Leaves the room: its messages stop and this device deletes its keys.
+    func leave(_ roomId: String) {
+        Task {
+            do { try await session?.leaveRoom(roomId) } catch { session?.notice = ErrorWording.message(for: error) }
+        }
     }
 
     func pin(_ message: ChatMessage, for duration: Duration) {
@@ -330,9 +356,11 @@ struct UndoDeletion: Equatable {
 enum ConversationQuestion: Identifiable {
     case pin(ChatMessage)
     case delete([ChatMessage], everyone: Bool)
+    case leave(String)
 
     var id: String {
         switch self {
+        case let .leave(roomId): "leave:\(roomId)"
         case let .pin(message): "pin:\(message.id)"
         case let .delete(messages, _): "delete:" + messages.map(\.id).joined(separator: ",")
         }

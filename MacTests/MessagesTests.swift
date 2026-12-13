@@ -122,13 +122,15 @@ final class MessagesTests: XCTestCase {
         let rows = ConversationModel.rows([message(1), joined, message(3)])
         XCTAssertEqual(rows.map(\.firstInRun), [true, true, true])
         XCTAssertEqual(SystemLine.sentence(.memberJoined(deviceId: "x", name: "Xavier")), "Xavier joined")
+        XCTAssertEqual(SystemLine.sentence(.memberJoined(deviceId: "x", name: "Xavier"), me: "x"), "You joined", "this device's own joining reads You joined")
+        XCTAssertEqual(SystemLine.sentence(.memberJoined(deviceId: "x", name: "Xavier"), me: "y"), "Xavier joined")
     }
 
     func testOneToThreeEmojiAloneShowLargerWithoutABubble() {
         var party = ChatMessage.fixture(1, text: "🎉🎉")
         party.largeEmoji = 2
         XCTAssertTrue(party.largeEmojiAlone)
-        party.replyTo = Quote(id: "m0", authorName: "Eve", excerpt: "hi", available: true, deleted: false)
+        party.replyTo = Quote(id: "m0", authorName: "Eve", excerpt: "hi", available: true, deleted: false, own: false)
         XCTAssertFalse(party.largeEmojiAlone, "a reply keeps its bubble")
         XCTAssertEqual(BubbleWidth.most(in: 500), 400, "a bubble grows to 80 percent of the conversation")
         XCTAssertNotEqual(Palette.everydayLight.authorInk("alice-phone"), Palette.everydayLight.authorInk("bob-laptop"))
@@ -181,5 +183,20 @@ final class MessagesTests: XCTestCase {
         XCTAssertTrue(ReadingPoint.holdsByHand(anchorsItself: false, bottom: true), "iOS 17 and macOS 14 go back to the newest line")
         XCTAssertFalse(ReadingPoint.holdsByHand(anchorsItself: false, bottom: false), "reading history stays where it is")
         XCTAssertFalse(ReadingPoint.holdsByHand(anchorsItself: true, bottom: true), "iOS 18 and macOS 15 anchor by themselves")
+    }
+
+    @MainActor
+    func testAReplyComesBackWithItsDraftAndSaysWhenItsMessageIsGone() {
+        var room = RoomInfo.fixture(draft: "See you there")
+        room.draftReply = Quote(id: "m7", authorName: "Eve Adams", excerpt: "Lunch at noon", available: true, deleted: false, own: false)
+        let controller = ConversationController(room: room)
+        XCTAssertEqual(controller.draft, "See you there")
+        XCTAssertEqual(controller.replyTo?.id, "m7", "the reply bar did not come back with the draft")
+        XCTAssertEqual(QuoteText.card(Quote(id: "m7", authorName: "Eve", excerpt: "Lunch", available: true, deleted: true, own: false)), "This message was deleted")
+        XCTAssertEqual(QuoteText.card(Quote(id: "m7", authorName: "Eve", excerpt: "Lunch", available: false, deleted: false, own: false)), "This message is no longer on this device")
+        XCTAssertEqual(QuoteText.quote(of: .fixture(7, text: "Lunch at noon")).excerpt, "Lunch at noon")
+        XCTAssertEqual(QuoteText.author(QuoteText.quote(of: .fixture(8, text: "Mine", own: true))), "You", "a reply to one's own message reads You")
+        XCTAssertFalse(ReplyBar.sendAnswered(old: nil, new: 0), "the room's messages loading keeps a restored reply")
+        XCTAssertTrue(ReplyBar.sendAnswered(old: 0, new: 1), "a send answers the quote")
     }
 }

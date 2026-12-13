@@ -131,6 +131,7 @@ private struct RoomPreviewSection: View {
                 }
             }
             .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("join-preview")
         } footer: {
             SectionFooter(JoinWording.admission(preview))
         }

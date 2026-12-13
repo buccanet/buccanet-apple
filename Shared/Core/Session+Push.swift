@@ -67,12 +67,6 @@ extension Session {
         await refreshRooms()
     }
 
-    /// The level a room follows when it has none of its own: the default of direct chats or of groups.
-    func defaultLevel(for room: RoomInfo) -> NotificationLevel? {
-        guard let defaults = notificationDefaults else { return nil }
-        return room.peer != nil ? defaults.direct : defaults.groups
-    }
-
     /// Silences a member of a room, or hears it again, on all of the person's devices.
     func setMemberSilenced(_ member: MemberInfo, in roomId: String, _ silenced: Bool) async throws {
         try await client?.setMemberSilenced(roomId: roomId, deviceId: member.deviceId, silenced: silenced)

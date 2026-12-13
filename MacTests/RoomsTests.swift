@@ -123,4 +123,15 @@ final class RoomsTests: XCTestCase {
         cache.write(Data([1]), as: "../escape")
         XCTAssertFalse(FileManager.default.fileExists(atPath: folder.deletingLastPathComponent().appendingPathComponent("escape").path))
     }
+
+    func testTheDefaultRowShowsTheLevelTheCoreApplies() {
+        var room = RoomInfo.fixture(peer: "bob")
+        room.notifications = .mentions
+        room.notificationsChosen = false
+        let defaults = NotificationDefaults(direct: .every, groups: .every, reactions: true)
+        XCTAssertEqual(RoomNotificationWording.followed(room, defaults: defaults), .mentions, "a room without its own level shows what the core applies")
+        room.notificationsChosen = true
+        room.notifications = .off
+        XCTAssertEqual(RoomNotificationWording.followed(room, defaults: defaults), .every, "a chosen level reads its category's default for Use default")
+    }
 }

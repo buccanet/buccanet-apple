@@ -22,8 +22,8 @@ struct ComposerContext: View {
                 ContextCard(symbol: "pencil", title: String(localized: "Editing message"), excerpt: editing.text, close: controller.cancelEditing)
                     .accessibilityIdentifier("editing-banner")
             } else if let quote = controller.replyTo {
-                ContextCard(symbol: "arrowshape.turn.up.left", title: String(localized: "Replying to \(quote.authorName)"), excerpt: QuoteText.excerpt(of: quote)) {
-                    controller.replyTo = nil
+                ContextCard(symbol: "arrowshape.turn.up.left", title: String(localized: "Replying to \(QuoteText.author(quote))"), excerpt: QuoteText.card(quote)) {
+                    controller.dropReply()
                 }
                 .accessibilityIdentifier("reply-card")
             }
@@ -141,5 +141,15 @@ private struct MentionPicker: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("mention-\(name)")
+    }
+}
+
+/// When the reply bar closes by itself.
+enum ReplyBar {
+    /// A send from the room's own controls answered the quote; the count appearing as the room's
+    /// messages load is no send.
+    static func sendAnswered(old: Int?, new: Int?) -> Bool {
+        guard let old, let new else { return false }
+        return new > old
     }
 }

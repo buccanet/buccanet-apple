@@ -17,6 +17,9 @@ struct ConversationHeader: ToolbarContent {
     /// Opens this room's wallpaper and bubble colour.
     let showWallpaper: () -> Void
     let search: () -> Void
+    /// Asks before leaving the room; here as well as at the foot of the details, so it is one
+    /// menu away and reachable from the keyboard.
+    let leave: () -> Void
 
     var body: some ToolbarContent {
         #if os(macOS)
@@ -74,6 +77,9 @@ struct ConversationHeader: ToolbarContent {
                 Button("Appearance", systemImage: "paintpalette", action: showAppearance)
                 Button("Wallpaper and colour", systemImage: "photo.artframe", action: showWallpaper)
                     .accessibilityIdentifier("room-wallpaper")
+                Divider()
+                Button("Leave room", systemImage: "rectangle.portrait.and.arrow.right", role: .destructive, action: leave)
+                    .accessibilityIdentifier("leave-room-menu")
             } label: {
                 // The Mac's toolbar keeps the label's identifier and drops the menu's.
                 Label("More", systemImage: "ellipsis.circle").accessibilityIdentifier("conversation-more")

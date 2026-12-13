@@ -10,7 +10,7 @@ struct RoomListPreview: Equatable {
     let draft: Bool
 
     /// `voiceDraft` is the length of a voice message the person recorded there and left unsent.
-    static func of(_ room: RoomInfo, voiceDraft: Duration? = nil) -> RoomListPreview {
+    static func of(_ room: RoomInfo, voiceDraft: Duration? = nil, me: String? = nil) -> RoomListPreview {
         // A locked room shows nothing of what it holds until it is opened.
         if room.locked { return RoomListPreview(lead: nil, text: String(localized: "Locked"), draft: false) }
         if let draft = room.draft, !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
@@ -25,7 +25,7 @@ struct RoomListPreview: Equatable {
             return RoomListPreview(lead: nil, text: String(localized: "\(count) members"), draft: false)
         }
         // What happened to the room reads as its sentence, with no author.
-        if let event = last.system { return RoomListPreview(lead: nil, text: SystemLine.sentence(event), draft: false) }
+        if let event = last.system { return RoomListPreview(lead: nil, text: SystemLine.sentence(event, me: me), draft: false) }
         let text = last.deleted ? String(localized: "This message was deleted") : oneLine(MediaWording.line(last))
         return RoomListPreview(lead: lead(last, direct: room.peer != nil), text: text, draft: false)
     }

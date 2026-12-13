@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The questions a change asks before it acts: how long a pin lasts, and which deletion the
-/// person means. Both are the platform's own dialogs, inside the app.
+/// The questions a change asks before it acts: how long a pin lasts, which deletion the person
+/// means, and whether to leave the room. Each is the platform's own dialog, inside the app.
 struct ConversationQuestions: ViewModifier {
     @Bindable var controller: ConversationController
 
@@ -10,10 +10,15 @@ struct ConversationQuestions: ViewModifier {
             switch question {
             case let .pin(message): pinChoices(message)
             case let .delete(messages, everyone): deleteChoices(messages, everyone: everyone)
+            case let .leave(roomId):
+                Button("Leave", role: .destructive) { controller.leave(roomId) }.accessibilityIdentifier("confirm-leave")
+                Button("Cancel", role: .cancel) {}
             }
         } message: { question in
             if case let .delete(messages, everyone) = question, !everyone, messages.count > 1 {
                 Text("Some of these messages can only be deleted for you.")
+            } else if case .leave = question {
+                Text("You stop receiving its messages and can no longer write in it. This device deletes the room's keys, and the room leaves your list. Others keep what was said.")
             }
         }
     }
@@ -26,6 +31,7 @@ struct ConversationQuestions: ViewModifier {
         switch controller.question {
         case .pin?: String(localized: "Pin for")
         case let .delete(messages, _)?: messages.count == 1 ? String(localized: "Delete message?") : String(localized: "Delete \(messages.count) messages?")
+        case .leave?: String(localized: "Leave this room?")
         case nil: ""
         }
     }

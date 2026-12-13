@@ -72,7 +72,10 @@ struct ConversationView: View {
         .onChange(of: controller.draft) { controller.draftChanged() }
         .onChange(of: session.refusedEdit?.messageId) { takeRefusedEdit() }
         // A photo or a voice message sent from its own controls answers the quote too.
-        .onChange(of: timeline?.sentCount) { controller.replyTo = nil }
+        // Only a send answers the quote: the list loading as the room opens keeps a restored reply.
+        .onChange(of: timeline?.sentCount) { old, new in
+            if ReplyBar.sendAnswered(old: old, new: new) { controller.replyTo = nil }
+        }
         .onChange(of: (session.rooms.first { $0.roomId == room.roomId } ?? room).pinned.isEmpty) { timeline?.holdNewest() }
         .onDisappear(perform: leave)
     }
@@ -88,7 +91,8 @@ struct ConversationView: View {
                 addPeople: room.peer == nil ? { controller.sheet = .addPeople } : nil,
                 showAppearance: { controller.sheet = .appearance },
                 showWallpaper: { controller.sheet = .wallpaper },
-                search: { searching = true }
+                search: { searching = true },
+                leave: { controller.question = .leave(room.roomId) }
             )
         }
     }

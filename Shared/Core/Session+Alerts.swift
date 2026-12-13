@@ -57,7 +57,7 @@ extension Session {
                 alerts.post(title: roomTitle(roomId), body: String(localized: "Your reply wasn't sent. Open the room to try again."), roomId: roomId, id: "\(roomId)/reply")
             }
         } catch {
-            await setDraft(text, in: roomId)
+            await setDraft(text, replyTo: nil, in: roomId)
             alerts.post(title: roomTitle(roomId), body: String(localized: "Your reply wasn't sent. It waits as a draft in the room."), roomId: roomId, id: "\(roomId)/reply")
         }
     }

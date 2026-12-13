@@ -33,7 +33,7 @@ struct RoomDetailsView: View {
                 leave
             }
             .themedList()
-            .themedTitle(live.peer == nil ? "Room details" : "Room details")
+            .themedTitle("Room details")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .blockConfirmation($blocking, block: block)
             .sheet(item: $reporting) { ReportSheet(target: $0).themed() }
@@ -82,7 +82,7 @@ struct RoomDetailsView: View {
 
     private var leave: some View {
         Section {
-            Button(live.peer == nil ? "Leave room" : "Leave room", role: .destructive) { leaving = true }
+            Button("Leave room", role: .destructive) { leaving = true }
                 .rowButton()
                 .accessibilityIdentifier("leave-room")
         }
