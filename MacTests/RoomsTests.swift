@@ -38,6 +38,7 @@ final class RoomsTests: XCTestCase {
         let earliest = PollDraft.deadlines(from: now).lowerBound
         XCTAssertTrue(PollDraft.holds(earliest, now: now.addingTimeInterval(20)), "the earliest deadline still holds while the poll is finished")
         XCTAssertFalse(PollDraft.holds(earliest, now: now.addingTimeInterval(61)), "a deadline that passed no longer holds")
+        XCTAssertEqual(PollDraft.clamped(now.addingTimeInterval(-36_000), now: now), earliest, "a time stepped into the past becomes the earliest deadline")
     }
 
     func testARoomWithoutItsOwnLevelShowsTheDefaultItFollows() {

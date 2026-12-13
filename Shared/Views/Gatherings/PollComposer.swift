@@ -74,6 +74,9 @@ struct PollComposer: View {
                     // The Mac's field edits in place, without a calendar to close over the sheet.
                     .datePickerStyle(.field)
                     #endif
+                    // A field stepped past the range keeps a time out of it; the nearest allowed one
+                    // takes its place, so the deadline always holds.
+                    .onChange(of: closes) { closes = PollDraft.clamped(closes) }
                     .accessibilityIdentifier("poll-deadline-date")
             }
         } footer: {
@@ -150,6 +153,12 @@ enum PollDraft {
     /// out, so the earliest one stays good while the person finishes the poll.
     static func holds(_ deadline: Date, now: Date = .now) -> Bool {
         deadline > now
+    }
+
+    /// The allowed deadline nearest to `deadline`.
+    static func clamped(_ deadline: Date, now: Date = .now) -> Date {
+        let range = deadlines(from: now)
+        return min(max(deadline, range.lowerBound), range.upperBound)
     }
 
     /// A day from now, on the hour, as the deadline offered first.
