@@ -35,6 +35,9 @@ final class RoomsTests: XCTestCase {
         XCTAssertEqual(ticks.count, 121)
         XCTAssertEqual(Array(PollClock(deadline: nil).entries(from: now, mode: .normal)), [now])
         XCTAssertFalse(PollDraft.deadlines(from: now).contains(now), "a deadline lies ahead")
+        let earliest = PollDraft.deadlines(from: now).lowerBound
+        XCTAssertTrue(PollDraft.holds(earliest, now: now.addingTimeInterval(20)), "the earliest deadline still holds while the poll is finished")
+        XCTAssertFalse(PollDraft.holds(earliest, now: now.addingTimeInterval(61)), "a deadline that passed no longer holds")
     }
 
     func testARoomWithoutItsOwnLevelShowsTheDefaultItFollows() {

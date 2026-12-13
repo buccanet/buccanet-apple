@@ -70,6 +70,10 @@ struct PollComposer: View {
             Toggle("Close at a set time", isOn: $deadline).accessibilityIdentifier("poll-deadline")
             if deadline {
                 DatePicker("Closes", selection: $closes, in: PollDraft.deadlines())
+                    #if os(macOS)
+                    // The Mac's field edits in place, without a calendar to close over the sheet.
+                    .datePickerStyle(.field)
+                    #endif
                     .accessibilityIdentifier("poll-deadline-date")
             }
         } footer: {
@@ -79,7 +83,7 @@ struct PollComposer: View {
     }
 
     private var ready: Bool {
-        PollDraft.ready(question: question, options: options.map(\.text)) && (!deadline || PollDraft.deadlines().contains(closes))
+        PollDraft.ready(question: question, options: options.map(\.text)) && (!deadline || PollDraft.holds(closes))
     }
 
     private func optionRow(_ option: Binding<PollDraftOption>) -> some View {
@@ -140,6 +144,12 @@ enum PollDraft {
     /// A deadline is at least a minute ahead and at most a year.
     static func deadlines(from now: Date = .now) -> ClosedRange<Date> {
         now.addingTimeInterval(60)...now.addingTimeInterval(365 * 24 * 3600)
+    }
+
+    /// A deadline the picker offered still holds while it lies ahead. The picker starts a minute
+    /// out, so the earliest one stays good while the person finishes the poll.
+    static func holds(_ deadline: Date, now: Date = .now) -> Bool {
+        deadline > now
     }
 
     /// A day from now, on the hour, as the deadline offered first.
