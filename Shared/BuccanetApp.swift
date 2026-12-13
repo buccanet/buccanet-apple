@@ -18,6 +18,7 @@ struct BuccanetApp: App {
         // (MainCommands); the app keeps running in the meantime (AppDelegate).
         Window("Buccanet", id: MainCommands.window) {
             main.frame(minWidth: 960, minHeight: 600)
+                .background(TestWindowPlacement())
         }
         .defaultSize(width: 1180, height: 760)
         .commands { MainCommands(session: session) }

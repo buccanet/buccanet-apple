@@ -139,6 +139,14 @@ extension XCUIApplication {
     /// Creates a device named `name` when the app shows onboarding. Return starts, as a person
     /// does; Start is the fallback when the keyboard kept the key.
     func onboard(as name: String) {
+        #if os(macOS)
+        // A Mac with several displays could open the window on one the clicks cannot reach.
+        let window = windows.firstMatch
+        XCTAssertTrue(window.waitForExistence(timeout: 20), "no window")
+        let main = NSScreen.screens.first?.frame.size ?? .zero
+        XCTAssertTrue(window.frame.minX >= 0 && window.frame.minY >= 0 && window.frame.maxX <= main.width + 1
+            && window.frame.maxY <= main.height + 1, "the window is not on the main display: \(window.frame)")
+        #endif
         let field = textFields["name"]
         guard field.waitForExistence(timeout: 10) else { return allowNotifications() }
         type(name + "\n", into: field)
