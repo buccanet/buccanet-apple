@@ -2535,6 +2535,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Error" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erreur"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Event" : {
       "localizations" : {
         "fr" : {
@@ -3014,6 +3025,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Image"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "In progress" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En cours"
           }
         }
       },
@@ -5664,6 +5686,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Selected" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélectionné"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Send" : {
       "localizations" : {
         "fr" : {
@@ -6899,6 +6932,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Désarchiver"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Unavailable" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indisponible"
           }
         }
       },

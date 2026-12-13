@@ -43,9 +43,11 @@ struct LinkCard: View {
                 .lineLimit(3)
                 .textSelection(.enabled)
                 .accessibilityIdentifier(identifier)
-            Text(verbatim: copied ? String(localized: "Copied. \(String(localized: note))") : String(localized: note))
-                .font(theme.level(.meta))
-                .foregroundStyle(theme.palette.muted)
+            if copied {
+                SuccessText(String(localized: "Copied. \(String(localized: note))"))
+            } else {
+                Text(note).font(theme.level(.meta)).foregroundStyle(ControlState.disabled.ink(theme.palette))
+            }
             HStack(spacing: Space.xl) {
                 Button("Copy", systemImage: "doc.on.doc") {
                     Clipboard.copy(link)

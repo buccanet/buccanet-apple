@@ -257,7 +257,7 @@ struct ErrorText: View {
     }
 
     var body: some View {
-        Text(verbatim: text).font(theme.level(.meta)).foregroundStyle(theme.palette.error)
+        Text(verbatim: text).font(theme.level(.meta)).foregroundStyle(ControlState.error.ink(theme.palette))
     }
 }
 
@@ -273,9 +273,10 @@ struct SelectionMark: View {
                 .font(theme.level(.body, .bold))
                 .foregroundStyle(picked ? theme.palette.action : theme.palette.outline)
         } else {
-            Image(systemName: picked ? "checkmark.circle.fill" : "circle")
+            let state = ControlState.chosen(picked)
+            Image(systemName: state.symbol ?? "circle")
                 .font(theme.level(.title, .regular))
-                .foregroundStyle(picked ? theme.palette.tint : theme.palette.outline)
+                .foregroundStyle(state.mark(theme.palette))
         }
     }
 }

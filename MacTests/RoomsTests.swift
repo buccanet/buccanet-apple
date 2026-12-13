@@ -97,4 +97,30 @@ final class RoomsTests: XCTestCase {
         gone.deleted = true
         XCTAssertEqual(RoomPreview.of(.fixture(last: gone)).text, "This message was deleted")
     }
+
+    func testEveryStateHasOneColourSymbolAndSpokenWord() {
+        let palette = Palette.everydayLight
+        XCTAssertEqual(ControlState.chosen(true), .selected)
+        XCTAssertEqual(ControlState.selected.symbol, "checkmark.circle.fill")
+        XCTAssertEqual(ControlState.error.ink(palette), palette.error)
+        XCTAssertEqual(ControlState.success.ink(palette), palette.tint)
+        XCTAssertEqual(ControlState.disabled.ink(palette), palette.muted)
+        XCTAssertNil(ControlState.normal.spoken)
+        XCTAssertEqual(ControlState.busy.spoken, "In progress")
+    }
+
+    func testPhotosStayOnDiskUnderTheirLimitAndOnlyByHexIds() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("photo-cache-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let cache = PhotoDiskCache(folder: folder, limit: 250)
+        cache.write(Data(repeating: 1, count: 100), as: "aa01")
+        Thread.sleep(forTimeInterval: 0.05)
+        cache.write(Data(repeating: 2, count: 100), as: "bb02")
+        Thread.sleep(forTimeInterval: 0.05)
+        cache.write(Data(repeating: 3, count: 100), as: "cc03")
+        XCTAssertNil(cache.read("aa01"), "the photo read longest ago goes past the limit")
+        XCTAssertEqual(cache.read("cc03")?.count, 100)
+        cache.write(Data([1]), as: "../escape")
+        XCTAssertFalse(FileManager.default.fileExists(atPath: folder.deletingLastPathComponent().appendingPathComponent("escape").path))
+    }
 }

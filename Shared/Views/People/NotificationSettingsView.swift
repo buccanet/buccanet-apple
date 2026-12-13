@@ -128,9 +128,7 @@ struct NotificationLevelRow: View {
     var body: some View {
         Button(action: choose) {
             HStack(spacing: Space.md) {
-                Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                    .font(theme.level(.title, .regular))
-                    .foregroundStyle(selected ? theme.palette.tint : theme.palette.outline)
+                SelectionMark(picked: selected)
                 Text(label).font(theme.level(.body)).foregroundStyle(theme.palette.ink)
                 Spacer(minLength: Space.sm)
             }
