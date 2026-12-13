@@ -212,6 +212,11 @@ extension XCUIApplication {
     /// with the settings as they stand.
     func createGroup(_ title: String, with people: [String] = []) {
         openSheet(menuItem: "New Room", button: "new-room")
+        // A menu click the window was not ready for opens nothing; the sheet is asked for again.
+        if !buttons["group-next"].waitForExistence(timeout: 10) {
+            openSheet(menuItem: "New Room", button: "new-room")
+        }
+        XCTAssertTrue(buttons["group-next"].waitForExistence(timeout: 10), "New group did not open:\n\(debugDescription)")
         for person in people {
             let row = descendants(matching: .any).matching(identifier: "pick-contact")
                 .matching(NSPredicate(format: "label CONTAINS %@", person)).firstMatch
