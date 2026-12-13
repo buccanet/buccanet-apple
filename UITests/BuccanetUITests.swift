@@ -183,9 +183,17 @@ extension XCUIApplication {
     /// sheet's edges, where its bottom bar covers the form.
     func reveal(_ element: XCUIElement) {
         #if os(macOS)
-        let area = sheets.firstMatch.exists ? sheets.firstMatch.scrollViews.firstMatch : scrollViews.firstMatch
+        // A sheet's list may be a table or an outline, not a scroll view: the sheet's own scrolling
+        // area turns, whichever kind it is.
+        let scrolling = NSPredicate(format: "elementType IN %@", [
+            XCUIElement.ElementType.scrollView, .table, .outline,
+        ].map(\.rawValue))
+        let sheet = sheets.firstMatch.exists
+        let area = sheet ? sheets.firstMatch.descendants(matching: .any).matching(scrolling).firstMatch : scrollViews.firstMatch
+        // What shows is the sheet's frame; a table's own frame runs as tall as its content.
+        let window = sheet ? sheets.firstMatch : area
         for _ in 0..<12 {
-            let visible = area.frame.insetBy(dx: 0, dy: 50)
+            let visible = window.frame.insetBy(dx: 0, dy: 50)
             if element.exists && visible.contains(element.frame) { break }
             area.scroll(byDeltaX: 0, deltaY: element.exists && element.frame.minY < visible.minY ? 160 : -160)
         }

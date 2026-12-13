@@ -140,6 +140,9 @@ final class MessagesTests: XCTestCase {
         let spoken = MessageSpeech.label(message)
         XCTAssertTrue(spoken.hasPrefix("Eve Adams, "), spoken)
         XCTAssertTrue(spoken.contains("Lunch at noon") && spoken.contains("👍 2"), spoken)
+        XCTAssertEqual(MessageSpeech.aboutAuthor(message), "About Eve Adams", "someone else's card opens from the message")
+        message.own = true
+        XCTAssertNil(MessageSpeech.aboutAuthor(message))
     }
 
     @MainActor

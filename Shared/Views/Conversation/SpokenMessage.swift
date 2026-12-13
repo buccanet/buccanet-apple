@@ -20,6 +20,8 @@ struct SpokenMessage: ViewModifier {
                 .accessibilityAction(named: "React") { controller.open(message, at: frame()) }
                 .accessibilityAction(named: "Copy") { controller.copy([message]) }
                 .accessibilityAction(named: "Forward") { controller.forward([message], waiting: allowed?.forwardNeedsDownload == true ? [message] : []) }
+                // The face beside the message is inside it now; its card opens from here.
+                .modifier(AboutAuthorAction(message: message))
         } else {
             content
         }
@@ -28,6 +30,11 @@ struct SpokenMessage: ViewModifier {
 
 /// What VoiceOver reads for a message, in the order a person reads a bubble.
 enum MessageSpeech {
+    /// The action that opens the author's card, for someone else's message.
+    static func aboutAuthor(_ message: ChatMessage) -> String? {
+        message.own ? nil : String(localized: "About \(message.authorName)")
+    }
+
     /// A message with parts of its own to act on: they stay reachable inside the message.
     static func keepsParts(_ message: ChatMessage) -> Bool {
         guard !message.deleted else { return false }
@@ -48,5 +55,19 @@ enum MessageSpeech {
         if !reactions.isEmpty { parts.append(String(localized: "Reactions: \(reactions.formatted(.list(type: .and)))")) }
         if message.editedAt != nil { parts.append(String(localized: "Edited")) }
         return parts.joined(separator: ", ")
+    }
+}
+
+/// "About <author>" among a message's actions, for someone else's message.
+private struct AboutAuthorAction: ViewModifier {
+    @Environment(ConversationController.self) private var controller
+    let message: ChatMessage
+
+    func body(content: Content) -> some View {
+        if let name = MessageSpeech.aboutAuthor(message) {
+            content.accessibilityAction(named: name) { controller.sheet = .member(message.senderDeviceId) }
+        } else {
+            content
+        }
     }
 }
