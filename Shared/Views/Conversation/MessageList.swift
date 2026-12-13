@@ -31,27 +31,21 @@ struct MessageList: View {
                     VStack(spacing: 0) {
                         olderEdge
                         LazyVStack(spacing: 0) {
-                            ForEach(rows) { line($0).id($0.id) }
+                            ForEach(rows) { line($0).id($0.id).transition(MessageInsertion.transition(reduced: Motion.reduced)) }
                         }
+                        .animation(MessageInsertion.animation(reduced: Motion.reduced), value: rows.last?.id)
                         newestEdge.id(Self.bottom)
                     }
                     .padding(.horizontal, Space.md)
                     .padding(.bottom, Space.md)
                 }
                 .defaultScrollAnchor(.bottom)
-                .modifier(KeepsReadingPoint(bottom: timeline.atBottom || timeline.nearOldest))
+                .modifier(KeepsReadingPoint(bottom: timeline.atBottom || timeline.nearOldest) { scrollDown(proxy) })
                 .scrollDismissesKeyboard(.interactively)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { viewport = $0 }
                 .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
                 .environment(\.bubbleMaxWidth, BubbleWidth.most(in: width))
-                .overlay(alignment: .bottomTrailing) {
-                    VStack(spacing: Space.sm) {
-                        if let mention = live.firstUnreadMention, live.unreadMentions > 0 {
-                            JumpToMention(count: live.unreadMentions) { Task { await timeline.jump(to: mention) } }
-                        }
-                        JumpToLatest(count: timeline.newWhileAway, visible: !timeline.atBottom || timeline.detached) { goDown(proxy) }
-                    }
-                }
+                .overlay(alignment: .bottomTrailing) { jumps(proxy) }
                 .task { await openAtUnread(proxy) }
                 // A page that leaves the oldest message within reach reads the one before it too.
                 .task(id: timeline.entries.oldestSeq) { if timeline.nearOldest { await timeline.loadOlder() } }
@@ -66,6 +60,16 @@ struct MessageList: View {
                 // A light tap confirms a send on the iPhone; the Mac has no such feedback.
                 .sensoryFeedback(.impact(weight: .light), trigger: timeline.sentCount)
             }
+        }
+    }
+
+    /// The buttons over the list: to the first unread mention, and to the newest message.
+    private func jumps(_ proxy: ScrollViewProxy) -> some View {
+        VStack(spacing: Space.sm) {
+            if let mention = live.firstUnreadMention, live.unreadMentions > 0 {
+                JumpToMention(count: live.unreadMentions) { Task { await timeline.jump(to: mention) } }
+            }
+            JumpToLatest(count: timeline.newWhileAway, visible: !timeline.atBottom || timeline.detached) { goDown(proxy) }
         }
     }
 
@@ -157,16 +161,39 @@ struct MessageList: View {
 /// holds the bottom, so new messages, the keyboard or a join card keep the newest line in view.
 /// Near the oldest message it holds the bottom too, so an older page coming in above leaves the
 /// rows on screen where they are. Elsewhere in the history it holds the top, so a message arriving
-/// below moves nothing.
+/// below moves nothing. iOS 18 and macOS 15 hold it themselves; before them the list goes back to
+/// the newest line by hand whenever its height changes while it holds the bottom.
 private struct KeepsReadingPoint: ViewModifier {
     let bottom: Bool
+    let holdBottom: () -> Void
 
     func body(content: Content) -> some View {
         if #available(iOS 18, macOS 15, *) {
             content.defaultScrollAnchor(bottom ? .bottom : .top, for: .sizeChanges)
         } else {
-            content
+            content.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { _ in
+                if ReadingPoint.holdsByHand(anchorsItself: false, bottom: bottom) { holdBottom() }
+            }
         }
+    }
+}
+
+/// When the list must go back to its newest line itself after a change of size.
+enum ReadingPoint {
+    static func holdsByHand(anchorsItself: Bool, bottom: Bool) -> Bool {
+        !anchorsItself && bottom
+    }
+}
+
+/// How a message joins the list: it rises in and fades from below, or shows at once when the
+/// person reduces motion.
+enum MessageInsertion {
+    static func transition(reduced: Bool) -> AnyTransition {
+        reduced ? .identity : .opacity.combined(with: .move(edge: .bottom))
+    }
+
+    static func animation(reduced: Bool) -> Animation? {
+        reduced ? nil : .easeOut(duration: 0.22)
     }
 }
 

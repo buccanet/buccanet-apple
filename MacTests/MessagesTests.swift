@@ -171,4 +171,12 @@ final class MessagesTests: XCTestCase {
         XCTAssertEqual(container.containerSize.width, 880, "an emoji alone lays out in the field's width")
         XCTAssertEqual(view.string, glyph, "the field holds the very glyph the row shows")
     }
+
+    func testAMessageRisesInUnlessMotionIsReducedAndTheListHoldsItsFootBeforeIOS18() {
+        XCTAssertNil(MessageInsertion.animation(reduced: true), "reduced motion shows a message at once")
+        XCTAssertNotNil(MessageInsertion.animation(reduced: false))
+        XCTAssertTrue(ReadingPoint.holdsByHand(anchorsItself: false, bottom: true), "iOS 17 and macOS 14 go back to the newest line")
+        XCTAssertFalse(ReadingPoint.holdsByHand(anchorsItself: false, bottom: false), "reading history stays where it is")
+        XCTAssertFalse(ReadingPoint.holdsByHand(anchorsItself: true, bottom: true), "iOS 18 and macOS 15 anchor by themselves")
+    }
 }
