@@ -71,7 +71,8 @@ struct PollComposer: View {
             if deadline {
                 DatePicker("Closes", selection: $closes, in: PollDraft.deadlines())
                     #if os(macOS)
-                    // The Mac's field edits in place, without a calendar to close over the sheet.
+                    // The Mac edits the deadline in place; a click on the date also opens the
+                    // system calendar, which a click beside it closes.
                     .datePickerStyle(.field)
                     #endif
                     // A field stepped past the range keeps a time out of it; the nearest allowed one
