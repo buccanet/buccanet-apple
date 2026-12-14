@@ -87,6 +87,42 @@ These answers match `Shared/PrivacyInfo.xcprivacy`.
 
 Apple defines collection as data that leaves the device in a form the developer can read for longer than the request needs (https://developer.apple.com/app-store/app-privacy-details/). Outside reports, messages, names, profile photos, contact cards, presence, typing and read positions leave the device sealed with MLS or with keys the relay does not hold, so the developer cannot read them. A friend name leaves a sealed card on the relay for 10 minutes at most, and the first claim deletes it. `buccanet/docs/PRIVACY.md` in the core repository lists what the relay sees.
 
+## What's New in 0.3.0
+
+iPhone and iPad:
+
+```
+Direct chats now work as in WhatsApp. Contact info shows the other person's photo, name and safety number, with the chat's media, starred messages, notifications, lock and disappearing messages. Delete chat removes a chat and its messages from this device. When the other person leaves a chat, New chat starts a fresh one with them.
+
+Reply privately answers a group message in a direct chat with its author. The reply names the room the message came from, and a tap on its quote opens that room at the message. In a room where only admins write, members reply privately.
+
+Privacy now sets who sees that you are online and who receives your profile photo: everyone, your contacts, or nobody.
+
+A draft keeps the message it answers, also after the app restarts.
+
+The rooms you asked to join wait in the list until an admin lets you in, also after a restart. When a request is turned down, or the room is closed, the app says so.
+
+Notes such as Copied sit under the newest messages and show on every screen. Undo after Delete for me brings the message back, the first message of a chat included.
+```
+
+Mac:
+
+```
+Direct chats now work as in WhatsApp. Contact info shows the other person's photo, name and safety number, with the chat's media, starred messages, notifications, lock and disappearing messages. Delete chat removes a chat and its messages from this device. When the other person leaves a chat, New chat starts a fresh one with them.
+
+Reply privately answers a group message in a direct chat with its author. The reply names the room the message came from, and a tap on its quote opens that room at the message. In a room where only admins write, members reply privately.
+
+Privacy now sets who sees that you are online and who receives your profile photo: everyone, your contacts, or nobody.
+
+A draft keeps the message it answers, also after the app restarts.
+
+The rooms you asked to join wait in the list until an admin lets you in, also after a restart. When a request is turned down, or the room is closed, the app says so.
+
+On the Mac, Command K finds a room, Command F searches the open room, Option Up and Option Down move between rooms while the composer is empty, and Help, Keyboard Shortcuts lists them all.
+
+Notes such as Copied sit under the newest messages and show on every screen. Undo after Delete for me brings the message back, the first message of a chat included.
+```
+
 ## App Review notes
 
 ```

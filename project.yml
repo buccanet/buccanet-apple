@@ -20,7 +20,7 @@ settings:
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     SWIFT_EMIT_LOC_STRINGS: YES
     "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
-    MARKETING_VERSION: "0.2.0"
+    MARKETING_VERSION: "0.3.0"
     # store/archive.sh sets the build number of each archive.
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_TEAM: 77W88N7P38
