@@ -165,4 +165,11 @@ final class RoomsTests: XCTestCase {
         XCTAssertEqual(RoomStepping.room(from: nil, by: -1, in: rooms), "b")
         XCTAssertNil(RoomStepping.room(from: nil, by: 1, in: []))
     }
+
+    func testARoomWithoutMessagesSaysHowManyItHoldsAndADirectChatThatNothingWasWritten() {
+        let member = MemberInfo.fixture("d-eve", name: "Eve Adams", personId: "p-eve")
+        XCTAssertEqual(RoomListPreview.of(.fixture(members: [member])).text, "1 member")
+        XCTAssertEqual(RoomListPreview.of(.fixture(members: [member, member])).text, "2 members")
+        XCTAssertEqual(RoomListPreview.of(.fixture(members: [member, member], peer: "p-eve")).text, "No messages yet")
+    }
 }

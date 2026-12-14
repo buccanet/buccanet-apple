@@ -128,5 +128,8 @@ struct ConversationTitle: View {
         .padding(.horizontal, Space.lg)
         .padding(.bottom, Space.sm)
         .frame(maxWidth: .infinity)
+        // At the accessibility sizes the bar text stops growing, so the messages keep the screen;
+        // the messages themselves grow on.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 }

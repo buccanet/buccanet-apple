@@ -13,7 +13,12 @@ struct InvitationsSection: View {
                     VStack(alignment: .leading, spacing: Space.sm) {
                         HStack(spacing: Space.md) {
                             Avatar(face: Face(invitation), size: 40)
-                            Text(Self.describe(invitation)).font(theme.level(.body)).foregroundStyle(theme.palette.ink)
+                            // The Mac's sidebar keeps rows to one line unless told otherwise.
+                            Text(Self.describe(invitation))
+                                .font(theme.level(.body))
+                                .foregroundStyle(theme.palette.ink)
+                                .lineLimit(nil)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                         HStack(spacing: Space.sm) {
                             QuietButton(title: "Decline") { answer(invitation, accept: false) }

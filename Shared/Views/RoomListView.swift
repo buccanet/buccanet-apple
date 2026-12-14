@@ -21,6 +21,13 @@ struct RoomListView: View {
     @State private var locks = RoomLocks()
     /// The search field takes the keyboard, from Command K.
     @State private var searching = false
+    /// The list shows while no room is open, so a narrow iPad window opens on the rooms and not
+    /// on an empty detail.
+    @State private var columns = NavigationSplitViewVisibility.all
+    /// The window's width, which says whether the list and the room fit side by side.
+    @State private var width: CGFloat = 0
+    /// Below this width the list covers the room, so an open room hides it.
+    private static let sideBySide: CGFloat = 860
 
     private enum Sheet: String, Identifiable {
         /// Each raw value is the accessibility identifier of the bar button that opens it.
@@ -30,7 +37,7 @@ struct RoomListView: View {
 
     var body: some View {
         @Bindable var session = session
-        NavigationSplitView {
+        NavigationSplitView(columnVisibility: $columns) {
             sidebar(selection: $session.selectedRoom)
         } detail: {
             detail
@@ -46,6 +53,11 @@ struct RoomListView: View {
         }
         .onChange(of: session.lists.map(\.id)) { filter = filter.valid(in: session.lists) }
         .onChange(of: phase) { if phase == .background { locks.lockAll() } }
+        // With no room open the list shows; an open room hides a list that would cover it.
+        .onChange(of: session.selectedRoom) {
+            columns = session.selectedRoom == nil ? .all : (width < Self.sideBySide ? .detailOnly : .automatic)
+        }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .focusedSceneValue(\.findRooms) { searching = true }
         .focusedSceneValue(\.showShortcuts) { sheet = .shortcuts }
         .focusedSceneValue(\.stepRoom) { step in
@@ -76,7 +88,6 @@ struct RoomListView: View {
         #endif
         .animation(Motion.context, value: session.rooms.map(\.roomId))
         .animation(Motion.context, value: filter)
-        .overlay { if isEmpty { NoRooms() } }
         // With a room open, the conversation shows the note above its composer.
         .overlay(alignment: .bottom) { if session.selectedRoom == nil { NoticeToast() } }
         .themedTitle(LocalizedStringResource("Buccanet", comment: "The app's name, the same in every language."), large: true)
@@ -87,6 +98,10 @@ struct RoomListView: View {
 
     @ViewBuilder
     private var content: some View {
+        // A row of the list, so its text scrolls at the largest text sizes.
+        if isEmpty {
+            NoRooms().frame(maxWidth: .infinity).listRowBackground(Color.clear).listRowSeparator(.hidden)
+        }
         #if os(macOS)
         // The Mac's scope bar would sit in the window's toolbar, over the conversation; the kinds
         // show at the head of the sidebar while the search is in use.

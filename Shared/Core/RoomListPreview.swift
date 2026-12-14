@@ -1,7 +1,8 @@
 import Foundation
 
 /// The line under a room's name in the list: Locked for a locked room, the draft the person left
-/// there, else the newest message with who wrote it, else how many members the room has.
+/// there, else the newest message with who wrote it, else how many members the room has, or for
+/// a direct chat that nothing was written yet.
 struct RoomListPreview: Equatable {
     /// "Draft:", "You:" or the author's first name, set apart from the text.
     let lead: String?
@@ -20,10 +21,7 @@ struct RoomListPreview: Equatable {
             let length = MediaFormat.duration(voiceDraft.timeInterval)
             return RoomListPreview(lead: String(localized: "Draft:"), text: String(localized: "Voice message \(length)"), draft: true)
         }
-        guard let last = room.lastMessage else {
-            let count = room.members.count
-            return RoomListPreview(lead: nil, text: String(localized: "\(count) members"), draft: false)
-        }
+        guard let last = room.lastMessage else { return RoomListPreview(lead: nil, text: empty(room), draft: false) }
         // What happened to the room reads as its sentence, with no author.
         if let event = last.system { return RoomListPreview(lead: nil, text: SystemLine.sentence(event, me: me), draft: false) }
         let text = last.deleted ? String(localized: "This message was deleted") : oneLine(MediaWording.line(last))
@@ -37,6 +35,14 @@ struct RoomListPreview: Equatable {
         if direct { return nil }
         let first = message.authorName.split(whereSeparator: \.isWhitespace).first.map(String.init) ?? message.authorName
         return String(localized: "\(first):")
+    }
+
+    /// A room with no message yet says how many it holds; a direct chat holds two people, and says
+    /// that nothing was written yet.
+    private static func empty(_ room: RoomInfo) -> String {
+        if room.peer != nil { return String(localized: "No messages yet") }
+        let count = room.members.count
+        return count == 1 ? String(localized: "1 member") : String(localized: "\(count) members")
     }
 
     /// Line breaks read as spaces in a one or two line preview.

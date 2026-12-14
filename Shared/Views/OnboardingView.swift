@@ -34,6 +34,8 @@ struct OnboardingView: View {
                     .font(theme.level(.meta))
                     .foregroundStyle(theme.palette.muted)
                     .tint(theme.palette.tint)
+                    // The link inside the line is a target of its own: the line keeps the touch height.
+                    .frame(minHeight: Size.touch)
                     .accessibilityIdentifier("terms-agreement")
             }
             .padding(Space.xxl)
