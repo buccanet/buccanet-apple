@@ -172,4 +172,10 @@ final class RoomsTests: XCTestCase {
         XCTAssertEqual(RoomListPreview.of(.fixture(members: [member, member])).text, "2 members")
         XCTAssertEqual(RoomListPreview.of(.fixture(members: [member, member], peer: "p-eve")).text, "No messages yet")
     }
+
+    func testAnInvitationToAChatThatIsGoneSaysSo() {
+        XCTAssertTrue(InvitationWording.gone(BuccanetError.Failed(reason: "gone", code: "invite_expired")))
+        XCTAssertTrue(InvitationWording.gone(BuccanetError.Failed(reason: "gone", code: "not_found")))
+        XCTAssertFalse(InvitationWording.gone(BuccanetError.Failed(reason: "slow", code: "network")))
+    }
 }

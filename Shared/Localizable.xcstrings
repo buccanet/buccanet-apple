@@ -6956,6 +6956,17 @@
       },
       "extractionState" : "stale"
     },
+    "This chat no longer exists." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette discussion n’existe plus."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "This code holds no Buccanet contact link." : {
       "localizations" : {
         "fr" : {
@@ -7358,6 +7369,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce salon est verrouillé"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This room no longer exists." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce salon n’existe plus."
           }
         }
       },

@@ -52,3 +52,16 @@ struct InvitationsSection: View {
         }
     }
 }
+
+/// What the person reads of an invitation whose room no longer exists.
+enum InvitationWording {
+    /// The core's codes for an invitation to a room that is gone.
+    static func gone(_ error: Error) -> Bool {
+        guard case let BuccanetError.Failed(_, code) = error else { return false }
+        return code == "invite_expired" || code == "not_found"
+    }
+
+    static func goneSentence(_ invitation: Invitation) -> String {
+        invitation.direct ? String(localized: "This chat no longer exists.") : String(localized: "This room no longer exists.")
+    }
+}
