@@ -10,15 +10,15 @@ struct ConversationQuestions: ViewModifier {
             switch question {
             case let .pin(message): pinChoices(message)
             case let .delete(messages, everyone): deleteChoices(messages, everyone: everyone)
-            case let .leave(roomId):
-                Button("Leave", role: .destructive) { controller.leave(roomId) }.accessibilityIdentifier("confirm-leave")
+            case let .leave(room):
+                Button(ChatWording.leaveConfirm(room), role: .destructive) { controller.leave(room.roomId) }.accessibilityIdentifier("confirm-leave")
                 Button("Cancel", role: .cancel) {}
             }
         } message: { question in
             if case let .delete(messages, everyone) = question, !everyone, messages.count > 1 {
                 Text("Some of these messages can only be deleted for you.")
-            } else if case .leave = question {
-                Text("You stop receiving its messages and can no longer write in it. This device deletes the room's keys, and the room leaves your list. Others keep what was said.")
+            } else if case let .leave(room) = question {
+                Text(ChatWording.leaveExplained(room))
             }
         }
     }
@@ -31,7 +31,7 @@ struct ConversationQuestions: ViewModifier {
         switch controller.question {
         case .pin?: String(localized: "Pin for")
         case let .delete(messages, _)?: messages.count == 1 ? String(localized: "Delete message?") : String(localized: "Delete \(messages.count) messages?")
-        case .leave?: String(localized: "Leave this room?")
+        case let .leave(room)?: ChatWording.leaveQuestion(room)
         case nil: ""
         }
     }

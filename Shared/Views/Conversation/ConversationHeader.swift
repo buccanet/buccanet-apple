@@ -11,7 +11,8 @@ struct ConversationHeader: ToolbarContent {
     let theme: Theme
     let showPeople: () -> Void
     let invite: () -> Void
-    /// Opens Add people; nil in a direct chat, which stays between two persons.
+    /// Opens Add people; nil in a direct chat, which stays between two persons and takes no
+    /// invite link either.
     let addPeople: (() -> Void)?
     let showAppearance: () -> Void
     /// Opens this room's wallpaper and bubble colour.
@@ -70,15 +71,17 @@ struct ConversationHeader: ToolbarContent {
                     Button("Add people", systemImage: "person.2.badge.plus", action: addPeople)
                         .accessibilityIdentifier("add-people")
                 }
-                Button("Invite with a link", systemImage: "link.badge.plus", action: invite)
-                    .accessibilityIdentifier("invite-link")
+                if addPeople != nil {
+                    Button("Invite with a link", systemImage: "link.badge.plus", action: invite)
+                        .accessibilityIdentifier("invite-link")
+                }
                 Button("Search", systemImage: "magnifyingglass", action: search)
                     .accessibilityIdentifier("room-search")
                 Button("Appearance", systemImage: "paintpalette", action: showAppearance)
                 Button("Wallpaper and colour", systemImage: "photo.artframe", action: showWallpaper)
                     .accessibilityIdentifier("room-wallpaper")
                 Divider()
-                Button("Leave room", systemImage: "rectangle.portrait.and.arrow.right", role: .destructive, action: leave)
+                Button(ChatWording.leave(room), systemImage: room.peer == nil ? "rectangle.portrait.and.arrow.right" : "trash", role: .destructive, action: leave)
                     .accessibilityIdentifier("leave-room-menu")
             } label: {
                 // The Mac's toolbar keeps the label's identifier and drops the menu's.

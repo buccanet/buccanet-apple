@@ -243,6 +243,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "%@ left this chat. Messages here no longer reach them." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ a quitté cette discussion. Les messages écrits ici ne lui parviennent plus."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "%@ reacted %@" : {
       "localizations" : {
         "fr" : {
@@ -354,6 +365,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ · Se clôt %2$@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
           }
         }
       },
@@ -1925,6 +1947,17 @@
           }
         }
       },
+      "extractionState" : "stale"
+    },
+    "Compare these numbers with %@'s screen, side by side or on a call. When they match, nobody stands between your devices. Your messages with them are end to end encrypted; links you open and the relay's address book are not part of it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparez ces chiffres avec l’écran de %@, côte à côte ou au téléphone. S’ils sont identiques, personne ne s’interpose entre vos appareils. Vos messages échangés sont chiffrés de bout en bout ; les liens que vous ouvrez et le carnet d’adresses du relais n’en font pas partie."
+          }
+        }
+      },
       "extractionState" : "extracted_with_value"
     },
     "Connecting…" : {
@@ -1955,6 +1988,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fiche de contact : %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Contact info" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Infos du contact"
           }
         }
       },
@@ -2213,6 +2257,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Delete chat" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer la discussion"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Delete for everyone" : {
       "localizations" : {
         "fr" : {
@@ -2263,6 +2318,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Supprimer l’enregistrement"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Delete this chat?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer cette discussion ?"
           }
         }
       },
@@ -2417,6 +2483,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abandonner"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Dismiss" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer"
           }
         }
       },
@@ -2772,7 +2849,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Expires %@" : {
       "localizations" : {
@@ -3596,6 +3673,28 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Lock this chat" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verrouiller cette discussion"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Lock this room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verrouiller ce salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Locked" : {
       "localizations" : {
         "fr" : {
@@ -3904,6 +4003,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "My contacts" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mes contacts"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Name" : {
       "localizations" : {
         "fr" : {
@@ -3932,6 +4042,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nouveau salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "New chat" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle discussion"
           }
         }
       },
@@ -4366,6 +4487,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Nobody" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personne"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Nobody can vote once it is closed. The results stay." : {
       "localizations" : {
         "fr" : {
@@ -4584,7 +4716,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Only admins can send messages now" : {
       "localizations" : {
@@ -4592,6 +4724,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seuls les admins peuvent maintenant envoyer des messages"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Only admins can send messages. To answer one, choose Reply privately in its menu." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seuls les admins peuvent envoyer des messages. Pour répondre à l’un d’eux, choisissez Répondre en privé dans son menu."
           }
         }
       },
@@ -4680,6 +4823,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrir vos salons"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Opening a locked chat asks for Face ID, Touch ID or the passcode, and the list shows nothing of it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir une discussion verrouillée demande Face ID, Touch ID ou le code, et la liste n’en montre rien."
           }
         }
       },
@@ -5144,12 +5298,34 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Privacy below sets who receives this photo. Your other devices use it too." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La section Confidentialité ci-dessous règle qui reçoit cette photo. Vos autres appareils l’utilisent aussi."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Profile" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Profil"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Profile photo" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo de profil"
           }
         }
       },
@@ -5384,7 +5560,7 @@
           }
         }
       },
-      "extractionState" : "stale"
+      "extractionState" : "extracted_with_value"
     },
     "Remove the lock of this room" : {
       "localizations" : {
@@ -5441,6 +5617,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Reply privately" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Répondre en privé"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Reply to %@: %@" : {
       "localizations" : {
         "fr" : {
@@ -5458,6 +5645,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réponse à %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Replying to %@ · %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En réponse à %1$@ · %2$@"
           }
         }
       },
@@ -5802,7 +6000,7 @@
           }
         }
       },
-      "extractionState" : "stale"
+      "extractionState" : "extracted_with_value"
     },
     "Search in this room" : {
       "localizations" : {
@@ -6505,6 +6703,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "The other person" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’autre personne"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "The relay holds no card under this name. A name works once and lasts 10 minutes, so ask your friend for a new one." : {
       "localizations" : {
         "fr" : {
@@ -6709,6 +6918,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cet appareil n’a pas pu enregistrer ses dernières modifications, elles risquent d’être perdues au redémarrage de l’app."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "This device deletes the chat and its messages, and the chat leaves your list. %@ keeps their copy." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil supprime la discussion et ses messages, et la discussion quitte votre liste. %@ garde sa copie."
           }
         }
       },
@@ -7539,6 +7759,28 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Who receives your photo. With Nobody, others see your initials and drop the copy they had." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qui reçoit votre photo. Avec Personne, les autres voient vos initiales et effacent la copie qu’ils avaient."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Who sees that you are online. My contacts means the rooms where everyone is your contact." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qui voit que vous êtes en ligne. Mes contacts désigne les salons dont tous les membres sont vos contacts."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Whoever opens a revoked link reads that it expired or was revoked." : {
       "localizations" : {
         "fr" : {
@@ -7611,6 +7853,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Au travail"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Write the first one below." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écrivez le premier ci-dessous."
           }
         }
       },
@@ -7721,6 +7974,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vous êtes déjà dans ce salon."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "You're no longer in %@. %lld messages weren't sent." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous ne faites plus partie de %1$@. %2$lld messages n’ont pas été envoyés."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "You're no longer in %@. 1 message wasn't sent." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous ne faites plus partie de %@. 1 message n’a pas été envoyé."
           }
         }
       },

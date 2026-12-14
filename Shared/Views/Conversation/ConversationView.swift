@@ -73,6 +73,7 @@ struct ConversationView: View {
         .onChange(of: session.refusedEdit?.messageId) { takeRefusedEdit() }
         // A photo or a voice message sent from its own controls answers the quote too.
         // Only a send answers the quote: the list loading as the room opens keeps a restored reply.
+        .onChange(of: room.mayWrite) { controller.mayWrite = room.mayWrite }
         .onChange(of: timeline?.sentCount) { old, new in
             if ReplyBar.sendAnswered(old: old, new: new) { controller.replyTo = nil }
         }
@@ -92,7 +93,7 @@ struct ConversationView: View {
                 showAppearance: { controller.sheet = .appearance },
                 showWallpaper: { controller.sheet = .wallpaper },
                 search: { searching = true },
-                leave: { controller.question = .leave(room.roomId) }
+                leave: { controller.question = .leave(room) }
             )
         }
     }
@@ -131,6 +132,8 @@ struct ConversationView: View {
     private var footer: some View {
         if controller.selection != nil {
             SelectionBar()
+        } else if room.peerLeft {
+            PeerLeftFooter(room: room)
         } else if !room.mayWrite {
             ReadOnlyFooter()
         } else {
@@ -222,21 +225,5 @@ private struct ReadPoint: Equatable {
     init(_ timeline: Timeline?) {
         atBottom = timeline.map { $0.settled && $0.atBottom } ?? false
         newest = timeline?.entries.newestSeq
-    }
-}
-
-/// In place of the composer when only admins write in the room.
-private struct ReadOnlyFooter: View {
-    @Environment(\.theme) private var theme
-
-    var body: some View {
-        Text("Only admins can send messages")
-            .font(theme.level(.secondary))
-            .foregroundStyle(theme.palette.muted)
-            .frame(maxWidth: .infinity, minHeight: Size.touch)
-            .padding(.vertical, Space.sm)
-            .background(theme.palette.ground)
-            .overlay(alignment: .top) { Rectangle().fill(theme.palette.separator).frame(height: 1) }
-            .accessibilityIdentifier("read-only-footer")
     }
 }

@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// What an admin decides for everyone in the room: who can write, how long new messages last,
-/// and whether new members receive earlier messages. Each change shows in the conversation.
+/// and whether new members receive earlier messages. A direct chat, where both people decide,
+/// offers how long new messages last only. Each change shows in the conversation.
 struct RoomSettingsSection: View {
     @Environment(Session.self) private var session
     let room: RoomInfo
@@ -9,20 +10,24 @@ struct RoomSettingsSection: View {
 
     var body: some View {
         Section {
-            Picker("Who can send messages", selection: binding(\.adminsOnly) { SettingsEdit(adminsOnly: $0, disappearingSecs: nil, shareHistory: nil) }) {
-                Text("Everyone").tag(false)
-                Text("Only admins").tag(true)
+            if room.peer == nil {
+                Picker("Who can send messages", selection: binding(\.adminsOnly) { SettingsEdit(adminsOnly: $0, disappearingSecs: nil, shareHistory: nil) }) {
+                    Text("Everyone").tag(false)
+                    Text("Only admins").tag(true)
+                }
+                .accessibilityIdentifier("setting-admins-only")
             }
-            .accessibilityIdentifier("setting-admins-only")
             Picker("Disappearing messages", selection: binding(\.disappearingSecs) { SettingsEdit(adminsOnly: nil, disappearingSecs: $0, shareHistory: nil) }) {
                 ForEach(DisappearingTime.choices, id: \.self) { Text(DisappearingTime.label($0)).tag($0) }
             }
             .accessibilityIdentifier("setting-disappearing")
-            Toggle("New members receive earlier messages", isOn: binding(\.shareHistory) { SettingsEdit(adminsOnly: nil, disappearingSecs: nil, shareHistory: $0) })
-                .accessibilityIdentifier("setting-share-history")
+            if room.peer == nil {
+                Toggle("New members receive earlier messages", isOn: binding(\.shareHistory) { SettingsEdit(adminsOnly: nil, disappearingSecs: nil, shareHistory: $0) })
+                    .accessibilityIdentifier("setting-share-history")
+            }
             if let error { ErrorText(error) }
         } header: {
-            SectionTitle("Admin settings")
+            SectionTitle(room.peer == nil ? "Admin settings" : "Messages")
         } footer: {
             SectionFooter("Disappearing messages apply to new messages and leave every device once their time is up.")
         }

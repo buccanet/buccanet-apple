@@ -26,8 +26,9 @@ struct MemberSheet: View {
                     Section { header(member).frame(maxWidth: .infinity).listRowBackground(Color.clear) }
                     if !session.isOwnDevice(member) {
                         SafetyNumberSection(member: member, number: number) { verify(member, $0) }
-                        if live.admin { adminSection(member) }
-                        safetySection(member)
+                        // A direct chat holds the two people only: no role to give and no one to remove.
+                        if live.admin && live.peer == nil { adminSection(member) }
+                        PersonSafetySection(member: member, report: { reporting = Reporting.target(member, in: live) }, block: { blocking = $0 })
                     }
                 }
                 if let error { ErrorText(error).themedRows() }
@@ -97,22 +98,6 @@ struct MemberSheet: View {
         .themedRows()
     }
 
-    private func safetySection(_ member: MemberInfo) -> some View {
-        Section {
-            Button("Report…", role: .destructive) { reporting = Reporting.target(member, in: live) }
-                .rowButton()
-                .accessibilityIdentifier("member-sheet-report")
-            if let personId = member.personId, session.blockedPerson(of: member) == nil {
-                Button("Block…", role: .destructive) { blocking = BlockTarget(personId: personId, name: member.name) }
-                    .rowButton()
-                    .accessibilityIdentifier("member-sheet-block")
-            }
-        } footer: {
-            SectionFooter("Report sends what you choose to the relay's operator and blocks nobody. Block keeps this person's invitations away and leaves your shared rooms as they are.")
-        }
-        .themedRows()
-    }
-
     private func verify(_ member: MemberInfo, _ verified: Bool) {
         run { try await session.setVerified(member.deviceId, verified) }
     }
@@ -121,6 +106,30 @@ struct MemberSheet: View {
         Task {
             do { try await action(); error = nil } catch { self.error = ErrorWording.message(for: error) }
         }
+    }
+}
+
+/// Report and Block for one person, each asking first; Block only while the person is not blocked.
+struct PersonSafetySection: View {
+    @Environment(Session.self) private var session
+    let member: MemberInfo
+    let report: () -> Void
+    let block: (BlockTarget) -> Void
+
+    var body: some View {
+        Section {
+            Button("Report…", role: .destructive, action: report)
+                .rowButton()
+                .accessibilityIdentifier("member-sheet-report")
+            if let personId = member.personId, session.blockedPerson(of: member) == nil {
+                Button("Block…", role: .destructive) { block(BlockTarget(personId: personId, name: member.name)) }
+                    .rowButton()
+                    .accessibilityIdentifier("member-sheet-block")
+            }
+        } footer: {
+            SectionFooter("Report sends what you choose to the relay's operator and blocks nobody. Block keeps this person's invitations away and leaves your shared rooms as they are.")
+        }
+        .themedRows()
     }
 }
 

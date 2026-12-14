@@ -4,12 +4,18 @@ import SwiftUI
 enum QuoteText {
     /// The quote a reply carries, from the message it answers.
     static func quote(of message: ChatMessage) -> Quote {
-        Quote(id: message.id, authorName: message.authorName, excerpt: excerpt(of: message), available: true, deleted: message.deleted, own: message.own)
+        Quote(id: message.id, authorName: message.authorName, excerpt: excerpt(of: message), available: true, deleted: message.deleted, own: message.own, origin: nil)
     }
 
     /// Who a quote is from: "You" for the person's own message.
     static func author(_ quote: Quote) -> String {
         quote.own ? String(localized: "You") : quote.authorName
+    }
+
+    /// What heads a quote: "Replying to <author>", with the room it came from for a private reply.
+    static func heading(_ quote: Quote) -> String {
+        guard let origin = quote.origin else { return String(localized: "Replying to \(author(quote))") }
+        return String(localized: "Replying to \(author(quote)) · \(origin.roomTitle ?? String(localized: "a room"))")
     }
 
     /// What a reply card says of its quote: its excerpt, or why it can no longer show.
@@ -41,7 +47,9 @@ struct QuoteInBubble: View {
             HStack(spacing: Space.sm) {
                 Rectangle().fill(theme.palette.tint).frame(width: 3)
                 VStack(alignment: .leading, spacing: Space.xs / 2) {
-                    Text(verbatim: QuoteText.author(quote)).font(theme.level(.small, .semibold)).foregroundStyle(theme.terminal ? theme.palette.tint : ink)
+                    Text(verbatim: quote.origin == nil ? QuoteText.author(quote) : QuoteText.heading(quote))
+                        .font(theme.level(.small, .semibold))
+                        .foregroundStyle(theme.terminal ? theme.palette.tint : ink)
                     Text(quote.deleted ? AttributedString(String(localized: "This message was deleted")) : MessageFormatting.excerpt(quote.excerpt))
                         .font(theme.level(.secondary))
                         .italic(quote.deleted)
@@ -58,7 +66,9 @@ struct QuoteInBubble: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(String(localized: "Reply to \(QuoteText.author(quote)): \(quote.excerpt)"))
+        .accessibilityLabel(quote.origin == nil
+            ? String(localized: "Reply to \(QuoteText.author(quote)): \(quote.excerpt)")
+            : "\(QuoteText.heading(quote)): \(quote.excerpt)")
         .accessibilityHint(quote.available && !quote.deleted ? String(localized: "Shows the message") : "")
         .accessibilityIdentifier("quote")
     }

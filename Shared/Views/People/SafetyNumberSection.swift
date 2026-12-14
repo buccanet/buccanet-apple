@@ -39,7 +39,7 @@ struct SafetyNumberSection: View {
         } header: {
             SectionTitle("Safety number")
         } footer: {
-            SectionFooter("Compare these numbers with \(member.name)'s screen, side by side or on a call. When they match, nobody stands between your devices. Messages in this room are end to end encrypted; links you open and the relay's address book are not part of it.")
+            SectionFooter("Compare these numbers with \(member.name)'s screen, side by side or on a call. When they match, nobody stands between your devices. Your messages with them are end to end encrypted; links you open and the relay's address book are not part of it.")
         }
         .themedRows()
         #if os(iOS)

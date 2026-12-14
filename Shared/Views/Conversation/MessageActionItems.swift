@@ -25,7 +25,7 @@ struct MessageActionItem: Identifiable {
     }
 }
 
-/// The actions a message offers, in the order every platform shows them: Reply, Copy, Forward,
+/// The actions a message offers, in the order every platform shows them: Reply, Reply privately, Copy, Forward,
 /// Star, Pin, Edit, Info, Select, Delete, then Report for someone else's. Each appears only when
 /// the core allows it now, as `message_actions` says.
 @MainActor
@@ -36,12 +36,17 @@ enum MessageActionItems {
     ) -> [MessageActionItem] {
         let allowed = allowed ?? MessageActions(
             reply: false, copy: !message.deleted, react: false, forward: false, forwardNeedsDownload: false,
-            edit: false, deleteForEveryone: false, pin: false
+            edit: false, deleteForEveryone: false, pin: false, replyPrivately: false
         )
         let close = { controller.focused = nil }
         var items: [MessageActionItem] = []
         if allowed.reply {
             items.append(MessageActionItem(id: "reply", title: String(localized: "Reply"), symbol: "arrowshape.turn.up.left") { controller.answer(message) })
+        }
+        if allowed.replyPrivately {
+            items.append(MessageActionItem(id: "reply-privately", title: String(localized: "Reply privately"), symbol: "person.bubble") {
+                controller.replyPrivately(message)
+            })
         }
         if allowed.copy {
             items.append(MessageActionItem(id: "copy", title: String(localized: "Copy"), symbol: "doc.on.doc") { close(); controller.copy([message]) })

@@ -16,7 +16,10 @@ struct SpokenMessage: ViewModifier {
             content
                 .accessibilityElement(children: MessageSpeech.keepsParts(message) ? .contain : .ignore)
                 .accessibilityLabel(MessageSpeech.label(message))
-                .accessibilityAction(named: "Reply") { controller.answer(message) }
+                .accessibilityActions {
+                    if controller.mayWrite { Button("Reply") { controller.answer(message) } }
+                    if allowed?.replyPrivately == true { Button("Reply privately") { controller.replyPrivately(message) } }
+                }
                 .accessibilityAction(named: "React") { controller.open(message, at: frame()) }
                 .accessibilityAction(named: "Copy") { controller.copy([message]) }
                 .accessibilityAction(named: "Forward") { controller.forward([message], waiting: allowed?.forwardNeedsDownload == true ? [message] : []) }
@@ -45,7 +48,7 @@ enum MessageSpeech {
     static func label(_ message: ChatMessage) -> String {
         var parts = [message.own ? String(localized: "You") : message.authorName]
         parts.append(MessageTime.clock(message.at, twentyFour: false))
-        if let quote = message.replyTo { parts.append(String(localized: "Replying to \(QuoteText.author(quote))")) }
+        if let quote = message.replyTo { parts.append(QuoteText.heading(quote)) }
         if message.deleted {
             parts.append(String(localized: "This message was deleted"))
         } else {

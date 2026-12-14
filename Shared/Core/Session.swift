@@ -31,6 +31,9 @@ final class Session {
     var activity: [String: [Activity]] = [:]
     /// The lists the person sorts rooms into, on every device of the person.
     var lists: [ChatList] = []
+    /// Texts a room took with it when the person left it or was removed, until the person copies
+    /// or dismisses them.
+    var lostTexts: LostTexts?
     /// How direct chats and groups notify unless a room has its own level, once read.
     var notificationDefaults: NotificationDefaults?
     /// A message to show once its room opens, from a quote, a star, a search or a notification.
@@ -172,6 +175,7 @@ final class Session {
         invitations = []
         lists = []
         notificationDefaults = nil
+        lostTexts = nil
         jumpTarget = nil
         refusedEdit = nil
         selectedRoom = nil
@@ -305,7 +309,15 @@ final class Session {
             // A photo change arrives as a room update, from a member or from another of my devices.
             await refreshRooms()
             await refreshMyPhoto()
-        case .joinedRoom, .leftRoom:
+        case .joinedRoom:
+            await refreshRooms()
+        case let .leftRoom(roomId, title, unsent):
+            // Texts still queued there, and the draft, would otherwise go without a word. A direct
+            // chat has no title: it is named after the other person, as the list named it.
+            if !unsent.isEmpty {
+                let name = title ?? rooms.first { $0.roomId == roomId }?.name ?? String(localized: "a room")
+                lostTexts = LostTexts(room: name, texts: unsent)
+            }
             await refreshRooms()
         case let .historyImported(roomId, count, sharedBy):
             await reloadTimeline(roomId)

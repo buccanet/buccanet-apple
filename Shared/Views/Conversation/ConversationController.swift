@@ -18,6 +18,9 @@ final class ConversationController {
     /// The message the next send answers, shown as a quote card above the composer.
     /// The message the next send answers; kept with the draft, so it comes back with it.
     var replyTo: Quote?
+    /// Whether the person may write here; a member of a room where only admins write answers
+    /// privately, so a swipe opens no reply bar.
+    var mayWrite: Bool
     /// The message the composer edits; the draft waits in `keptDraft` meanwhile.
     private(set) var editing: ChatMessage?
     @ObservationIgnored private var keptDraft = ""
@@ -52,6 +55,7 @@ final class ConversationController {
         roomId = room.roomId
         draft = room.draft ?? ""
         replyTo = room.draftReply
+        mayWrite = room.mayWrite
     }
 
     // MARK: Draft and sending
@@ -180,11 +184,15 @@ final class ConversationController {
 
     // MARK: Actions
 
-    /// Moves to the message a quote answers; a quote whose message this device no longer holds,
-    /// or which was deleted, says so and leaves the list where it is.
+    /// Moves to the message a quote answers, in the room it came from for a private reply; a quote
+    /// whose message this device no longer holds, or which was deleted, says so and stays put.
     func jump(to quote: Quote) {
         guard quote.available, !quote.deleted else {
             session?.notice = quote.deleted ? String(localized: "This message was deleted.") : String(localized: "This message is no longer on this device.")
+            return
+        }
+        if let origin = quote.origin {
+            session?.show(roomId: origin.roomId, messageId: quote.id)
             return
         }
         Task {
@@ -222,6 +230,12 @@ final class ConversationController {
         focused = nil
         replyTo = QuoteText.quote(of: message)
         keepReply()
+    }
+
+    /// Opens the direct chat with the message's author, its draft answering the message.
+    func replyPrivately(_ message: ChatMessage) {
+        focused = nil
+        Task { await session?.openPrivateReply(message) }
     }
 
     /// The reply bar closed: the draft no longer answers anything.
@@ -356,11 +370,11 @@ struct UndoDeletion: Equatable {
 enum ConversationQuestion: Identifiable {
     case pin(ChatMessage)
     case delete([ChatMessage], everyone: Bool)
-    case leave(String)
+    case leave(RoomInfo)
 
     var id: String {
         switch self {
-        case let .leave(roomId): "leave:\(roomId)"
+        case let .leave(room): "leave:\(room.roomId)"
         case let .pin(message): "pin:\(message.id)"
         case let .delete(messages, _): "delete:" + messages.map(\.id).joined(separator: ",")
         }

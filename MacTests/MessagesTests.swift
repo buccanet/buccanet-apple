@@ -130,7 +130,7 @@ final class MessagesTests: XCTestCase {
         var party = ChatMessage.fixture(1, text: "🎉🎉")
         party.largeEmoji = 2
         XCTAssertTrue(party.largeEmojiAlone)
-        party.replyTo = Quote(id: "m0", authorName: "Eve", excerpt: "hi", available: true, deleted: false, own: false)
+        party.replyTo = Quote(id: "m0", authorName: "Eve", excerpt: "hi", available: true, deleted: false, own: false, origin: nil)
         XCTAssertFalse(party.largeEmojiAlone, "a reply keeps its bubble")
         XCTAssertEqual(BubbleWidth.most(in: 500), 400, "a bubble grows to 80 percent of the conversation")
         XCTAssertNotEqual(Palette.everydayLight.authorInk("alice-phone"), Palette.everydayLight.authorInk("bob-laptop"))
@@ -143,7 +143,7 @@ final class MessagesTests: XCTestCase {
         XCTAssertTrue(spoken.hasPrefix("Eve Adams, "), spoken)
         XCTAssertTrue(spoken.contains("Lunch at noon") && spoken.contains("👍 2"), spoken)
         XCTAssertEqual(MessageSpeech.aboutAuthor(message), "About Eve Adams", "someone else's card opens from the message")
-        message.replyTo = Quote(id: "m0", authorName: "Ilan", excerpt: "Lunch?", available: true, deleted: false, own: true)
+        message.replyTo = Quote(id: "m0", authorName: "Ilan", excerpt: "Lunch?", available: true, deleted: false, own: true, origin: nil)
         XCTAssertTrue(MessageSpeech.label(message).contains("Replying to You"), "a reply says whom it answers")
         message.own = true
         XCTAssertNil(MessageSpeech.aboutAuthor(message))
@@ -190,15 +190,22 @@ final class MessagesTests: XCTestCase {
     @MainActor
     func testAReplyComesBackWithItsDraftAndSaysWhenItsMessageIsGone() {
         var room = RoomInfo.fixture(draft: "See you there")
-        room.draftReply = Quote(id: "m7", authorName: "Eve Adams", excerpt: "Lunch at noon", available: true, deleted: false, own: false)
+        room.draftReply = Quote(id: "m7", authorName: "Eve Adams", excerpt: "Lunch at noon", available: true, deleted: false, own: false, origin: nil)
         let controller = ConversationController(room: room)
         XCTAssertEqual(controller.draft, "See you there")
         XCTAssertEqual(controller.replyTo?.id, "m7", "the reply bar did not come back with the draft")
-        XCTAssertEqual(QuoteText.card(Quote(id: "m7", authorName: "Eve", excerpt: "Lunch", available: true, deleted: true, own: false)), "This message was deleted")
-        XCTAssertEqual(QuoteText.card(Quote(id: "m7", authorName: "Eve", excerpt: "Lunch", available: false, deleted: false, own: false)), "This message is no longer on this device")
+        XCTAssertEqual(QuoteText.card(Quote(id: "m7", authorName: "Eve", excerpt: "Lunch", available: true, deleted: true, own: false, origin: nil)), "This message was deleted")
+        XCTAssertEqual(QuoteText.card(Quote(id: "m7", authorName: "Eve", excerpt: "Lunch", available: false, deleted: false, own: false, origin: nil)), "This message is no longer on this device")
         XCTAssertEqual(QuoteText.quote(of: .fixture(7, text: "Lunch at noon")).excerpt, "Lunch at noon")
         XCTAssertEqual(QuoteText.author(QuoteText.quote(of: .fixture(8, text: "Mine", own: true))), "You", "a reply to one's own message reads You")
         XCTAssertFalse(ReplyBar.sendAnswered(old: nil, new: 0), "the room's messages loading keeps a restored reply")
         XCTAssertTrue(ReplyBar.sendAnswered(old: 0, new: 1), "a send answers the quote")
+    }
+
+    func testAPrivateReplyNamesTheRoomItsMessageCameFrom() {
+        let origin = QuoteOrigin(roomId: "r1", roomTitle: "Board")
+        let quote = Quote(id: "m7", authorName: "Eve", excerpt: "Agenda", available: true, deleted: false, own: false, origin: origin)
+        XCTAssertEqual(QuoteText.heading(quote), "Replying to Eve · Board")
+        XCTAssertEqual(QuoteText.heading(Quote(id: "m7", authorName: "Eve", excerpt: "Agenda", available: true, deleted: false, own: false, origin: nil)), "Replying to Eve")
     }
 }

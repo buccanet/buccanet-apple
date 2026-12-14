@@ -2,7 +2,8 @@ import SwiftUI
 
 /// A room's details: its photo, title and description, the people waiting to join, the members
 /// with what each is doing, what the room shared, its starred messages, how it notifies, the
-/// admins' settings, and Leave. Ordinary members see no admin control.
+/// admins' settings, and Leave. Ordinary members see no admin control. A direct chat shows the
+/// other person's contact info instead, with Delete chat.
 struct RoomDetailsView: View {
     @Environment(Session.self) private var session
     @Environment(\.dismiss) private var dismiss
@@ -21,32 +22,44 @@ struct RoomDetailsView: View {
     var body: some View {
         NavigationStack {
             GroupedList {
-                RoomHeaderSection(room: live)
-                waiting
-                members
-                RoomContentSection(room: live) { dismiss() }
-                if !live.devices { RoomNotificationsSection(roomId: live.roomId) }
-                if live.admin && live.peer == nil {
-                    RoomSettingsSection(room: live)
-                    InviteLinksSection(room: live)
+                if live.peer != nil {
+                    ContactInfoSections(
+                        room: live, close: { dismiss() },
+                        report: { reporting = Reporting.target($0, in: live) }, block: { blocking = $0 }
+                    )
+                } else {
+                    roomSections
                 }
                 leave
             }
             .themedList()
-            .themedTitle("Room details")
+            .themedTitle(ChatWording.details(live))
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .blockConfirmation($blocking, block: block)
             .sheet(item: $reporting) { ReportSheet(target: $0).themed() }
             .sheet(item: $opened) { MemberSheet(room: live, deviceId: $0.deviceId).themed() }
-            .confirmationDialog("Leave this room?", isPresented: $leaving, titleVisibility: .visible) {
-                Button("Leave", role: .destructive, action: leaveRoom).accessibilityIdentifier("confirm-leave")
+            .confirmationDialog(ChatWording.leaveQuestion(live), isPresented: $leaving, titleVisibility: .visible) {
+                Button(ChatWording.leaveConfirm(live), role: .destructive, action: leaveRoom).accessibilityIdentifier("confirm-leave")
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("You stop receiving its messages and can no longer write in it. This device deletes the room's keys, and the room leaves your list. Others keep what was said.")
+                Text(ChatWording.leaveExplained(live))
             }
         }
         .noticeBar()
         .macSheet(width: 480, height: 640)
+    }
+
+    @ViewBuilder
+    private var roomSections: some View {
+        RoomHeaderSection(room: live)
+        waiting
+        members
+        RoomContentSection(room: live) { dismiss() }
+        if !live.devices { RoomNotificationsSection(roomId: live.roomId) }
+        if live.admin {
+            RoomSettingsSection(room: live)
+            InviteLinksSection(room: live)
+        }
     }
 
     @ViewBuilder
@@ -82,7 +95,7 @@ struct RoomDetailsView: View {
 
     private var leave: some View {
         Section {
-            Button("Leave room", role: .destructive) { leaving = true }
+            Button(ChatWording.leave(live), role: .destructive) { leaving = true }
                 .rowButton()
                 .accessibilityIdentifier("leave-room")
         }

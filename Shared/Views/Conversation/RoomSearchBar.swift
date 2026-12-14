@@ -21,7 +21,7 @@ struct RoomSearchBar: View {
     var body: some View {
         HStack(spacing: Space.sm) {
             Image(systemName: "magnifyingglass").foregroundStyle(theme.palette.muted)
-            TextField("Search in this room", text: $query)
+            TextField(ChatWording.search(room), text: $query)
                 .textFieldStyle(.plain)
                 .focused($focused)
                 .onSubmit { step(-1) }

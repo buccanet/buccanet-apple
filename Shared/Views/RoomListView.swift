@@ -62,9 +62,9 @@ struct RoomListView: View {
         #endif
         .task(id: SearchRequest(query: query, scope: scope)) { await search() }
         #if os(iOS)
-        .safeAreaInset(edge: .top, spacing: 0) { VStack(spacing: 0) { ConnectionLine(); MiniPlayerBar() } }
+        .safeAreaInset(edge: .top, spacing: 0) { VStack(spacing: 0) { ConnectionLine(); LostTextsBanner(); MiniPlayerBar() } }
         #else
-        .safeAreaInset(edge: .top, spacing: 0) { MiniPlayerBar() }
+        .safeAreaInset(edge: .top, spacing: 0) { VStack(spacing: 0) { LostTextsBanner(); MiniPlayerBar() } }
         #endif
         .animation(Motion.context, value: session.rooms.map(\.roomId))
         .animation(Motion.context, value: filter)

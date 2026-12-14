@@ -99,20 +99,8 @@ struct RoomMenu: View {
 
     private var lock: some View {
         Button(room.locked ? "Remove lock" : "Lock", systemImage: room.locked ? "lock.open" : "lock") {
-            Task { await toggleLock() }
+            Task { await RoomLocks.toggle(room, in: session) }
         }
         .accessibilityIdentifier("room-lock")
-    }
-
-    /// Locking needs a device that can check the person; taking the lock off asks for that check.
-    private func toggleLock() async {
-        if room.locked {
-            guard await RoomLocks.check(String(localized: "Remove the lock of this room")) == .opened else { return }
-            await session.setLocked(room, false)
-        } else if RoomLocks.available {
-            await session.setLocked(room, true)
-        } else {
-            session.notice = String(localized: "Set a passcode on this device to lock rooms.")
-        }
     }
 }

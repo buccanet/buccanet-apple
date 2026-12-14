@@ -52,7 +52,7 @@ struct ProfileView: View {
                 .accessibilityIdentifier("choose-photo")
             if session.myPhoto != nil { removePhoto }
         } footer: {
-            SectionFooter("Everyone in your rooms and your contacts sees this photo. Your other devices use it too.")
+            SectionFooter("Privacy below sets who receives this photo. Your other devices use it too.")
         }
         .themedRows()
     }

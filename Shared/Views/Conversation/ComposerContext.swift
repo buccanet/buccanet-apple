@@ -22,7 +22,7 @@ struct ComposerContext: View {
                 ContextCard(symbol: "pencil", title: String(localized: "Editing message"), excerpt: editing.text, close: controller.cancelEditing)
                     .accessibilityIdentifier("editing-banner")
             } else if let quote = controller.replyTo {
-                ContextCard(symbol: "arrowshape.turn.up.left", title: String(localized: "Replying to \(QuoteText.author(quote))"), excerpt: QuoteText.card(quote)) {
+                ContextCard(symbol: "arrowshape.turn.up.left", title: QuoteText.heading(quote), excerpt: QuoteText.card(quote)) {
                     controller.dropReply()
                 }
                 .accessibilityIdentifier("reply-card")

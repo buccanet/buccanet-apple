@@ -27,6 +27,19 @@ final class RoomLocks {
         return outcome
     }
 
+    /// Locks a room, or takes its lock off after the system checks the person. Locking needs a
+    /// device that can check the person.
+    static func toggle(_ room: RoomInfo, in session: Session) async {
+        if room.locked {
+            guard await check(ChatWording.removeLock(room)) == .opened else { return }
+            await session.setLocked(room, false)
+        } else if available {
+            await session.setLocked(room, true)
+        } else {
+            session.notice = String(localized: "Set a passcode on this device to lock rooms.")
+        }
+    }
+
     /// Asks the system to check the person before a lock is taken off.
     static func check(_ reason: String) async -> Outcome {
         let context = LAContext()

@@ -24,7 +24,7 @@ struct MessageList: View {
     var body: some View {
         let rows = ConversationModel.rows(timeline.messages, unreadFrom: timeline.unreadFrom)
         if rows.isEmpty {
-            EmptyConversation()
+            EmptyConversation(direct: room.peer != nil)
         } else {
             ScrollViewReader { proxy in
                 ScrollView {
@@ -239,13 +239,15 @@ private struct UnreadSeparator: View {
     }
 }
 
+/// A room with no message yet; a room also says where its invite link is, a direct chat has none.
 private struct EmptyConversation: View {
     @Environment(\.theme) private var theme
+    let direct: Bool
 
     var body: some View {
         VStack(spacing: Space.sm) {
             Text("No messages yet").font(theme.level(.heading)).foregroundStyle(theme.palette.ink)
-            Text("Write the first one below. More, at the top, makes an invite link for people and agents.")
+            Text(direct ? "Write the first one below." : "Write the first one below. More, at the top, makes an invite link for people and agents.")
                 .font(theme.level(.secondary))
                 .foregroundStyle(theme.palette.muted)
         }

@@ -22,7 +22,7 @@ extension RoomInfo {
     ) -> RoomInfo {
         RoomInfo(
             roomId: "r", title: "Crew", policy: defaultRoomPolicy(), members: members, admin: true, lastSeq: 9,
-            rules: nil, rulesVersion: 0, readSeq: 0, unread: 0, peer: peer, devices: false, notifications: .every, notificationsChosen: false, stranger: false, peerName: nil,
+            rules: nil, rulesVersion: 0, readSeq: 0, unread: 0, peer: peer, devices: false, notifications: .every, notificationsChosen: false, stranger: false, peerName: nil, peerLeft: false,
             lastActivityMs: 0, lastMessage: last, draft: draft, draftReply: nil, pinned: [], pinnedAtMs: nil, archived: false,
             markedUnread: false, locked: false, lists: [], description: nil, photo: nil, adminsOnly: false,
             disappearingSecs: 0, shareHistory: true, mayWrite: true, unreadMentions: 0, firstUnreadMention: nil

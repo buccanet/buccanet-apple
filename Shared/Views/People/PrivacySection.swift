@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// What this device tells the rooms: that the person types, how far it read, and whether it is
-/// around, each reciprocal so a person who keeps its read positions sees no one else's ticks turn
-/// blue, and whether this device opens the links the person writes to preview them.
+/// What this device tells the rooms: that the person types and how far it read, each reciprocal
+/// so a person who keeps its read positions sees no one else's ticks turn blue; who sees that it
+/// is online and its photo; and whether this device opens the links the person writes to preview
+/// them.
 struct PrivacySection: View {
     @Environment(Session.self) private var session
     @State private var privacy: Privacy?
@@ -13,7 +14,6 @@ struct PrivacySection: View {
             if let privacy {
                 toggle("Read receipts", \.shareRead, privacy, identifier: "privacy-read")
                 toggle("Typing", \.shareTyping, privacy, identifier: "privacy-typing")
-                toggle("Online status", \.sharePresence, privacy, identifier: "privacy-presence")
             }
             Toggle("Link previews", isOn: $linkPreviews).accessibilityIdentifier("privacy-link-previews")
         } header: {
@@ -23,6 +23,41 @@ struct PrivacySection: View {
         }
         .themedRows()
         .task { privacy = await session.privacy() }
+        if let privacy {
+            audience("Online status", \.presence, privacy, identifier: "privacy-presence",
+                     footer: "Who sees that you are online. My contacts means the rooms where everyone is your contact.")
+            audience("Profile photo", \.photo, privacy, identifier: "privacy-photo",
+                     footer: "Who receives your photo. With Nobody, others see your initials and drop the copy they had.")
+        }
+    }
+
+    /// Who sees a part of the person: everyone in its rooms, its contacts, or nobody.
+    private func audience(
+        _ title: LocalizedStringResource, _ key: WritableKeyPath<Privacy, Audience>, _ current: Privacy,
+        identifier: String, footer: LocalizedStringResource
+    ) -> some View {
+        Section {
+            Picker(String(localized: title), selection: Binding(
+                get: { current[keyPath: key] },
+                set: { chosen in
+                    var next = current
+                    next[keyPath: key] = chosen
+                    privacy = next
+                    Task { await session.setPrivacy(next) }
+                }
+            )) {
+                Text("Everyone").tag(Audience.everyone)
+                Text("My contacts").tag(Audience.contacts)
+                Text("Nobody").tag(Audience.nobody)
+            }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier(identifier)
+        } header: {
+            SectionTitle(title)
+        } footer: {
+            SectionFooter(footer)
+        }
+        .themedRows()
     }
 
     private func toggle(

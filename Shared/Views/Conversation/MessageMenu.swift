@@ -52,7 +52,7 @@ struct MessageMenu: ViewModifier {
             content
                 .environment(\.bubbleFrame, box)
                 .allowsHitTesting(!selecting)
-                .modifier(SwipeToReply(enabled: !selecting && message.seq > 0 && !message.deleted) { controller.answer(message) })
+                .modifier(SwipeToReply(enabled: controller.mayWrite && !selecting && message.seq > 0 && !message.deleted) { controller.answer(message) })
         }
         .contentShape(Rectangle())
         .background(

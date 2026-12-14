@@ -79,6 +79,17 @@ extension Session {
         selectedRoom = room.roomId
     }
 
+    /// Opens the direct chat with a message's author, the core putting the message in its draft
+    /// as the quote the next send answers.
+    func openPrivateReply(_ message: ChatMessage) async {
+        var opened: String?
+        guard await perform({ client in
+            opened = try await client.openPrivateReply(roomId: message.roomId, messageId: message.id).roomId
+        }), let opened else { return }
+        await refreshRooms()
+        selectedRoom = opened
+    }
+
     /// Invites contacts into a room; each invitation waits in the person's sealed mailbox.
     func inviteContacts(_ personIds: [String], to roomId: String) async throws {
         guard let client else { return }

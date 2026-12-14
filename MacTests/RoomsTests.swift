@@ -134,4 +134,21 @@ final class RoomsTests: XCTestCase {
         room.notifications = .off
         XCTAssertEqual(RoomNotificationWording.followed(room, defaults: defaults), .every, "a chosen level reads its category's default for Use default")
     }
+
+    func testTextsARoomTookWithItAreCounted() {
+        let lost = LostTexts(room: "Board", texts: ["See you", "Bring the slides"])
+        XCTAssertEqual(lost.sentence, "You're no longer in Board. 2 messages weren't sent.")
+        XCTAssertEqual(LostTexts(room: "Board", texts: ["See you"]).sentence, "You're no longer in Board. 1 message wasn't sent.")
+        XCTAssertEqual(lost.copied, "See you\n\nBring the slides")
+    }
+
+    func testADirectChatKeepsTheNameOfAPersonWhoLeft() {
+        var room = RoomInfo.fixture(peer: "p-bob")
+        room.title = nil
+        room.peerName = "Bob Martin"
+        room.peerLeft = true
+        XCTAssertEqual(room.name, "Bob Martin")
+        XCTAssertEqual(ChatWording.leave(room), "Delete chat")
+        XCTAssertEqual(ChatWording.leave(.fixture()), "Leave room")
+    }
 }
