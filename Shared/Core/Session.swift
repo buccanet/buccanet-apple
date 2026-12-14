@@ -72,6 +72,8 @@ final class Session {
     @ObservationIgnored var alerts: Alerts?
     /// The read of the rooms the current burst of events shares.
     @ObservationIgnored private var roomsRead: Task<Void, Never>?
+    /// Set when the rooms are asked for again while a read is under way.
+    @ObservationIgnored private var roomsAgain = false
     /// The conversations on screen, by room, which the core's events keep current.
     @ObservationIgnored var timelines: [String: Timeline] = [:]
 
@@ -224,15 +226,23 @@ final class Session {
     }
 
     /// Reads the rooms again. A burst of events asks many times at once; the asks of one run loop
-    /// turn share one read, so the list updates once for the whole burst.
+    /// turn share one read, so the list updates once for the whole burst. An ask that comes while
+    /// a read is under way gets a read of its own after it, so a change the core made meanwhile
+    /// is never missed.
     func refreshRooms() async {
-        if let pending = roomsRead { return await pending.value }
+        if let pending = roomsRead {
+            roomsAgain = true
+            return await pending.value
+        }
         let read = Task { @MainActor in
-            await Task.yield()
+            repeat {
+                roomsAgain = false
+                await Task.yield()
+                guard let client else { break }
+                // The person's devices room links its devices; it holds no conversation.
+                rooms = await client.rooms().filter { !$0.devices }
+            } while roomsAgain
             roomsRead = nil
-            guard let client else { return }
-            // The person's devices room links its devices; it holds no conversation.
-            rooms = await client.rooms().filter { !$0.devices }
         }
         roomsRead = read
         await read.value
