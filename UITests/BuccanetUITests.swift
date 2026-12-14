@@ -107,11 +107,8 @@ extension XCUIApplication {
     func type(_ text: String, into field: XCUIElement) {
         tap(field)
         #if os(macOS)
-        // A field that just appeared may take the keyboard a moment after the click.
-        for _ in 0..<3 where (field.value(forKey: "hasKeyboardFocus") as? Bool) != true {
-            sleep(1)
-            tap(field)
-        }
+        // A field that just appeared takes the keyboard a moment after the click.
+        usleep(500_000)
         field.typeKey("a", modifierFlags: .command)
         #else
         XCTAssertTrue(keyboards.firstMatch.waitForExistence(timeout: 5))

@@ -143,6 +143,8 @@ final class MessagesTests: XCTestCase {
         XCTAssertTrue(spoken.hasPrefix("Eve Adams, "), spoken)
         XCTAssertTrue(spoken.contains("Lunch at noon") && spoken.contains("👍 2"), spoken)
         XCTAssertEqual(MessageSpeech.aboutAuthor(message), "About Eve Adams", "someone else's card opens from the message")
+        message.replyTo = Quote(id: "m0", authorName: "Ilan", excerpt: "Lunch?", available: true, deleted: false, own: true)
+        XCTAssertTrue(MessageSpeech.label(message).contains("Replying to You"), "a reply says whom it answers")
         message.own = true
         XCTAssertNil(MessageSpeech.aboutAuthor(message))
     }

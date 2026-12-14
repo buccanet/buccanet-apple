@@ -130,7 +130,8 @@ private struct RoomPreviewSection: View {
                         .accessibilityIdentifier("preview-members")
                 }
             }
-            .accessibilityElement(children: .combine)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(JoinWording.name(preview)), \(JoinWording.members(preview.memberCount))")
             .accessibilityIdentifier("join-preview")
         } footer: {
             SectionFooter(JoinWording.admission(preview))
