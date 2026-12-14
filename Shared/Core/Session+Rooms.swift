@@ -122,6 +122,7 @@ extension Session {
         try await client?.leaveRoom(roomId: roomId)
         if selectedRoom == roomId { selectedRoom = nil }
         await refreshRooms()
+        await refreshPending()
     }
 
     func setAdmin(_ member: MemberInfo, in roomId: String, _ admin: Bool) async throws {

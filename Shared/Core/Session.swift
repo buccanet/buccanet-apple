@@ -22,6 +22,9 @@ final class Session {
     /// The rooms, most recently active first as the core orders them.
     var rooms: [RoomInfo] = []
     var pending: [PendingJoin] = []
+    /// The join requests this device sent that still wait for an admin, kept by the core across
+    /// restarts; each leaves when its room arrives or the request is turned down.
+    var waitingJoins: [JoinPending] = []
     /// The person's contacts, the persons it blocked, its devices, and the invitations waiting for an answer.
     var contacts: [Contact] = []
     var blocked: [Contact] = []
@@ -168,6 +171,7 @@ final class Session {
         timelines = [:]
         live = false
         pending = []
+        waitingJoins = []
         activity = [:]
         contacts = []
         blocked = []
@@ -215,9 +219,23 @@ final class Session {
         guard let client else { return }
         await refreshRooms()
         // The devices room stays out of the list, and a device waiting there shows in Devices.
+        await refreshPending()
+        await refreshWaitingJoins()
+        await refreshPeople()
+    }
+
+    /// Reads from the core the join requests this device still waits on.
+    func refreshWaitingJoins() async {
+        guard let client else { return }
+        waitingJoins = await client.waitingJoins()
+    }
+
+    /// Reads the waiting join requests of every room this device administers from the core. A
+    /// room the person left takes its requests with it, so the list rebuilds them after a leave.
+    func refreshPending() async {
+        guard let client else { return }
         let adminRooms = await client.rooms().filter(\.admin).map(\.roomId)
         pending = await Self.requests(client, adminRooms)
-        await refreshPeople()
     }
 
     private nonisolated static func requests(_ client: BuccanetClient, _ roomIds: [String]) async -> [PendingJoin] {
@@ -266,7 +284,7 @@ final class Session {
     func join(link: String) async throws {
         guard let client else { return }
         _ = try await client.join(link: link)
-        notice = String(localized: "Join requested. The room appears once an admin lets you in.")
+        await refreshWaitingJoins()
     }
 
     func decide(_ request: PendingJoin, approve: Bool) async throws {
@@ -311,6 +329,7 @@ final class Session {
             await refreshMyPhoto()
         case .joinedRoom:
             await refreshRooms()
+            await refreshWaitingJoins()
         case let .leftRoom(roomId, title, unsent):
             // Texts still queued there, and the draft, would otherwise go without a word. A direct
             // chat has no title: it is named after the other person, as the list named it.
@@ -319,11 +338,14 @@ final class Session {
                 lostTexts = LostTexts(room: name, texts: unsent)
             }
             await refreshRooms()
+            await refreshPending()
         case let .historyImported(roomId, count, sharedBy):
             await reloadTimeline(roomId)
             notice = String(localized: "\(sharedBy) shared \(count) earlier messages.")
         case .joinRejected:
-            notice = String(localized: "Your request to join was declined.")
+            // An admin turned the request down, or closed the room while it waited.
+            notice = String(localized: "Your request to join was turned down. Ask a member for a new invite if you still want to join.")
+            await refreshWaitingJoins()
         case let .joinClosed(_, requestId):
             closeJoin(requestId)
         case let .connection(isLive):

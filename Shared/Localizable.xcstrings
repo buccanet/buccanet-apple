@@ -1574,6 +1574,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Asked to join" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demandes envoyées"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "At most one an hour" : {
       "localizations" : {
         "fr" : {
@@ -3465,7 +3476,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Jump to a message that mentions you" : {
       "localizations" : {
@@ -7814,6 +7825,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Waiting for an admin to let you in" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente qu’un admin vous laisse entrer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Waiting for you" : {
       "localizations" : {
         "fr" : {
@@ -8155,6 +8177,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "You're the only member. Leaving deletes this room." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous êtes le seul membre. Quitter supprime ce salon."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "You:" : {
       "localizations" : {
         "fr" : {
@@ -8403,6 +8436,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Votre demande d’entrée a été refusée."
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "Your request to join was turned down. Ask a member for a new invite if you still want to join." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre demande pour rejoindre a été refusée. Demandez une nouvelle invitation à un membre si vous voulez toujours rejoindre."
           }
         }
       },

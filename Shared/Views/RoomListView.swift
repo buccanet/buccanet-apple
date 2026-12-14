@@ -177,7 +177,7 @@ struct RoomListView: View {
     }
 
     private var isEmpty: Bool {
-        session.rooms.isEmpty && session.invitations.isEmpty && session.pending.isEmpty
+        session.rooms.isEmpty && session.invitations.isEmpty && session.pending.isEmpty && session.waitingJoins.isEmpty
     }
 
     @ToolbarContentBuilder

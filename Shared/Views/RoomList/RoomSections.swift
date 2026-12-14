@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The main list: devices and people waiting, invitations, the Archived entry, the filter chips,
+/// The main list: devices and people waiting, the rooms this device asked to join, invitations, the Archived entry, the filter chips,
 /// then the rooms the chosen filter keeps, pinned ones first as the core orders them.
 struct RoomSections: View {
     @Environment(Session.self) private var session
@@ -26,6 +26,7 @@ struct RoomSections: View {
             }
             .themedRows()
         }
+        WaitingJoinsSection()
         InvitationsSection()
         Section {
             if !session.rooms.isEmpty {

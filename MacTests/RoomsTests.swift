@@ -178,4 +178,11 @@ final class RoomsTests: XCTestCase {
         XCTAssertTrue(InvitationWording.gone(BuccanetError.Failed(reason: "gone", code: "not_found")))
         XCTAssertFalse(InvitationWording.gone(BuccanetError.Failed(reason: "slow", code: "network")))
     }
+
+    func testLeavingARoomWhereThePersonIsAloneSaysItDeletesTheRoom() {
+        let me = MemberInfo.fixture("d-me", name: "Sam", personId: "p-sam")
+        let eve = MemberInfo.fixture("d-eve", name: "Eve", personId: "p-eve")
+        XCTAssertEqual(ChatWording.leaveExplained(.fixture(members: [me])), "You're the only member. Leaving deletes this room.")
+        XCTAssertNotEqual(ChatWording.leaveExplained(.fixture(members: [me, eve])), "You're the only member. Leaving deletes this room.")
+    }
 }

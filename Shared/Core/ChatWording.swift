@@ -33,9 +33,16 @@ enum ChatWording {
 
     static func leaveExplained(_ room: RoomInfo) -> String {
         guard room.peer != nil else {
+            if alone(in: room) { return String(localized: "You're the only member. Leaving deletes this room.") }
             return String(localized: "You stop receiving its messages and can no longer write in it. This device deletes the room's keys, and the room leaves your list. Others keep what was said.")
         }
         let name = room.name ?? String(localized: "The other person")
         return String(localized: "This device deletes the chat and its messages, and the chat leaves your list. \(name) keeps their copy.")
+    }
+
+    /// Every member is one of the person's own devices: leaving closes the room for good.
+    static func alone(in room: RoomInfo) -> Bool {
+        guard let person = room.members.first?.personId else { return room.members.count <= 1 }
+        return room.members.allSatisfy { $0.personId == person }
     }
 }
