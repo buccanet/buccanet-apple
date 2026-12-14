@@ -13,6 +13,7 @@ struct BuccanetApp: App {
     var body: some Scene {
         #if os(iOS)
         WindowGroup { main }
+            .commands { KeyboardCommands() }
         #else
         // The Mac app has one window, which the menus open again once the user has closed it
         // (MainCommands); the app keeps running in the meantime (AppDelegate).
@@ -20,7 +21,10 @@ struct BuccanetApp: App {
             main.frame(minWidth: 960, minHeight: 600)
         }
         .defaultSize(width: 1180, height: 760)
-        .commands { MainCommands(session: session) }
+        .commands {
+            MainCommands(session: session)
+            KeyboardCommands()
+        }
         Settings {
             AppearanceView(showsDone: false)
                 .themed()

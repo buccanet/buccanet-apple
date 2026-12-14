@@ -275,15 +275,30 @@ extension View {
     /// The row colours of a list section.
     func themedRows() -> some View { modifier(ThemedRows()) }
 
-    /// A Mac sheet opens at a size that shows its content; a list inside would otherwise shrink it
-    /// to a few rows. The iPhone sizes its sheets itself.
-    @ViewBuilder
+    /// A sheet closes with Escape, as the topmost layer. A Mac sheet opens at a size that shows
+    /// its content; a list inside would otherwise shrink it to a few rows. The iPhone sizes its
+    /// sheets itself.
     func macSheet(width: CGFloat = 480, height: CGFloat = 560) -> some View {
-        #if os(macOS)
-        frame(minWidth: width, minHeight: height)
-        #else
-        self
-        #endif
+        modifier(SheetLayer(width: width, height: height))
     }
 }
 
+/// Escape closes the sheet; on the Mac the sheet keeps the size its content needs.
+private struct SheetLayer: ViewModifier {
+    @Environment(\.dismiss) private var dismiss
+    let width: CGFloat
+    let height: CGFloat
+
+    func body(content: Content) -> some View {
+        #if os(macOS)
+        content
+            .frame(minWidth: width, minHeight: height)
+            .onExitCommand { dismiss() }
+        #else
+        content.onKeyPress(.escape) {
+            dismiss()
+            return .handled
+        }
+        #endif
+    }
+}

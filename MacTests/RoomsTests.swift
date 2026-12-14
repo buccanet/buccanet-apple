@@ -151,4 +151,18 @@ final class RoomsTests: XCTestCase {
         XCTAssertEqual(ChatWording.leave(room), "Delete chat")
         XCTAssertEqual(ChatWording.leave(.fixture()), "Leave room")
     }
+
+    func testOptionArrowsStepThroughTheRoomsInTheListsOrder() {
+        var first = RoomInfo.fixture()
+        first.roomId = "a"
+        var second = RoomInfo.fixture()
+        second.roomId = "b"
+        let rooms = [first, second]
+        XCTAssertEqual(RoomStepping.room(from: "a", by: 1, in: rooms), "b")
+        XCTAssertEqual(RoomStepping.room(from: "b", by: -1, in: rooms), "a")
+        XCTAssertNil(RoomStepping.room(from: "b", by: 1, in: rooms), "past the last room")
+        XCTAssertEqual(RoomStepping.room(from: nil, by: 1, in: rooms), "a")
+        XCTAssertEqual(RoomStepping.room(from: nil, by: -1, in: rooms), "b")
+        XCTAssertNil(RoomStepping.room(from: nil, by: 1, in: []))
+    }
 }

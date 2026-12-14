@@ -1927,6 +1927,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Close what is on top" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer ce qui est au premier plan"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Closes" : {
       "localizations" : {
         "fr" : {
@@ -2895,6 +2906,28 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Find Rooms" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher des salons"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Find a room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trouver un salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Find in Chat" : {
       "localizations" : {
         "fr" : {
@@ -3536,6 +3569,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Clavier"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Keyboard Shortcuts" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raccourcis clavier"
           }
         }
       },
@@ -4196,6 +4240,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suivant"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Next Room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salon suivant"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Next room, while the composer is empty" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salon suivant, quand le champ de saisie est vide"
           }
         }
       },
@@ -5276,6 +5342,28 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Previous Room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salon précédent"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Previous room, while the composer is empty" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salon précédent, quand le champ de saisie est vide"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Privacy" : {
       "localizations" : {
         "fr" : {
@@ -5991,6 +6079,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Search in the open room" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher dans le salon ouvert"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Search in this chat" : {
       "localizations" : {
         "fr" : {
@@ -6313,6 +6412,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Afficher les détails"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Show the shortcuts" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher les raccourcis"
           }
         }
       },

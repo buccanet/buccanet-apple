@@ -19,10 +19,12 @@ struct RoomListView: View {
     @State private var showsArchive = false
     @State private var naming: ListNaming?
     @State private var locks = RoomLocks()
+    /// The search field takes the keyboard, from Command K.
+    @State private var searching = false
 
     private enum Sheet: String, Identifiable {
         /// Each raw value is the accessibility identifier of the bar button that opens it.
-        case newRoom = "new-room", join, contacts, devices, profile
+        case newRoom = "new-room", join, contacts, devices, profile, shortcuts
         var id: String { rawValue }
     }
 
@@ -44,6 +46,12 @@ struct RoomListView: View {
         }
         .onChange(of: session.lists.map(\.id)) { filter = filter.valid(in: session.lists) }
         .onChange(of: phase) { if phase == .background { locks.lockAll() } }
+        .focusedSceneValue(\.findRooms) { searching = true }
+        .focusedSceneValue(\.showShortcuts) { sheet = .shortcuts }
+        .focusedSceneValue(\.stepRoom) { step in
+            let shown = filter.rooms(session.rooms)
+            if let next = RoomStepping.room(from: session.selectedRoom, by: step, in: shown) { session.selectedRoom = next }
+        }
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in now = .now }
         #if os(macOS)
         .navigationSubtitle(session.connection.label ?? "")
@@ -56,7 +64,7 @@ struct RoomListView: View {
             content
         }
         .themedList()
-        .searchable(text: $query, placement: searchPlacement, prompt: Text("Search"))
+        .searchable(text: $query, isPresented: $searching, placement: searchPlacement, prompt: Text("Search"))
         #if os(iOS)
         .searchScopes($scope, activation: .onSearchPresentation) { SearchKindTags() }
         #endif
@@ -138,6 +146,7 @@ struct RoomListView: View {
         case .contacts: ContactsView()
         case .devices: DevicesView()
         case .profile: ProfileView()
+        case .shortcuts: KeyboardShortcutsSheet()
         }
     }
 

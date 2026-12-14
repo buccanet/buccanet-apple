@@ -8,21 +8,15 @@ struct MainCommands: Commands {
 
     let session: Session
     @Environment(\.openWindow) private var openWindow
-    @FocusedValue(\.findInRoom) private var findInRoom
 
     var body: some Commands {
         CommandGroup(replacing: .newItem) {
             Button("New Room") { show(.newRoom) }.keyboardShortcut("n")
             Button("Join Room") { show(.join) }.keyboardShortcut("j")
             Divider()
-            Button("Contacts") { show(.contacts) }.keyboardShortcut("k")
+            Button("Contacts") { show(.contacts) }.keyboardShortcut("k", modifiers: [.command, .shift])
             Button("Devices") { show(.devices) }.keyboardShortcut("d", modifiers: [.command, .shift])
             Button("Profile") { show(.profile) }
-        }
-        CommandGroup(after: .textEditing) {
-            Button("Find in Room") { findInRoom?() }
-                .keyboardShortcut("f")
-                .disabled(findInRoom == nil)
         }
         CommandGroup(before: .windowList) {
             Button("Buccanet") { openWindow(id: Self.window) }.keyboardShortcut("0")

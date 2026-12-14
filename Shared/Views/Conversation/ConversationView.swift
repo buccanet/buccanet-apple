@@ -67,6 +67,7 @@ struct ConversationView: View {
         .sheet(item: $controller.sheet) { ConversationSheetView(sheet: $0, room: room, title: title).themed().environment(controller) }
         .modifier(ConversationQuestions(controller: controller))
         .focusedSceneValue(\.findInRoom) { searching = true }
+        .focusedSceneValue(\.composing, !controller.draft.isEmpty)
         .task { await open() }
         .task(id: ReadPoint(timeline)) { await markRead() }
         .onChange(of: controller.draft) { controller.draftChanged() }

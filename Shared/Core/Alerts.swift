@@ -13,8 +13,8 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate {
     private nonisolated static let roomKey = "roomId"
     private nonisolated static let replyAction = "reply"
     /// The category of a room's messages, with Reply, and of a locked room's, without.
-    private static let messageCategory = "message"
-    private static let lockedCategory = "locked"
+    nonisolated static let messageCategory = "message"
+    nonisolated static let lockedCategory = "locked"
     /// The lines a room's notification shows, newest last.
     private static let linesKept = 4
     private var lines: [String: [String]] = [:]
@@ -55,21 +55,27 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate {
     /// The room's one notification, now holding this line under the room's title. A locked room's
     /// shows no title, no line and no Reply.
     func postMessage(_ line: String, title: String, roomId: String, locked: Bool) {
+        if !locked { lines[roomId] = Array((lines[roomId, default: []] + [line]).suffix(Self.linesKept)) }
+        let content = Self.messageContent(lines[roomId, default: []], title: title, roomId: roomId, locked: locked)
+        center.add(UNNotificationRequest(identifier: roomId, content: content, trigger: nil))
+    }
+
+    /// What the room's notification holds: its title over its latest lines, with Reply; a locked
+    /// room's says "New message" alone. One notification per room, under the room's id.
+    nonisolated static func messageContent(_ shown: [String], title: String, roomId: String, locked: Bool) -> UNMutableNotificationContent {
         let content = UNMutableNotificationContent()
         content.sound = .default
         content.threadIdentifier = roomId
-        content.userInfo = [Self.roomKey: roomId]
+        content.userInfo = [roomKey: roomId]
         if locked {
             content.body = String(localized: "New message")
-            content.categoryIdentifier = Self.lockedCategory
+            content.categoryIdentifier = lockedCategory
         } else {
-            let shown = (lines[roomId, default: []] + [line]).suffix(Self.linesKept)
-            lines[roomId] = Array(shown)
             content.title = title
             content.body = shown.joined(separator: "\n")
-            content.categoryIdentifier = Self.messageCategory
+            content.categoryIdentifier = messageCategory
         }
-        center.add(UNNotificationRequest(identifier: roomId, content: content, trigger: nil))
+        return content
     }
 
     func clear(id: String) {

@@ -37,7 +37,10 @@ struct RoomSearchBar: View {
                 .buttonStyle(.borderless)
                 .accessibilityLabel("Go to a date")
                 .accessibilityIdentifier("room-search-date")
-            Button("Done", action: close).buttonStyle(.borderless).accessibilityIdentifier("room-search-done")
+            Button("Done", action: close)
+                .buttonStyle(.borderless)
+                .keyboardShortcut(.cancelAction)
+                .accessibilityIdentifier("room-search-done")
         }
         .font(theme.level(.body))
         .padding(.horizontal, Space.md)
@@ -134,17 +137,5 @@ private struct DateJumpSheet: View {
             dismiss()
             await timeline.jump(to: id)
         }
-    }
-}
-
-/// Opens the search of the room on screen, for the Mac's Find menu item (Command F).
-struct FindInRoomKey: FocusedValueKey {
-    typealias Value = () -> Void
-}
-
-extension FocusedValues {
-    var findInRoom: (() -> Void)? {
-        get { self[FindInRoomKey.self] }
-        set { self[FindInRoomKey.self] = newValue }
     }
 }
