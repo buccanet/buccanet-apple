@@ -6,6 +6,7 @@ import SwiftUI
 struct ContactInfoSections: View {
     @Environment(Session.self) private var session
     @Environment(\.theme) private var theme
+    @Environment(RoomLocks.self) private var locks
     let room: RoomInfo
     /// Closes the details, so a message opened from here shows in the chat.
     let close: () -> Void
@@ -54,7 +55,7 @@ struct ContactInfoSections: View {
         Section {
             Toggle(ChatWording.lock(room), isOn: Binding(
                 get: { room.locked },
-                set: { _ in Task { await RoomLocks.toggle(room, in: session) } }
+                set: { _ in Task { await locks.toggle(room, in: session) } }
             ))
             .accessibilityIdentifier("chat-lock")
         } footer: {

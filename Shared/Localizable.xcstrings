@@ -4630,6 +4630,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Not recognised. Try again." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non reconnu. Réessayez."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Not sent" : {
       "localizations" : {
         "fr" : {
@@ -7380,6 +7391,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aujourd’hui"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Too many tries. Unlock now asks for the device passcode." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trop d’essais. Déverrouiller demande maintenant le code de l’appareil."
           }
         }
       },

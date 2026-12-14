@@ -46,6 +46,7 @@ struct RoomActions: ViewModifier {
 /// The room's menu: pin, archive, mark, notifications and lists, then the lock.
 struct RoomMenu: View {
     @Environment(Session.self) private var session
+    @Environment(RoomLocks.self) private var locks
     let room: RoomInfo
     let newList: (RoomInfo) -> Void
 
@@ -99,7 +100,7 @@ struct RoomMenu: View {
 
     private var lock: some View {
         Button(room.locked ? "Remove lock" : "Lock", systemImage: room.locked ? "lock.open" : "lock") {
-            Task { await RoomLocks.toggle(room, in: session) }
+            Task { await locks.toggle(room, in: session) }
         }
         .accessibilityIdentifier("room-lock")
     }

@@ -41,10 +41,11 @@ private struct LockedCover: View {
                 .font(theme.level(.title))
                 .foregroundStyle(theme.palette.ink)
                 .accessibilityIdentifier("locked-room")
-            if outcome == .unavailable {
-                Text("Set a passcode on this device to open locked rooms.")
+            if let outcome, let line = LockWording.line(outcome) {
+                Text(line)
                     .font(theme.level(.secondary))
-                    .foregroundStyle(theme.palette.muted)
+                    .foregroundStyle(outcome == .unavailable ? theme.palette.muted : theme.palette.error)
+                    .accessibilityIdentifier("lock-outcome")
             }
             if let unlock {
                 ActionButton(title: "Unlock", systemImage: "lock.open", action: unlock)
