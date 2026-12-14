@@ -208,4 +208,13 @@ final class MessagesTests: XCTestCase {
         XCTAssertEqual(QuoteText.heading(quote), "Replying to Eve · Board")
         XCTAssertEqual(QuoteText.heading(Quote(id: "m7", authorName: "Eve", excerpt: "Agenda", available: true, deleted: false, own: false, origin: nil)), "Replying to Eve")
     }
+
+    @MainActor
+    func testCopyingAMessageSaysCopied() {
+        let session = Session()
+        let controller = ConversationController(room: .fixture())
+        controller.session = session
+        controller.copy([.fixture(1, text: "Hello Sam")])
+        XCTAssertEqual(session.notice, "Copied")
+    }
 }

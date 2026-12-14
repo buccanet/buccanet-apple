@@ -8,6 +8,8 @@ struct RoomListView: View {
     @Environment(Session.self) private var session
     @Environment(\.theme) private var theme
     @Environment(\.scenePhase) private var phase
+    /// Another tab is in front on the iPhone, which shows the note itself.
+    @Environment(\.noticeCovered) private var covered
     @State private var sheet: Sheet?
     /// The moment the rows' times count from, moved on at each midnight.
     @State private var now = Date.now
@@ -44,7 +46,7 @@ struct RoomListView: View {
         }
         .environment(locks)
         // The notice shows on the sheet over the list, so it shows once.
-        .environment(\.noticeCovered, sheet != nil || naming != nil)
+        .environment(\.noticeCovered, covered || sheet != nil || naming != nil)
         .sheet(item: $sheet) { presented in sheetView(presented).themed() }
         .sheet(item: $naming) { ListNameSheet(naming: $0).themed() }
         .onChange(of: session.request) {

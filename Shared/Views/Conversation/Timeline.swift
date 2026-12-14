@@ -119,9 +119,17 @@ final class Timeline {
               let message = page.messages.first(where: { $0.id == messageId }) else { return }
         if entries.contains(messageId) {
             entries.update(message)
-        } else if let oldest = entries.oldestSeq, message.seq >= oldest {
+        } else if Self.holds(message.seq, oldest: entries.oldestSeq, moreBefore: moreBefore) {
             entries.insert(message)
         }
+    }
+
+    /// Whether a message read again belongs in the stretch on screen: at or after its oldest
+    /// message, or anywhere once the stretch reaches back to the room's first message, as for the
+    /// oldest message brought back by Undo.
+    static func holds(_ seq: UInt64, oldest: UInt64?, moreBefore: Bool) -> Bool {
+        guard let oldest else { return true }
+        return seq >= oldest || !moreBefore
     }
 
     /// Moves the list to a message: the pages before it are read when it is close enough, the

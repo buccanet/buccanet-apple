@@ -15,13 +15,17 @@ struct MainTabs: View {
     var body: some View {
         #if os(iOS)
         TabView(selection: $tab) {
+            // Hidden tabs stay alive; only the tab in front shows the session's note.
             RoomListView()
+                .environment(\.noticeCovered, tab != .chats)
                 .tabItem { Label("Rooms", systemImage: "bubble.left.and.bubble.right") }
                 .tag(MainTab.chats)
             ContactsView()
+                .environment(\.noticeCovered, tab != .contacts)
                 .tabItem { Label("Contacts", systemImage: "person.crop.circle") }
                 .tag(MainTab.contacts)
             ProfileView()
+                .environment(\.noticeCovered, tab != .settings)
                 .tabItem { Label("Settings", systemImage: "gearshape") }
                 .tag(MainTab.settings)
         }

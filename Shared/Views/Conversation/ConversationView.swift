@@ -119,7 +119,9 @@ struct ConversationView: View {
                 JoinRequestCards(waiting: waiting) { controller.sheet = .people }
             }
         }
-        .overlay(alignment: .bottom) {
+        // The notes take room under the messages, so the newest line rises above them and
+        // stays readable.
+        .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: Space.sm) {
                 UndoToast()
                 NoticeToast()
