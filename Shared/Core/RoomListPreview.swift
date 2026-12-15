@@ -45,8 +45,13 @@ struct RoomListPreview: Equatable {
         return count == 1 ? String(localized: "1 member") : String(localized: "\(count) members")
     }
 
-    /// Line breaks read as spaces in a one or two line preview.
-    private static func oneLine(_ text: String) -> String {
-        text.split(whereSeparator: \.isNewline).joined(separator: " ")
+    /// The most characters a preview keeps, so a long text never reaches the row or VoiceOver whole.
+    static let previewLength = 100
+
+    /// The first line that holds text, cut on a whole character with an ellipsis past 100.
+    static func oneLine(_ text: String) -> String {
+        let first = text.split(whereSeparator: \.isNewline).first { !$0.allSatisfy(\.isWhitespace) } ?? ""
+        guard first.count > previewLength else { return String(first) }
+        return first.prefix(previewLength).trimmingCharacters(in: .whitespaces) + "…"
     }
 }

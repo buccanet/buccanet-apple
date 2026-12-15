@@ -185,4 +185,14 @@ final class RoomsTests: XCTestCase {
         XCTAssertEqual(ChatWording.leaveExplained(.fixture(members: [me])), "You're the only member. Leaving deletes this room.")
         XCTAssertNotEqual(ChatWording.leaveExplained(.fixture(members: [me, eve])), "You're the only member. Leaving deletes this room.")
     }
+
+    func testAPreviewKeepsTheFirstLineCutAtAHundredCharacters() {
+        XCTAssertEqual(RoomListPreview.oneLine("Lunch?\nAt noon"), "Lunch?")
+        XCTAssertEqual(RoomListPreview.oneLine("\n\nHello"), "Hello")
+        let long = RoomListPreview.oneLine(String(repeating: "x", count: 16_000))
+        XCTAssertEqual(long.count, 101)
+        XCTAssertTrue(long.hasSuffix("…"))
+        let family = RoomListPreview.oneLine(String(repeating: "a", count: 99) + "👨‍👩‍👧" + "tail")
+        XCTAssertTrue(family.hasPrefix(String(repeating: "a", count: 99) + "👨‍👩‍👧"), "a character is kept whole")
+    }
 }
