@@ -12,6 +12,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "%@ / %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ / %2$@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "%@ asks to be one of your devices. Its screen shows this code:" : {
       "localizations" : {
         "fr" : {
@@ -6742,6 +6753,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conditions d’utilisation"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Text cut at %@ characters" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texte coupé à %@ caractères"
           }
         }
       },

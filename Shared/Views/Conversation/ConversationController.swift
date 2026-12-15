@@ -64,6 +64,14 @@ final class ConversationController {
     /// edit is no draft: it stays out of the room list.
     func draftChanged() {
         guard let session else { return }
+        // The draft stops at the core's limit; a paste cut there says so. Cutting it changes it
+        // again, which comes back here once more with the cut text.
+        let capped = TextLimit.cap(draft)
+        if capped.text != draft {
+            draft = capped.text
+            if capped.cut { session.notice = TextLimit.cutNotice }
+            return
+        }
         let (text, roomId) = (draft, roomId)
         session.setTyping(!Composer.isBlank(text), in: roomId)
         guard editing == nil else { return }

@@ -52,7 +52,15 @@ struct Composer: View {
                 if voice.phase == .recording && !voice.locked || !voice.active && Self.isBlank(draft) {
                     VoiceRecordButton(recorder: voice, roomId: roomId, replyTo: replyTo)
                 } else if !voice.active {
-                    sendButton
+                    HStack(spacing: Space.xs) {
+                        if let left = TextLimit.counter(draft) {
+                            Text(left)
+                                .font(theme.level(.meta).monospacedDigit())
+                                .foregroundStyle(theme.palette.muted)
+                                .accessibilityIdentifier("text-counter")
+                        }
+                        sendButton
+                    }
                 }
             }
             .padding(.horizontal, Space.md)

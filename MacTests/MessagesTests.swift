@@ -217,4 +217,17 @@ final class MessagesTests: XCTestCase {
         controller.copy([.fixture(1, text: "Hello Sam")])
         XCTAssertEqual(session.notice, "Copied")
     }
+
+    func testTheComposerStopsAtTheCoresTextLimit() {
+        XCTAssertGreaterThan(TextLimit.max, 0, "the limit comes from the core")
+        XCTAssertEqual(TextLimit.cap("abcdef", max: 6).text, "abcdef")
+        XCTAssertEqual(TextLimit.cap("abcdefg", max: 6).text, "abcdef")
+        XCTAssertFalse(TextLimit.cap("abcdefg", max: 6).cut, "one key typed at the limit just stops")
+        XCTAssertTrue(TextLimit.cap("abcdefgh", max: 6).cut, "a paste past the limit is cut with a note")
+        XCTAssertEqual(TextLimit.cap("abcde👍", max: 6).text, "abcde👍")
+        XCTAssertEqual(TextLimit.cap("abcd👨‍👩‍👧", max: 6).text, "abcd", "a character is kept whole or not at all")
+        XCTAssertNil(TextLimit.counter(String(repeating: "a", count: 15_000), max: 16_000))
+        // The numbers read as the person's locale writes them: "15,620" in English, "15 620" in French.
+        XCTAssertEqual(TextLimit.counter(String(repeating: "a", count: 15_620), max: 16_000), "\(15_620.formatted()) / \(16_000.formatted())")
+    }
 }
