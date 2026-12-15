@@ -14,6 +14,12 @@ enum ErrorWording {
     static var adminPending: String { String(localized: "Your admin role is being set up. Try again in a moment.") }
     static var other: String { String(localized: "That didn't work. Try again.") }
 
+    /// The core refused a leave: the person is the room's last admin and others remain.
+    static func lastAdmin(_ error: Error) -> Bool {
+        guard case let BuccanetError.Failed(_, code) = error else { return false }
+        return code == "last_admin"
+    }
+
     static func message(for error: Error) -> String {
         guard case let BuccanetError.Failed(_, code) = error else { return other }
         return message(code: code)

@@ -756,6 +756,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "%lld rooms in common" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld salons en commun"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "%lld selected" : {
       "localizations" : {
         "en" : {
@@ -978,6 +989,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 membre"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "1 room in common" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 salon en commun"
           }
         }
       },
@@ -1486,6 +1508,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Anyone with an invite link comes in at once. This is set when the room is made." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toute personne avec un lien d’invitation entre aussitôt. Ce réglage est fixé à la création du salon."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Appearance" : {
       "localizations" : {
         "fr" : {
@@ -1503,6 +1536,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Valider chaque entrée"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Approve new members" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Approuver les nouveaux membres"
           }
         }
       },
@@ -1867,6 +1911,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Discussions"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Choose a new admin" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir un nouvel admin"
           }
         }
       },
@@ -2527,6 +2582,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fermer"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Dismiss as admin" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer le rôle d’admin"
           }
         }
       },
@@ -3269,6 +3335,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "In your contacts" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans vos contacts"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Info" : {
       "localizations" : {
         "fr" : {
@@ -3968,7 +4045,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Messages" : {
       "localizations" : {
@@ -4663,6 +4740,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Not required" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas obligatoire"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Not sent" : {
       "localizations" : {
         "fr" : {
@@ -4801,6 +4889,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seuls les admins"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Only admins can change these." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seuls les admins peuvent les modifier."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Only admins can change this." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seuls les admins peuvent le modifier."
           }
         }
       },
@@ -5628,12 +5738,23 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Remove %@ from your contacts?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer %@ de vos contacts ?"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Remove contact" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Retirer des contacts"
+            "value" : "Retirer le contact"
           }
         }
       },
@@ -5892,6 +6013,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Required" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obligatoire"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Reset" : {
       "localizations" : {
         "fr" : {
@@ -5947,6 +6079,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Room admin" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Admin du salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Room details" : {
       "localizations" : {
         "fr" : {
@@ -5964,6 +6107,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nom du salon"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Room settings" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages du salon"
           }
         }
       },
@@ -6560,6 +6714,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Someone with an invite link waits until an admin lets them in. This is set when the room is made." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une personne avec un lien d’invitation attend qu’un admin la laisse entrer. Ce réglage est fixé à la création du salon."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Something else" : {
       "localizations" : {
         "fr" : {
@@ -6712,7 +6877,7 @@
           }
         }
       },
-      "extractionState" : "extracted_with_value"
+      "extractionState" : "stale"
     },
     "Teal" : {
       "localizations" : {
@@ -6951,6 +7116,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La photo du salon a changé"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "The rooms you share stay as they are." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les salons que vous partagez restent tels quels."
           }
         }
       },
@@ -8216,6 +8392,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vous êtes le seul membre. Quitter supprime ce salon."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "You're this room's only admin. Choose who takes over, then you leave." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous êtes le seul admin de ce salon. Choisissez qui prend le relais, puis vous partez."
           }
         }
       },

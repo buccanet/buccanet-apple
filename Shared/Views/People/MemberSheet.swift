@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// One member of a room, from a mention or the members list: who they are, a private chat or a
-/// contact, the safety number to compare with theirs (and its code to scan on the iPhone) and Mark
-/// as verified, the admin's actions on them, and Report and Block, each asking first and saying
-/// what it does.
+/// One member of a room, from their face or name in the conversation, a mention or the members
+/// list: who they are, Message and the contact, the rooms in common, the safety number to compare
+/// with theirs (and its code to scan on the iPhone) and Mark as verified, the admin's actions on
+/// them, and Report and Block, each asking first and saying what it does. The person's own device
+/// opens their profile.
 struct MemberSheet: View {
     @Environment(Session.self) private var session
     @Environment(\.dismiss) private var dismiss
@@ -20,11 +21,26 @@ struct MemberSheet: View {
     private var member: MemberInfo? { live.members.first { $0.deviceId == deviceId } }
 
     var body: some View {
+        if let member, session.isOwnDevice(member) {
+            ProfileView()
+        } else {
+            details
+        }
+    }
+
+    private var details: some View {
         NavigationStack {
             GroupedList {
                 if let member {
                     Section { header(member).frame(maxWidth: .infinity).listRowBackground(Color.clear) }
                     if !session.isOwnDevice(member) {
+                        if let personId = member.personId {
+                            PersonActionsSection(member: member, personId: personId) { error = $0 }
+                            CommonRoomsSection(personId: personId, besides: room.roomId) { roomId in
+                                session.selectedRoom = roomId
+                                dismiss()
+                            }
+                        }
                         SafetyNumberSection(member: member, number: number) { verify(member, $0) }
                         // A direct chat holds the two people only: no role to give and no one to remove.
                         if live.admin && live.peer == nil { adminSection(member) }
@@ -63,28 +79,13 @@ struct MemberSheet: View {
                 if member.kind == .agent { AiLabel() }
                 if member.admin { AdminBadge() }
             }
-            if let personId = member.personId, !session.isOwnDevice(member) { chat(personId, member) }
         }
         .padding(.vertical, Space.sm)
     }
 
-    /// Message in a private chat for a contact, Add contact for anyone else; both act outside this room.
-    @ViewBuilder
-    private func chat(_ personId: String, _ member: MemberInfo) -> some View {
-        if session.contact(for: member) != nil {
-            Button("Message privately") { run { try await session.openDirect(personId); dismiss() } }
-                .buttonStyle(.borderedProminent)
-                .accessibilityIdentifier("member-sheet-message")
-        } else {
-            Button("Add contact") { run { try await session.addContact(personId: personId) } }
-                .buttonStyle(.bordered)
-                .accessibilityIdentifier("member-sheet-add-contact")
-        }
-    }
-
     private func adminSection(_ member: MemberInfo) -> some View {
         Section {
-            Button(member.admin ? "Take back admin role" : "Make admin") {
+            Button(member.admin ? "Dismiss as admin" : "Make admin") {
                 run { try await session.setAdmin(member, in: room.roomId, !member.admin) }
             }
             .rowButton()
@@ -138,7 +139,7 @@ struct AdminBadge: View {
     @Environment(\.theme) private var theme
 
     var body: some View {
-        Text("Admin")
+        Text("Room admin")
             .font(theme.level(.small, .semibold))
             .foregroundStyle(theme.palette.tint)
             .padding(.horizontal, Space.sm)

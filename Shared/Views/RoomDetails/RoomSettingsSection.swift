@@ -1,8 +1,9 @@
 import SwiftUI
 
 /// What an admin decides for everyone in the room: who can write, how long new messages last,
-/// and whether new members receive earlier messages. A direct chat, where both people decide,
-/// offers how long new messages last only. Each change shows in the conversation.
+/// and whether new members receive earlier messages. A member who is no admin reads them without
+/// changing them. A direct chat, where both people decide, offers how long new messages last only.
+/// Each change shows in the conversation.
 struct RoomSettingsSection: View {
     @Environment(Session.self) private var session
     let room: RoomInfo
@@ -29,8 +30,13 @@ struct RoomSettingsSection: View {
         } header: {
             SectionTitle(room.peer == nil ? "Admin settings" : "Messages")
         } footer: {
-            SectionFooter("Disappearing messages apply to new messages and leave every device once their time is up.")
+            if room.admin || room.peer != nil {
+                SectionFooter("Disappearing messages apply to new messages and leave every device once their time is up.")
+            } else {
+                SectionFooter("Only admins can change this.")
+            }
         }
+        .disabled(!room.admin && room.peer == nil)
         .themedRows()
     }
 

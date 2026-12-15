@@ -18,6 +18,7 @@ enum ConversationSheet: Identifiable {
     case emoji(ChatMessage)
     case selectText(ChatMessage)
     case member(String)
+    case chooseAdmin
 
     var id: String {
         switch self {
@@ -37,6 +38,7 @@ enum ConversationSheet: Identifiable {
         case let .emoji(message): "emoji:\(message.id)"
         case let .selectText(message): "select:\(message.id)"
         case let .member(deviceId): "member:\(deviceId)"
+        case .chooseAdmin: "choose-admin"
         }
     }
 }
@@ -66,6 +68,7 @@ struct ConversationSheetView: View {
         case let .emoji(message): EmojiPicker { controller.react($0, to: message) }
         case let .selectText(message): SelectTextSheet(text: message.text)
         case let .member(deviceId): MemberSheet(room: room, deviceId: deviceId)
+        case .chooseAdmin: ChooseAdminSheet(room: room) {}
         }
     }
 }

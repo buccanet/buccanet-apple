@@ -13,6 +13,11 @@ final class UndoDeleteTests: XCTestCase {
         let created = try await session.createGroup(form.draft)
         let room = try XCTUnwrap(created)
         _ = await session.send("Keep me", to: room.roomId)
+        // Delete for me acts on a message the relay ordered.
+        for _ in 0 ..< 100 where session.rooms.first(where: { $0.roomId == room.roomId })?.lastMessage?.delivery != .sent {
+            try await Task.sleep(for: .milliseconds(100))
+            await session.refreshRooms()
+        }
         let opened = await session.openTimeline(room)
         let timeline = try XCTUnwrap(opened)
         let message = try XCTUnwrap(timeline.messages.last { $0.text == "Keep me" })

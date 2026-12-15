@@ -146,14 +146,14 @@ struct MessageList: View {
 
     @ViewBuilder
     private func message(_ row: MessageRow) -> some View {
-        Group {
-            if theme.terminal {
-                TerminalMessage(row: row, myName: session.me?.name ?? "me", actions: actions)
-            } else {
-                EverydayMessage(row: row, face: session.face(of: row.message, in: room), actions: actions)
-            }
+        let menu = MessageMenu(message: row.message, report: Reporting.target(row.message, in: room), actions: actions)
+        if theme.terminal {
+            TerminalMessage(row: row, myName: session.me?.name ?? "me", actions: actions).modifier(menu)
+        } else {
+            // The bubble alone takes the message's gestures, so a tap on the author's face or name
+            // opens the author.
+            EverydayMessage(row: row, face: session.face(of: row.message, in: room), actions: actions, menu: menu)
         }
-        .modifier(MessageMenu(message: row.message, report: Reporting.target(row.message, in: room), actions: actions))
     }
 }
 

@@ -13,6 +13,8 @@ struct RoomDetailsView: View {
     @State private var reporting: ReportTarget?
     @State private var opened: MemberInfo?
     @State private var leaving = false
+    /// The core refused the leave of the room's last admin: they name another first.
+    @State private var choosingAdmin = false
 
     /// The room as the session holds it now, so a change shows at once.
     private var live: RoomInfo {
@@ -38,6 +40,7 @@ struct RoomDetailsView: View {
             .blockConfirmation($blocking, block: block)
             .sheet(item: $reporting) { ReportSheet(target: $0).themed() }
             .sheet(item: $opened) { MemberSheet(room: live, deviceId: $0.deviceId).themed() }
+            .sheet(isPresented: $choosingAdmin) { ChooseAdminSheet(room: live) { dismiss() }.themed() }
             .confirmationDialog(ChatWording.leaveQuestion(live), isPresented: $leaving, titleVisibility: .visible) {
                 Button(ChatWording.leaveConfirm(live), role: .destructive, action: leaveRoom).accessibilityIdentifier("confirm-leave")
                 Button("Cancel", role: .cancel) {}
@@ -56,10 +59,15 @@ struct RoomDetailsView: View {
         members
         RoomContentSection(room: live) { dismiss() }
         if !live.devices { RoomNotificationsSection(roomId: live.roomId) }
-        if live.admin {
-            RoomSettingsSection(room: live)
-            InviteLinksSection(room: live)
+        Section {
+            NavigationLink { RoomSettingsView(room: live) } label: {
+                RowLabel("Room settings", systemImage: "gearshape")
+            }
+            .accessibilityIdentifier("room-settings")
+        } footer: {
+            if !live.admin { SectionFooter("Only admins can change these.") }
         }
+        .themedRows()
     }
 
     @ViewBuilder
@@ -122,6 +130,8 @@ struct RoomDetailsView: View {
             do {
                 try await session.leaveRoom(room.roomId)
                 dismiss()
+            } catch where ErrorWording.lastAdmin(error) {
+                choosingAdmin = true
             } catch {
                 self.error = ErrorWording.message(for: error)
             }

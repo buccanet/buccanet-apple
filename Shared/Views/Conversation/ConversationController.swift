@@ -273,7 +273,13 @@ final class ConversationController {
     /// Leaves the room: its messages stop and this device deletes its keys.
     func leave(_ roomId: String) {
         Task {
-            do { try await session?.leaveRoom(roomId) } catch { session?.notice = ErrorWording.message(for: error) }
+            do {
+                try await session?.leaveRoom(roomId)
+            } catch where ErrorWording.lastAdmin(error) {
+                sheet = .chooseAdmin
+            } catch {
+                session?.notice = ErrorWording.message(for: error)
+            }
         }
     }
 

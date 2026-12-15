@@ -85,7 +85,7 @@ final class MessagesTests: XCTestCase {
         XCTAssertNil(RoomListPreview.of(room(peer: "eve", last: message(1))).lead, "a direct chat needs no name")
         XCTAssertEqual(RoomListPreview.of(room(last: message(1, own: true))).lead, "You:")
         let drafted = RoomListPreview.of(room(last: message(1), draft: "line one\nline two"))
-        XCTAssertEqual(drafted, RoomListPreview(lead: "Draft:", text: "line one line two", draft: true))
+        XCTAssertEqual(drafted, RoomListPreview(lead: "Draft:", text: "line one", draft: true), "the first line only")
         XCTAssertFalse(RoomListPreview.of(room(last: message(1), draft: "  \n")).draft, "a blank draft is no draft")
     }
 
@@ -236,5 +236,15 @@ final class MessagesTests: XCTestCase {
         XCTAssertTrue(TextFold.mayFold(String(repeating: "x", count: 16_000)), "a word of 16,000 characters")
         XCTAssertTrue(TextFold.mayFold(String(repeating: "line\n", count: 30)), "30 short lines")
         XCTAssertTrue(MessageSpeech.keepsParts(.fixture(1, text: String(repeating: "x", count: 16_000))), "Read more stays reachable")
+    }
+
+    func testASwipeFollowsTheFingerAndAnswersOnlyPastTheThreshold() {
+        XCTAssertEqual(SwipeBack.offset(dx: 30, dy: 2, current: 0), 30)
+        XCTAssertEqual(SwipeBack.offset(dx: 10, dy: 40, current: 0), 0, "a mostly vertical move stays a scroll")
+        XCTAssertEqual(SwipeBack.offset(dx: 96, dy: 0, current: 0), 66, "a quarter of the travel past the threshold")
+        XCTAssertEqual(SwipeBack.offset(dx: -20, dy: 0, current: 30), 0, "coming back past the start rests at zero")
+        XCTAssertTrue(SwipeBack.answers(dx: 70, dy: 10))
+        XCTAssertFalse(SwipeBack.answers(dx: 40, dy: 0), "short of the threshold")
+        XCTAssertFalse(SwipeBack.answers(dx: 70, dy: 90), "mostly vertical")
     }
 }

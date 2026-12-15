@@ -22,7 +22,8 @@ func messageTime(_ message: ChatMessage, twentyFour: Bool) -> String {
     return MessageTime.clock(message.at, twentyFour: twentyFour)
 }
 
-/// A message in the Everyday preset: mine on the right in green, the others on the left beside their avatar.
+/// A message in the Everyday preset: mine on the right in green, the others on the left beside their
+/// avatar. The author's face and name open the author; the bubble takes the message's gestures.
 struct EverydayMessage: View {
     @Environment(\.theme) private var theme
     @Environment(\.bubbleMaxWidth) private var maxWidth
@@ -31,30 +32,44 @@ struct EverydayMessage: View {
     /// The author's face, with the photo their member record carries.
     let face: Face
     let actions: MessageCommands
+    let menu: MessageMenu
 
     var body: some View {
         let message = row.message
         if message.own {
             OwnBubble(message: message, firstInRun: row.firstInRun, actions: actions)
+                .modifier(menu)
                 .padding(.top, gapAbove(firstInRun: row.firstInRun))
         } else {
             HStack(alignment: .top, spacing: Space.sm) {
                 if row.firstInRun {
-                    Button { controller.sheet = .member(message.senderDeviceId) } label: { Avatar(face: face, size: Size.avatarMessage) }
+                    Button(action: openAuthor) { Avatar(face: face, size: Size.avatarMessage) }
                         .buttonStyle(.plain)
                         .accessibilityLabel(String(localized: "About \(message.authorName)"))
+                        .accessibilityIdentifier("author-face")
                 } else {
                     Color.clear.frame(width: Size.avatarMessage, height: 1)
                 }
                 VStack(alignment: .leading, spacing: Space.xs) {
-                    if row.firstInRun { AuthorLine(name: message.authorName, authorId: message.senderDeviceId, agent: message.authorKind == .agent) }
+                    if row.firstInRun {
+                        Button(action: openAuthor) {
+                            AuthorLine(name: message.authorName, authorId: message.senderDeviceId, agent: message.authorKind == .agent)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("author-name")
+                    }
                     WithReactions(message: message, alignment: .leading) { theirBubble(message) }
+                        .modifier(menu)
                 }
                 .frame(maxWidth: maxWidth, alignment: .leading)
                 Spacer(minLength: Space.xxl)
             }
             .padding(.top, gapAbove(firstInRun: row.firstInRun))
         }
+    }
+
+    private func openAuthor() {
+        controller.sheet = .member(row.message.senderDeviceId)
     }
 
     private func theirBubble(_ message: ChatMessage) -> some View {
