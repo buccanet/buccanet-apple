@@ -38,11 +38,12 @@ enum MessageSpeech {
         message.own ? nil : String(localized: "About \(message.authorName)")
     }
 
-    /// A message with parts of its own to act on: they stay reachable inside the message.
+    /// A message with parts of its own to act on: they stay reachable inside the message, Read
+    /// more of a long text among them.
     static func keepsParts(_ message: ChatMessage) -> Bool {
         guard !message.deleted else { return false }
         return !message.attachments.isEmpty || message.poll != nil || message.event != nil || message.contact != nil
-            || message.linkPreview != nil
+            || message.linkPreview != nil || TextFold.mayFold(message.text)
     }
 
     static func label(_ message: ChatMessage) -> String {

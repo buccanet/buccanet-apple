@@ -5540,6 +5540,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Read more" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire la suite"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Read receipts" : {
       "localizations" : {
         "fr" : {

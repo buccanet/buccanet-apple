@@ -176,24 +176,43 @@ struct ForwardedLabel: View {
 
 /// The text of a bubble, its addresses as links, selectable. A message this device could not
 /// decrypt, or deleted for everyone, reads as a dimmed notice; a kind of message this version
-/// cannot show keeps its fallback text with a note.
+/// cannot show keeps its fallback text with a note. A long text folds after about 30 lines with
+/// Read more, which unfolds it in place, as WhatsApp does.
 struct BubbleText: View {
     @Environment(Session.self) private var session
     @Environment(\.theme) private var theme
     let message: ChatMessage
     let ink: Color
+    @State private var expanded = false
+    /// The height the text takes folded, and the height one line more would take: the text runs
+    /// past the fold when they differ.
+    @State private var shown: CGFloat = 0
+    @State private var oneMore: CGFloat = 0
 
     private var notice: Bool { message.unreadable || message.deleted }
+    private var folds: Bool { !expanded && TextFold.mayFold(message.text) && !notice }
+    private var font: Font { message.largeEmojiAlone ? LargeEmoji.font(message.largeEmoji) : theme.level(.body) }
 
     var body: some View {
+        let text = self.text
         VStack(alignment: .leading, spacing: Space.xs) {
             Text(text)
-                .font(message.largeEmojiAlone ? LargeEmoji.font(message.largeEmoji) : theme.level(.body))
+                .font(font)
                 .italic(notice)
                 .foregroundStyle(notice ? (message.own ? ink.opacity(0.8) : theme.palette.muted) : ink)
                 .tint(ink)
                 .multilineTextAlignment(.leading)
+                .lineLimit(folds ? TextFold.lines : nil)
                 .fixedSize(horizontal: false, vertical: true)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { shown = $0 }
+                .background(alignment: .topLeading) { if folds { measure(text) } }
+            if folds && oneMore > shown + 1 {
+                Button("Read more") { expanded = true }
+                    .buttonStyle(.plain)
+                    .font(theme.level(.secondary, .semibold))
+                    .foregroundStyle(ink)
+                    .accessibilityIdentifier("read-more")
+            }
             if message.unsupported {
                 Text("Update Buccanet to see this message")
                     .font(theme.level(.small).italic())
@@ -203,12 +222,33 @@ struct BubbleText: View {
         }
     }
 
+    /// The text laid out to one line past the fold, out of sight, to learn whether it runs past.
+    private func measure(_ text: AttributedString) -> some View {
+        Text(text)
+            .font(font)
+            .lineLimit(TextFold.lines + 1)
+            .fixedSize(horizontal: false, vertical: true)
+            .hidden()
+            .accessibilityHidden(true)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { oneMore = $0 }
+    }
+
     private var text: AttributedString {
         if message.deleted { return AttributedString(String(localized: "This message was deleted")) }
         if message.unreadable { return AttributedString(message.text) }
         return MessageFormatting.attributed(
             message.text, mentions: session.mentions(in: message), everyone: message.mentionsAll, highlight: ink.opacity(0.14)
         )
+    }
+}
+
+/// Where a long text folds: after 30 lines. A text of fewer than 600 characters and 30 line
+/// breaks fits in 30 lines at any width a bubble takes, so it is never measured.
+enum TextFold {
+    static let lines = 30
+
+    static func mayFold(_ text: String) -> Bool {
+        text.unicodeScalars.count > 600 || text.reduce(0) { $1.isNewline ? $0 + 1 : $0 } >= lines
     }
 }
 

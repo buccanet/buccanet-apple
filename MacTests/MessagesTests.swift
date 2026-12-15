@@ -230,4 +230,11 @@ final class MessagesTests: XCTestCase {
         // The numbers read as the person's locale writes them: "15,620" in English, "15 620" in French.
         XCTAssertEqual(TextLimit.counter(String(repeating: "a", count: 15_620), max: 16_000), "\(15_620.formatted()) / \(16_000.formatted())")
     }
+
+    func testOnlyALongTextIsMeasuredForTheFold() {
+        XCTAssertFalse(TextFold.mayFold("A short message"))
+        XCTAssertTrue(TextFold.mayFold(String(repeating: "x", count: 16_000)), "a word of 16,000 characters")
+        XCTAssertTrue(TextFold.mayFold(String(repeating: "line\n", count: 30)), "30 short lines")
+        XCTAssertTrue(MessageSpeech.keepsParts(.fixture(1, text: String(repeating: "x", count: 16_000))), "Read more stays reachable")
+    }
 }
