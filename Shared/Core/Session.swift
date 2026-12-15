@@ -310,16 +310,9 @@ final class Session {
         notice = String(localized: "This device could not save its latest changes, so they may be lost when the app restarts.")
     }
 
-    fileprivate func apply(_ event: ClientEvent) async {
-        await alert(for: event)
+    /// Rooms joined, changed or left, and the requests waiting in them.
+    private func applyRooms(_ event: ClientEvent) async {
         switch event {
-        case .message, .outgoing, .delivery, .messageUpdated, .messagesRemoved, .transfer, .changeRefused:
-            await applyMessages(event)
-        case .reactionReceived:
-            // Shown as a notification by `alert(for:)` above.
-            break
-        case let .listsUpdated(lists):
-            self.lists = lists
         case let .joinRequested(request):
             pending.removeAll { $0.requestId == request.requestId }
             pending.append(request)
@@ -339,6 +332,23 @@ final class Session {
             }
             await refreshRooms()
             await refreshPending()
+        default:
+            break
+        }
+    }
+
+    fileprivate func apply(_ event: ClientEvent) async {
+        await alert(for: event)
+        switch event {
+        case .message, .outgoing, .delivery, .messageUpdated, .messagesRemoved, .transfer, .changeRefused:
+            await applyMessages(event)
+        case .reactionReceived:
+            // Shown as a notification by `alert(for:)` above.
+            break
+        case let .listsUpdated(lists):
+            self.lists = lists
+        case .joinRequested, .roomUpdated, .joinedRoom, .leftRoom:
+            await applyRooms(event)
         case let .historyImported(roomId, count, sharedBy):
             await reloadTimeline(roomId)
             notice = String(localized: "\(sharedBy) shared \(count) earlier messages.")

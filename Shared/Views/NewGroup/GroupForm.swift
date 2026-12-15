@@ -36,7 +36,7 @@ final class GroupForm {
             description: description.isEmpty ? nil : description,
             photo: photo,
             policy: policy,
-            settings: SettingsEdit(adminsOnly: adminsOnly, disappearingSecs: disappearingSecs, shareHistory: shareHistory),
+            settings: .changing(adminsOnly: adminsOnly, disappearingSecs: disappearingSecs, shareHistory: shareHistory),
             persons: picked
         )
     }

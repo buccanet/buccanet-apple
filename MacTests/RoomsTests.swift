@@ -11,6 +11,9 @@ final class RoomsTests: XCTestCase {
         XCTAssertEqual(SystemLine.sentence(.disappearing(secs: 604_800)), "New messages disappear after 7 days")
         XCTAssertEqual(SystemLine.sentence(.disappearing(secs: 0)), "Messages no longer disappear")
         XCTAssertEqual(SystemLine.sentence(.titleChanged(title: "Harbor")), "The room is now called Harbor")
+        XCTAssertEqual(SystemLine.sentence(.approval(on: false)), "New members now join without waiting for an admin")
+        XCTAssertEqual(SystemLine.sentence(.memberLimit(max: 50)), "The room now takes up to 50 members")
+        XCTAssertEqual(SystemLine.sentence(.agentBurst(burst: .max)), "Agents can now send messages in a row without a limit")
     }
 
     func testAPollNeedsAQuestionAndTwoDifferentOptions() {

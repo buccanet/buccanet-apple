@@ -20,6 +20,13 @@ enum ErrorWording {
         return code == "last_admin"
     }
 
+    /// The core refused a handover: this device holds no card of the member named to take the
+    /// admin role over yet, so the person picks another.
+    static func successorNotReady(_ error: Error) -> Bool {
+        guard case let BuccanetError.Failed(_, code) = error else { return false }
+        return code == "successor_not_ready"
+    }
+
     static func message(for error: Error) -> String {
         guard case let BuccanetError.Failed(_, code) = error else { return other }
         return message(code: code)

@@ -56,6 +56,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "%@ can't take the admin role over yet. Choose another member." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ne peut pas encore prendre le rôle d’admin. Choisissez un autre membre."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "%@ could not be read." : {
       "localizations" : {
         "fr" : {
@@ -1368,6 +1379,28 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "Agents can now send %lld messages in a row before a person writes" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les agents peuvent maintenant envoyer %lld messages à la suite avant qu’une personne écrive"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Agents can now send messages in a row without a limit" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les agents peuvent maintenant envoyer des messages à la suite sans limite"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "Album of %lld items" : {
       "localizations" : {
         "en" : {
@@ -1475,6 +1508,28 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "An admin lets in each person or agent who opens an invite link." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un admin fait entrer chaque personne ou agent qui ouvre un lien d’invitation."
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "An admin now lets each new member in" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un admin fait maintenant entrer chaque nouveau membre"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "An admin of the room lets you in. The room appears here as soon as they do." : {
       "localizations" : {
         "fr" : {
@@ -1508,12 +1563,12 @@
       },
       "extractionState" : "extracted_with_value"
     },
-    "Anyone with an invite link comes in at once. This is set when the room is made." : {
+    "Anyone with an invite link joins at once. Turning approval off lets in everyone who is waiting." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toute personne avec un lien d’invitation entre aussitôt. Ce réglage est fixé à la création du salon."
+            "value" : "Toute personne avec un lien d’invitation entre aussitôt. Désactiver l’approbation fait entrer tous ceux qui attendent."
           }
         }
       },
@@ -4245,6 +4300,17 @@
       },
       "extractionState" : "extracted_with_value"
     },
+    "New members now join without waiting for an admin" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les nouveaux membres entrent maintenant sans attendre un admin"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
     "New members now receive earlier messages" : {
       "localizations" : {
         "fr" : {
@@ -4735,17 +4801,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non reconnu. Réessayez."
-          }
-        }
-      },
-      "extractionState" : "extracted_with_value"
-    },
-    "Not required" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pas obligatoire"
           }
         }
       },
@@ -6013,17 +6068,6 @@
       },
       "extractionState" : "extracted_with_value"
     },
-    "Required" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obligatoire"
-          }
-        }
-      },
-      "extractionState" : "extracted_with_value"
-    },
     "Reset" : {
       "localizations" : {
         "fr" : {
@@ -6714,17 +6758,6 @@
       },
       "extractionState" : "extracted_with_value"
     },
-    "Someone with an invite link waits until an admin lets them in. This is set when the room is made." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une personne avec un lien d’invitation attend qu’un admin la laisse entrer. Ce réglage est fixé à la création du salon."
-          }
-        }
-      },
-      "extractionState" : "extracted_with_value"
-    },
     "Something else" : {
       "localizations" : {
         "fr" : {
@@ -7105,6 +7138,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le salon s’appelle maintenant %@"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "The room now takes up to %lld members" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le salon accueille maintenant jusqu’à %lld membres"
           }
         }
       },

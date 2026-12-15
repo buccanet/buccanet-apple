@@ -46,9 +46,16 @@ struct InvitationsSection: View {
         return String(localized: "\(invitation.name) invites you to \(room)")
     }
 
+    /// An accept that fails for a reason that may pass, such as the network, keeps the invitation
+    /// in the core, so the person accepts it again once the reason is gone.
     private func answer(_ invitation: Invitation, accept: Bool) {
         Task {
-            do { try await session.answer(invitation, accept: accept) } catch { self.error = ErrorWording.message(for: error) }
+            do {
+                try await session.answer(invitation, accept: accept)
+                error = nil
+            } catch {
+                self.error = ErrorWording.message(for: error)
+            }
         }
     }
 }

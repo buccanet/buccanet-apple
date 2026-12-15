@@ -98,7 +98,8 @@ extension Session {
 
     /// Accepts or declines an invitation. One whose room is gone, such as a direct chat its
     /// person deleted before it was answered, is cleared by the core; the list drops it and a
-    /// sentence says the room or chat no longer exists.
+    /// sentence says the room or chat no longer exists. One whose accept failed otherwise, as
+    /// without a network, stays in the core and in the list.
     func answer(_ invitation: Invitation, accept: Bool) async throws {
         guard let client else { return }
         if accept {
@@ -108,6 +109,10 @@ extension Session {
                 await refreshInvitations()
                 notice = InvitationWording.goneSentence(invitation)
                 return
+            } catch {
+                // Any other failure, such as no network, leaves the invitation to accept again.
+                await refreshInvitations()
+                throw error
             }
             notice = String(localized: "Invitation accepted. The room opens once \(invitation.name) lets you in.")
         } else {

@@ -117,9 +117,15 @@ extension Session {
         (try? await client?.sharedInRoom(roomId: roomId, kind: kind)) ?? []
     }
 
-    /// Leaves a room: its messages stop and its keys are deleted on this device.
-    func leaveRoom(_ roomId: String) async throws {
-        try await client?.leaveRoom(roomId: roomId)
+    /// Leaves a room: its messages stop and its keys are deleted on this device. The room's only
+    /// admin names a successor, who receives the admin role and this device's open join requests
+    /// before it goes.
+    func leaveRoom(_ roomId: String, handingOverTo successor: MemberInfo? = nil) async throws {
+        if let successor {
+            try await client?.leaveRoomHandingOver(roomId: roomId, successorDeviceId: successor.deviceId)
+        } else {
+            try await client?.leaveRoom(roomId: roomId)
+        }
         if selectedRoom == roomId { selectedRoom = nil }
         await refreshRooms()
         await refreshPending()
@@ -133,5 +139,17 @@ extension Session {
     func removeMember(_ member: MemberInfo, from roomId: String) async throws {
         try await client?.removeMember(roomId: roomId, deviceId: member.deviceId)
         await refreshRooms()
+    }
+}
+
+extension SettingsEdit {
+    /// An edit that changes only the settings it names.
+    static func changing(
+        adminsOnly: Bool? = nil, disappearingSecs: UInt32? = nil, shareHistory: Bool? = nil, approval: Bool? = nil
+    ) -> SettingsEdit {
+        SettingsEdit(
+            adminsOnly: adminsOnly, disappearingSecs: disappearingSecs, shareHistory: shareHistory, approval: approval,
+            maxMembers: nil, agentBurst: nil
+        )
     }
 }

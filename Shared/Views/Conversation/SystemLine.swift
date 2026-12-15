@@ -45,7 +45,18 @@ struct SystemLine: View {
         case let .historySharing(on): on
             ? String(localized: "New members now receive earlier messages")
             : String(localized: "New members no longer receive earlier messages")
+        case let .approval(on): on
+            ? String(localized: "An admin now lets each new member in")
+            : String(localized: "New members now join without waiting for an admin")
+        case let .memberLimit(max): String(localized: "The room now takes up to \(Int(max)) members")
+        case let .agentBurst(burst): agentBurst(burst)
         }
+    }
+
+    /// The largest u32 stands for agents writing in a row without a limit.
+    private static func agentBurst(_ burst: UInt32) -> String {
+        guard burst != UInt32.max else { return String(localized: "Agents can now send messages in a row without a limit") }
+        return String(localized: "Agents can now send \(Int(burst)) messages in a row before a person writes")
     }
 
     private static func disappearing(_ secs: UInt32) -> String {

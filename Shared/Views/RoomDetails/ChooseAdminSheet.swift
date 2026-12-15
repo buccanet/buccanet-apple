@@ -1,7 +1,9 @@
 import SwiftUI
 
-/// Before the last admin leaves a room others remain in, they name a new admin; the room then
-/// lets them go. The core refuses the leave until then (code last_admin).
+/// The only admin of a room others remain in names who takes the role over as they leave: the core
+/// refuses a plain leave (code last_admin), and hands the successor the admin role with the join
+/// requests still open. A member whose card this device does not hold yet cannot take it over
+/// (code successor_not_ready), and the person picks another.
 struct ChooseAdminSheet: View {
     @Environment(Session.self) private var session
     @Environment(\.dismiss) private var dismiss
@@ -52,10 +54,11 @@ struct ChooseAdminSheet: View {
         busy = member.deviceId
         Task {
             do {
-                try await session.setAdmin(member, in: room.roomId, true)
-                try await session.leaveRoom(room.roomId)
+                try await session.leaveRoom(room.roomId, handingOverTo: member)
                 dismiss()
                 left()
+            } catch where ErrorWording.successorNotReady(error) {
+                self.error = String(localized: "\(member.name) can't take the admin role over yet. Choose another member.")
             } catch {
                 self.error = ErrorWording.message(for: error)
             }

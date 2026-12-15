@@ -117,6 +117,7 @@ extension Session {
         switch event {
         case let .message(message):
             await timelines[message.roomId]?.receive(message)
+            if Self.changesMembers(message) { await refreshPending() }
         case let .outgoing(message):
             timelines[message.roomId]?.apply(outgoing: message)
         case let .messageUpdated(message):
@@ -135,6 +136,16 @@ extension Session {
             return
         }
         await refreshRooms()
+    }
+
+    /// A member who joined, left, or became or stopped being an admin changes whose requests this
+    /// device decides: a successor reads the requests the leaving admin handed over once the
+    /// leaver is gone, and a request another admin let in leaves the list.
+    private static func changesMembers(_ message: ChatMessage) -> Bool {
+        switch message.system {
+        case .memberJoined, .memberLeft, .adminAdded, .adminRemoved: true
+        default: false
+        }
     }
 
     /// The relay refused a change of this person: the core shows the message as before, and an
